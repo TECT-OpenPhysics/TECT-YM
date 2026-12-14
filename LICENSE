@@ -1,31 +1,9 @@
-TECT-YM License
-===============
-
-Copyright (c) 2026 Jusang Lee (TECT-OpenPhysics).
-
-All original material in the public TECT-YM repository, including all
-existing and future text, mathematical proofs, examples, verification
-code, documentation and original data, is licensed under the Creative
-Commons Attribution 4.0 International License (CC BY 4.0). This grant
-covers earlier public editions as well as subsequent additions.
-
-Third-party materials, data and dependencies retain their own licenses
-and notices. This grant covers only rights held by the licensor and
-does not extend to unpublished material or other repositories.
-
-Attribution
-  Author    Jusang Lee (TECT-OpenPhysics)
-  Title     TECT-YM
-  Source    https://github.com/TECT-OpenPhysics/TECT-YM
-  License   CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
-
+Copyright (c) 2026 Jusang Lee (TECT-OpenPhysics)
+TECT-YM https://github.com/TECT-OpenPhysics/TECT-YM
 SPDX-License-Identifier: CC-BY-4.0
-License notice effective 2026-12-14
 
------------------------------------------------------------------------
- Verbatim Creative Commons Attribution 4.0 International legal code
- https://creativecommons.org/licenses/by/4.0/legalcode.txt
------------------------------------------------------------------------
+All existing and future original public material is licensed under CC BY 4.0.
+Third-party rights and notices are preserved.
 
 Attribution 4.0 International
 
