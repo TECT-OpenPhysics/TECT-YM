@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all three commands. They were tested with
+From the repository root, run all four commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -10,6 +10,7 @@ files and exit unsuccessfully on an inconsistency.
 python -B checks/historical_examples.py
 python -B checks/wilson_audit.py
 python -B checks/even_plaquette.py
+python -B checks/centered_audit.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -56,9 +57,21 @@ No finite example proves the uniform tilted-sphere inequalities,
 the Perron limit, the resolvent argument or the perturbation remainder.
 These require mathematical review.
 
+The fourth script accompanies the [direct transfer audit](../notes/centered-transfer-audit.md).
+It uses no earlier check or output as input. The JSON reports 3,905
+ordered sequences of layers, 132 angular and radial tests and 256
+two-state laws. The scalar comparison gives the short factor
+`240/241` and exponential prefactor `31/16`. The positive lower
+enclosure `2053/3000000` uses a tighter radical enclosure than
+the third script. The real trace tensor is generated from complex
+two-by-two matrices on basis elements with exactly represented entries.
+The identity and Haar mixture tests a moment formula only. It supplies
+no numerical Wilson data.
+
 ## Lean
 
-The [Lean source](WilsonSewingAudit.lean) imports Mathlib only. The
+Both [WilsonSewingAudit](WilsonSewingAudit.lean) and
+[CenteredTransferAudit](CenteredTransferAudit.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -67,16 +80,18 @@ with Git and elan available, the following uses a new sibling directory.
 
 ```sh
 proof="$PWD/checks/WilsonSewingAudit.lean"
+centered="$PWD/checks/CenteredTransferAudit.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
 lake exe cache get
 lake env lean "$proof"
+lake env lean "$centered"
 ```
 
-With a prepared checkout, only the final command and an absolute
-path to the proof are needed. Successful elaboration returns exit code
-zero. To inspect the axioms of all six declarations from that checkout,
+With a prepared checkout, use the final two commands with
+absolute paths to the proofs. Successful elaboration returns exit code
+zero. To inspect the axioms of both sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -85,13 +100,23 @@ zero. To inspect the axioms of all six declarations from that checkout,
     echo "#print axioms TectYM.WilsonSewingAudit.$name"
   done
 } | lake env lean --stdin
+{ cat "$centered"
+  for name in margin step compare envelope growth singular
+  do
+    echo "#print axioms TectYM.CenteredTransferAudit.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The expected list for each declaration is
-`[propext, Classical.choice, Quot.sound]`. They establish a weighted
+`[propext, Classical.choice, Quot.sound]`. The earlier six establish a weighted
 row inequality, a finite scan estimate and four scalar implications.
 The conditional gradient inequality, spectral facts, compactness and
 measure-theoretic reductions in the [audit](../notes/variance-audit.md)
-remain analytic inputs.
+remain analytic inputs. The new six cover a radical margin, two
+recurrences in one identity, their comparison by induction, the
+closed formula, its growth and the cancellation of positive gradient
+norms. The analytic derivation of the recurrences and the limiting
+argument require separate verification.
 
 [Back to TECT-YM](../README.md)

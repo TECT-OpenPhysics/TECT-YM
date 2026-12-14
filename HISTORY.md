@@ -73,5 +73,11 @@ the law with the exterior fixed bound that contribution. For matching
 stationary boundaries the large-time estimate also controls the
 entire Perron complement.
 
+**14 December, direct transfer audit.** A
+[second calculation](notes/centered-transfer-audit.md) follows a
+boundary derivative through a finite strip. It recovers the same
+stationary norm and improves the changing-path prefactor. A terminal
+edge with a free end shows why the stationary argument needs its tail.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

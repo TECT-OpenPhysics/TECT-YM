@@ -47,8 +47,11 @@ an even plaquette. A period-two example shows why that term matters.
 For a fixed kernel with matching endpoints and spatial period at
 least two, the normalized transfer on the orthogonal complement of
 its Perron function has norm at most **15/16**. Paths with changing
-couplings have a separate bound with a prefactor. Period one has
-its own estimate. The arguments are analytic and await independent
+couplings have a separate bound. The
+[direct transfer audit](notes/centered-transfer-audit.md) recovers
+the stationary result from one observed step and gives the changing
+path a bound of **(31/16)(15/16)ⁿ** after n steps, with a sharper
+fraction for short paths. Period one has its own estimate. The arguments are analytic and await independent
 mathematical review.
 
 ## Explore the earlier work
@@ -69,12 +72,13 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all three scripts.
+for all four scripts.
 
 ```sh
 python -B checks/historical_examples.py
 python -B checks/wilson_audit.py
 python -B checks/even_plaquette.py
+python -B checks/centered_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -86,14 +90,14 @@ network access or private input data.
 The [pinned research edition](https://github.com/TECT-OpenPhysics/TECT-YM/tree/f40fde1660cbf145ff27f021882be55aa7c3ec29)
 contains the earlier odd-sector results. The centered path note and
 its check were added later. For those, use the same revision of both
-files. The
-[reproduction guide](checks/README.md) lists commands and versions.
+files. The [reproduction guide](checks/README.md) lists commands and versions.
 
 - **Python** checks finite examples, exact rational inequalities and the
   message identities used to handle the denominator. The new check
   includes the time weight and the period-two moment calculation.
-- **Lean** checks six auxiliary implications, including the weighted
-  finite estimate and scalar inequalities, under stated hypotheses. These lemmas concern the earlier audit.
+- **Lean** checks six auxiliary implications in the earlier Wilson
+  audit and six scalar lemmas in the direct transfer audit. Both
+  files leave the analytic hypotheses to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the
   Perron endpoint limit and the trace sign argument. They require
   mathematical review beyond these executable checks.

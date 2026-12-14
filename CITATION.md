@@ -14,7 +14,9 @@ Include the relevant file and section. For a calculation, give the
 command, toolchain and any changed inputs. For a claim about a later
 revision, identify that revision separately. In particular, for the
 [centered path note](notes/even-plaquette.md) and
-[its check](checks/even_plaquette.py), cite the full commit hash of
+[its check](checks/even_plaquette.py), see the [centered edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/9e41eded635927252324d4f8b670d4a49e0185fb).
+For the [direct transfer audit](notes/centered-transfer-audit.md),
+cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)
