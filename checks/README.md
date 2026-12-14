@@ -13,6 +13,7 @@ python -B checks/even_plaquette.py
 python -B checks/centered_audit.py
 python -B checks/plaquette_limit.py
 python -B checks/zero_momentum.py
+python -B checks/fluctuation_audit.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -88,12 +89,22 @@ which pairing fails when the test reads the first row. The finite
 conditional example tests the algebra only. The Gaussian identity
 uses the continuous moment formula in the note.
 
+The seventh script accompanies the [fluctuation audit](../notes/fluctuation-audit.md).
+It checks periods two through seven, a finite transport problem,
+the coefficients 4, 24, 64, 64 of a single face noise variance,
+1,728 pairs of Gaussian and Poisson likelihood calculations and
+81 quadratic forms. An eight-point example has a manufactured
+Perron eigenvalue of 715/34 and link denominator of 17/16. The
+finite examples check normalization and possible failures only.
+The full continuous-law proof is in the note.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
 [CenteredTransferAudit](CenteredTransferAudit.lean),
-[PlaquetteLimit](PlaquetteLimit.lean) and
-[ZeroMomentum](ZeroMomentum.lean) import Mathlib only. The
+[PlaquetteLimit](PlaquetteLimit.lean),
+[ZeroMomentum](ZeroMomentum.lean) and
+[FluctuationAudit](FluctuationAudit.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -105,6 +116,7 @@ proof="$PWD/checks/WilsonSewingAudit.lean"
 centered="$PWD/checks/CenteredTransferAudit.lean"
 plaquette="$PWD/checks/PlaquetteLimit.lean"
 zero="$PWD/checks/ZeroMomentum.lean"
+fluctuation="$PWD/checks/FluctuationAudit.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -113,11 +125,12 @@ lake env lean "$proof"
 lake env lean "$centered"
 lake env lean "$plaquette"
 lake env lean "$zero"
+lake env lean "$fluctuation"
 ```
 
-With a prepared checkout, use the final four commands with
+With a prepared checkout, use the final five commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all four sets of declarations from that checkout,
+zero. To inspect the axioms of all five sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -144,6 +157,12 @@ zero. To inspect the axioms of all four sets of declarations from that checkout,
     echo "#print axioms TectYM.ZeroMomentum.$name"
   done
 } | lake env lean --stdin
+{ cat "$fluctuation"
+  for name in replacement colors signed_rates subset_loss quotient_shift affine_minorant
+  do
+    echo "#print axioms TectYM.FluctuationAudit.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The expected list for each declaration is
@@ -159,9 +178,12 @@ argument require separate verification. The third six cover a Haar
 centering inequality, the spatial margin, paired ratio, spectral window,
 moment positivity and momentum scaling. They take the local inequalities
 and spectral assumptions as inputs. The Gibbs limit and the Markov
-property are analytic. The final six check packing, two staples, the
+property are analytic. The fourth six check packing, two staples, the
 noise sum, the witness inequality, window weight and moment floor.
 The spatial estimate, conditional law and limiting construction
-require mathematical review.
+require mathematical review. The fifth six check the scalar replacement
+inequality, coloring bound, Poisson rates, noise comparison, null-space
+estimate and spectral minorant. They do not formalize the probability
+laws or construct the quotient.
 
 [Back to TECT-YM](../README.md)

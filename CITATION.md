@@ -19,7 +19,9 @@ The [direct transfer audit](notes/centered-transfer-audit.md) is
 available in its [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/5899e7934bbba0702b0f5c639f86edd63611e550).
 The [thermodynamic plaquette result](notes/plaquette-limit.md)
 has a [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/08f348a846b1210391a6d3ff17aa94e3fed8a961).
-For the [zero-momentum result](notes/zero-momentum.md),
+The [zero-momentum result](notes/zero-momentum.md) has a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/24c138c13ed56154da38cde856defb883f2fcb32).
+For the [adversarial fluctuation audit](notes/fluctuation-audit.md),
 cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 

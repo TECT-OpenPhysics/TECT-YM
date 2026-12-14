@@ -91,5 +91,10 @@ uses a transverse link to control cancellations and a conditional
 Gaussian test to bound the signal after one step. The observable
 retains its norm in the limiting fluctuation space.
 
+**14 December, adversarial fluctuation audit.** A
+[second derivation](notes/fluctuation-audit.md) improves the static,
+tail and noise constants. It also constructs the zero-momentum space
+from delay inner products and tests the order of limits.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

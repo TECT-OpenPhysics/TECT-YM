@@ -14,6 +14,10 @@ which new evidence would change the conclusions.
 | What survives the limit? | [Unique local path limit and nonzero plaquette weight](notes/plaquette-limit.md) at fixed spacing and positive temporal coupling in the smaller region | A single momentum projection of the local insertion vanishes. A particle pole, zero-spacing construction and physical reconstruction remain open |
 | Can a spatial sum retain zero momentum? | [Positive structure factor and spectral weight](notes/zero-momentum.md) with square root volume normalization and positive temporal coupling | The fluctuation space does not supply an ordinary row eigenvector or prove an isolated pole |
 
+The [fluctuation audit](notes/fluctuation-audit.md) verifies separate
+routes to the same bounds. The limit of upper spectral edges would
+require additional control over weight near the edge.
+
 ## How to review this work
 
 The most useful independent checks concern the passage to Perron

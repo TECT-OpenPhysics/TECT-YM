@@ -82,6 +82,14 @@ with the **15/16** bound. The limiting vector lives in the space
 defined by summed covariances. The ordinary row vectors converge
 weakly to zero. At zero temporal coupling only static weight survives.
 
+The [adversarial audit](notes/fluctuation-audit.md) recovers these
+claims by separate internal arguments. Transport bounds the absolute
+tail, three colors improve the static floor and a Poisson representation
+checks the Gaussian one-step calculation. Fixed-delay convergence alone
+cannot justify interchanging the spatial limit and the long-time limit.
+The audit retains the earlier sphere bounds, stationary contraction
+and local thermodynamic limit as inputs. External review remains open.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -100,7 +108,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all six scripts.
+for all seven scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -109,6 +117,7 @@ python -B checks/even_plaquette.py
 python -B checks/centered_audit.py
 python -B checks/plaquette_limit.py
 python -B checks/zero_momentum.py
+python -B checks/fluctuation_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -129,11 +138,13 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   include periodic incidence counts and conditional noise moments.
 - **Lean** checks six auxiliary implications in the earlier Wilson
   audit, six scalar lemmas in the direct transfer audit and six
-  scalar implications each for the local and summed results. The analytic
+  scalar implications each for the local, summed and adversarial
+  fluctuation results. The analytic
   hypotheses remain subject to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the
-  Perron endpoint limit, trace sign argument, Gaussian disintegration
-  and limiting fluctuation space. They require
+  Perron endpoint limit, trace sign argument, Gaussian disintegration,
+  the transport comparison, Poisson representation and limiting
+  fluctuation space. They require
   mathematical review beyond these executable checks.
 
 The two rectangles leave part of the coupling box untreated. The new
