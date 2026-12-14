@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all four commands. They were tested with
+From the repository root, run all five commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -11,6 +11,7 @@ python -B checks/historical_examples.py
 python -B checks/wilson_audit.py
 python -B checks/even_plaquette.py
 python -B checks/centered_audit.py
+python -B checks/plaquette_limit.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -68,10 +69,20 @@ two-by-two matrices on basis elements with exactly represented entries.
 The identity and Haar mixture tests a moment formula only. It supplies
 no numerical Wilson data.
 
+The fifth script tests the [plaquette limit](../notes/plaquette-limit.md).
+Its JSON reports 4,096 signed-basis samples for low-degree Haar
+identities, 36 finite tensor comparisons, 264 spectral inequalities
+and nine first-exit tests. It also gives a Markov control in which
+discarding information changes the two-step probability from 27/50
+to 107/200. The finite tensor model and the compressed process test
+algebraic steps only. They do not simulate the Wilson path or
+establish uniqueness of an infinite-volume law.
+
 ## Lean
 
-Both [WilsonSewingAudit](WilsonSewingAudit.lean) and
-[CenteredTransferAudit](CenteredTransferAudit.lean) import Mathlib only. The
+[WilsonSewingAudit](WilsonSewingAudit.lean),
+[CenteredTransferAudit](CenteredTransferAudit.lean) and
+[PlaquetteLimit](PlaquetteLimit.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -81,17 +92,19 @@ with Git and elan available, the following uses a new sibling directory.
 ```sh
 proof="$PWD/checks/WilsonSewingAudit.lean"
 centered="$PWD/checks/CenteredTransferAudit.lean"
+plaquette="$PWD/checks/PlaquetteLimit.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
 lake exe cache get
 lake env lean "$proof"
 lake env lean "$centered"
+lake env lean "$plaquette"
 ```
 
-With a prepared checkout, use the final two commands with
+With a prepared checkout, use the final three commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of both sets of declarations from that checkout,
+zero. To inspect the axioms of all three sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -106,6 +119,12 @@ zero. To inspect the axioms of both sets of declarations from that checkout,
     echo "#print axioms TectYM.CenteredTransferAudit.$name"
   done
 } | lake env lean --stdin
+{ cat "$plaquette"
+  for name in haar_center spatial_margin local_ratio spectral_window moment_floor momentum
+  do
+    echo "#print axioms TectYM.PlaquetteLimit.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The expected list for each declaration is
@@ -113,10 +132,14 @@ The expected list for each declaration is
 row inequality, a finite scan estimate and four scalar implications.
 The conditional gradient inequality, spectral facts, compactness and
 measure-theoretic reductions in the [audit](../notes/variance-audit.md)
-remain analytic inputs. The new six cover a radical margin, two
+remain analytic inputs. The second six cover a radical margin, two
 recurrences in one identity, their comparison by induction, the
 closed formula, its growth and the cancellation of positive gradient
 norms. The analytic derivation of the recurrences and the limiting
-argument require separate verification.
+argument require separate verification. The last six cover a Haar
+centering inequality, the spatial margin, paired ratio, spectral window,
+moment positivity and momentum scaling. They take the local inequalities
+and spectral assumptions as inputs. The Gibbs limit and the Markov
+property are analytic.
 
 [Back to TECT-YM](../README.md)

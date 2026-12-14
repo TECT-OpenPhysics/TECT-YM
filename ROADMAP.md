@@ -11,7 +11,7 @@ which new evidence would change the conclusions.
 | Is decay uniform for the chosen odd observables? | The [path estimate](notes/wilson-sewing.md) for a union of two closed rectangles | Control on the remainder of the target rectangle with spatial coupling up to 0.7 and temporal coupling up to 1.3 |
 | Does the result extend to centered even observables? | The [centered path bound](notes/even-plaquette.md) covers 6s + t ≤ 1.729 within the original box, including the exterior means | The [direct audit](notes/centered-transfer-audit.md) is internal. External review and even-sector control elsewhere remain open |
 | Can the spatial graph change during a path? | [Haar isometries](evidence/kelvin-and-refinement.md) preserve projections and winding observables | A specified physical joint law between unequal rows and bounds with its own normalization |
-| What survives the limit? | Uniform bounds on stated finite systems | Construction of limiting states, nontriviality, reconstruction and a physical spectral argument |
+| What survives the limit? | [Unique local path limit and nonzero plaquette weight](notes/plaquette-limit.md) at fixed spacing and positive temporal coupling in the smaller region | A single momentum projection of the local insertion vanishes. A particle pole, zero-spacing construction and physical reconstruction remain open |
 
 ## How to review this work
 
@@ -24,7 +24,7 @@ normalization. A failure of a numerical bound can be reported with the
 smallest reproducing input and the exact check that fails.
 
 The numerical checks are reproducible finite calculations. The Lean
-file addresses selected implications under explicit assumptions.
+files address selected implications under explicit assumptions.
 Neither establishes the entire analytic argument or a continuum mass gap.
 
 [Research history](HISTORY.md) · [Reproduction guide](checks/README.md)

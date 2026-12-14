@@ -2,7 +2,7 @@
 
 **Which estimates survive the passage from a fixed gauge background to a
 dynamical Wilson path?** This project studies that question on finite
-Euclidean lattices. It began with a proposed heat-kernel representation.
+Euclidean lattices and in a fixed-spacing thermodynamic limit. It began with a proposed heat-kernel representation.
 It now also studies how the choice of physical sector and the path
 normalization affect long-time correlations.
 
@@ -54,6 +54,21 @@ path a bound of **(31/16)(15/16)ⁿ** after n steps, with a sharper
 fraction for short paths. Period one has its own estimate. The arguments are analytic and await independent
 mathematical review.
 
+### The local plaquette in infinite spatial volume
+
+At fixed spacing and fixed couplings in the smaller region above,
+the stationary path has a unique local infinite-volume limit.
+The [plaquette limit](notes/plaquette-limit.md) keeps the centered
+**15/16** bound. For positive temporal coupling the connected
+plaquette correlation is strictly positive at every finite time
+separation and decays exponentially. At zero temporal coupling
+the variance stays positive and the time signal vanishes.
+
+The lower bound concerns total weight in an excited spectral interval.
+For a single specified momentum, the squared projection of the local
+insertion instead tends to zero. No isolated particle state, continuum
+limit or microscopic TECT correspondence follows.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -72,13 +87,14 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all four scripts.
+for all five scripts.
 
 ```sh
 python -B checks/historical_examples.py
 python -B checks/wilson_audit.py
 python -B checks/even_plaquette.py
 python -B checks/centered_audit.py
+python -B checks/plaquette_limit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -93,11 +109,13 @@ its check were added later. For those, use the same revision of both
 files. The [reproduction guide](checks/README.md) lists commands and versions.
 
 - **Python** checks finite examples, exact rational inequalities and the
-  message identities used to handle the denominator. The new check
-  includes the time weight and the period-two moment calculation.
+  message identities used to handle the denominator. Further checks
+  cover the period-two coefficient, a four-link tensor comparison
+  and first-exit estimates for boundary effects.
 - **Lean** checks six auxiliary implications in the earlier Wilson
-  audit and six scalar lemmas in the direct transfer audit. Both
-  files leave the analytic hypotheses to mathematical review.
+  audit, six scalar lemmas in the direct transfer audit and six
+  scalar implications for the thermodynamic result. The analytic
+  hypotheses remain subject to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the
   Perron endpoint limit and the trace sign argument. They require
   mathematical review beyond these executable checks.

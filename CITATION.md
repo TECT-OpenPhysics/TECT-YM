@@ -15,7 +15,9 @@ command, toolchain and any changed inputs. For a claim about a later
 revision, identify that revision separately. In particular, for the
 [centered path note](notes/even-plaquette.md) and
 [its check](checks/even_plaquette.py), see the [centered edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/9e41eded635927252324d4f8b670d4a49e0185fb).
-For the [direct transfer audit](notes/centered-transfer-audit.md),
+The [direct transfer audit](notes/centered-transfer-audit.md) is
+available in its [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/5899e7934bbba0702b0f5c639f86edd63611e550).
+For the [thermodynamic plaquette result](notes/plaquette-limit.md),
 cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 

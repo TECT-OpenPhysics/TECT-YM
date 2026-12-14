@@ -79,5 +79,12 @@ boundary derivative through a finite strip. It recovers the same
 stationary norm and improves the changing-path prefactor. A terminal
 edge with a free end shows why the stationary argument needs its tail.
 
+**14 December, fixed-spacing thermodynamic limit.** The
+[local plaquette result](notes/plaquette-limit.md) pairs the numerator
+and the actual denominator on the same exterior. It gives a positive
+one-step signal for positive temporal coupling. A separate boundary
+argument identifies the limit of the full stationary sequence and
+shows that the limiting time evolution is Markov.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
