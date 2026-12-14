@@ -69,6 +69,19 @@ For a single specified momentum, the squared projection of the local
 insertion instead tends to zero. No isolated particle state, continuum
 limit or microscopic TECT correspondence follows.
 
+### A zero-momentum fluctuation
+
+The [zero-momentum construction](notes/zero-momentum.md) sums the
+centered plaquettes in one spatial plane orientation over the whole
+row and divides by the square root of the number of sites. In the
+same stationary region the spatial covariance is absolutely summable.
+The structure factor has a positive lower bound uniform in volume.
+For positive temporal coupling a Gaussian representation of one
+original step gives positive spectral weight and exponential decay
+with the **15/16** bound. The limiting vector lives in the space
+defined by summed covariances. The ordinary row vectors converge
+weakly to zero. At zero temporal coupling only static weight survives.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -87,7 +100,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all five scripts.
+for all six scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -95,6 +108,7 @@ python -B checks/wilson_audit.py
 python -B checks/even_plaquette.py
 python -B checks/centered_audit.py
 python -B checks/plaquette_limit.py
+python -B checks/zero_momentum.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -111,13 +125,15 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
 - **Python** checks finite examples, exact rational inequalities and the
   message identities used to handle the denominator. Further checks
   cover the period-two coefficient, a four-link tensor comparison
-  and first-exit estimates for boundary effects.
+  and first-exit estimates for boundary effects. The fluctuation tests
+  include periodic incidence counts and conditional noise moments.
 - **Lean** checks six auxiliary implications in the earlier Wilson
   audit, six scalar lemmas in the direct transfer audit and six
-  scalar implications for the thermodynamic result. The analytic
+  scalar implications each for the local and summed results. The analytic
   hypotheses remain subject to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the
-  Perron endpoint limit and the trace sign argument. They require
+  Perron endpoint limit, trace sign argument, Gaussian disintegration
+  and limiting fluctuation space. They require
   mathematical review beyond these executable checks.
 
 The two rectangles leave part of the coupling box untreated. The new

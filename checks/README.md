@@ -12,6 +12,7 @@ python -B checks/wilson_audit.py
 python -B checks/even_plaquette.py
 python -B checks/centered_audit.py
 python -B checks/plaquette_limit.py
+python -B checks/zero_momentum.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -78,11 +79,21 @@ to 107/200. The finite tensor model and the compressed process test
 algebraic steps only. They do not simulate the Wilson path or
 establish uniqueness of an infinite-volume law.
 
+The sixth script tests the [zero-momentum estimate](../notes/zero-momentum.md).
+It checks walks through length six on periods two through six, with
+at most five overlapping faces including the face itself. Six groups
+of 4,096 inputs check low-degree noise moments by signed-axis cubature.
+The script also checks 1,548 scalar moment inequalities and demonstrates
+which pairing fails when the test reads the first row. The finite
+conditional example tests the algebra only. The Gaussian identity
+uses the continuous moment formula in the note.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
-[CenteredTransferAudit](CenteredTransferAudit.lean) and
-[PlaquetteLimit](PlaquetteLimit.lean) import Mathlib only. The
+[CenteredTransferAudit](CenteredTransferAudit.lean),
+[PlaquetteLimit](PlaquetteLimit.lean) and
+[ZeroMomentum](ZeroMomentum.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -93,6 +104,7 @@ with Git and elan available, the following uses a new sibling directory.
 proof="$PWD/checks/WilsonSewingAudit.lean"
 centered="$PWD/checks/CenteredTransferAudit.lean"
 plaquette="$PWD/checks/PlaquetteLimit.lean"
+zero="$PWD/checks/ZeroMomentum.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -100,11 +112,12 @@ lake exe cache get
 lake env lean "$proof"
 lake env lean "$centered"
 lake env lean "$plaquette"
+lake env lean "$zero"
 ```
 
-With a prepared checkout, use the final three commands with
+With a prepared checkout, use the final four commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all three sets of declarations from that checkout,
+zero. To inspect the axioms of all four sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -125,6 +138,12 @@ zero. To inspect the axioms of all three sets of declarations from that checkout
     echo "#print axioms TectYM.PlaquetteLimit.$name"
   done
 } | lake env lean --stdin
+{ cat "$zero"
+  for name in packing two_staples noise_sum witness window time_floor
+  do
+    echo "#print axioms TectYM.ZeroMomentum.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The expected list for each declaration is
@@ -136,10 +155,13 @@ remain analytic inputs. The second six cover a radical margin, two
 recurrences in one identity, their comparison by induction, the
 closed formula, its growth and the cancellation of positive gradient
 norms. The analytic derivation of the recurrences and the limiting
-argument require separate verification. The last six cover a Haar
+argument require separate verification. The third six cover a Haar
 centering inequality, the spatial margin, paired ratio, spectral window,
 moment positivity and momentum scaling. They take the local inequalities
 and spectral assumptions as inputs. The Gibbs limit and the Markov
-property are analytic.
+property are analytic. The final six check packing, two staples, the
+noise sum, the witness inequality, window weight and moment floor.
+The spatial estimate, conditional law and limiting construction
+require mathematical review.
 
 [Back to TECT-YM](../README.md)

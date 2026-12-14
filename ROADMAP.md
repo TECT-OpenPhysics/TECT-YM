@@ -12,13 +12,16 @@ which new evidence would change the conclusions.
 | Does the result extend to centered even observables? | The [centered path bound](notes/even-plaquette.md) covers 6s + t ≤ 1.729 within the original box, including the exterior means | The [direct audit](notes/centered-transfer-audit.md) is internal. External review and even-sector control elsewhere remain open |
 | Can the spatial graph change during a path? | [Haar isometries](evidence/kelvin-and-refinement.md) preserve projections and winding observables | A specified physical joint law between unequal rows and bounds with its own normalization |
 | What survives the limit? | [Unique local path limit and nonzero plaquette weight](notes/plaquette-limit.md) at fixed spacing and positive temporal coupling in the smaller region | A single momentum projection of the local insertion vanishes. A particle pole, zero-spacing construction and physical reconstruction remain open |
+| Can a spatial sum retain zero momentum? | [Positive structure factor and spectral weight](notes/zero-momentum.md) with square root volume normalization and positive temporal coupling | The fluctuation space does not supply an ordinary row eigenvector or prove an isolated pole |
 
 ## How to review this work
 
 The most useful independent checks concern the passage to Perron
 endpoints, the conditional variance proof for odd periodic sizes, and
 the sign argument for the winding norm. For the even plaquette, test
-the time weight, the boundary cut and the period-two moment calculation. A counterexample should specify
+the time weight, the boundary cut and the period-two moment calculation. For the
+spatial sum, verify both orders of conditioning in the Gaussian test,
+the summable tail and the limiting inner product. A counterexample should specify
 the graph, the ordered list of couplings, the observables and the
 normalization. A failure of a numerical bound can be reported with the
 smallest reproducing input and the exact check that fails.

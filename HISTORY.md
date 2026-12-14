@@ -86,5 +86,10 @@ one-step signal for positive temporal coupling. A separate boundary
 argument identifies the limit of the full stationary sequence and
 shows that the limiting time evolution is Markov.
 
+**14 December, zero momentum.** The [spatial sum](notes/zero-momentum.md)
+uses a transverse link to control cancellations and a conditional
+Gaussian test to bound the signal after one step. The observable
+retains its norm in the limiting fluctuation space.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

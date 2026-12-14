@@ -17,7 +17,9 @@ revision, identify that revision separately. In particular, for the
 [its check](checks/even_plaquette.py), see the [centered edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/9e41eded635927252324d4f8b670d4a49e0185fb).
 The [direct transfer audit](notes/centered-transfer-audit.md) is
 available in its [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/5899e7934bbba0702b0f5c639f86edd63611e550).
-For the [thermodynamic plaquette result](notes/plaquette-limit.md),
+The [thermodynamic plaquette result](notes/plaquette-limit.md)
+has a [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/08f348a846b1210391a6d3ff17aa94e3fed8a961).
+For the [zero-momentum result](notes/zero-momentum.md),
 cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
