@@ -85,6 +85,19 @@ microscopic derivation from TECT nor a continuum Yang–Mills mass gap.
 
 See [how to cite the research edition](CITATION.md).
 
+## License
+
+**[Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE)**
+covers all existing and future original material in this public repository,
+including earlier public editions, mathematical notes, verification code,
+examples and original data. Attribute the work to **Jusang Lee
+(TECT-OpenPhysics)**, link the [source](https://github.com/TECT-OpenPhysics/TECT-YM)
+and [license](https://creativecommons.org/licenses/by/4.0/), and indicate
+changes. See the [citation guide](CITATION.md) for a fixed edition.
+
+Third-party works, data and dependencies retain their own terms. This
+grant excludes unpublished material and other repositories.
+
 ## Project relationship
 
 TECT-YM is an independent research project. Its related public projects
