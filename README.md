@@ -13,9 +13,10 @@ remains open here.
 
 ## Current result
 
-On a periodic cubic spatial graph, choose each Wilson layer from either
-of two ranges of spatial and temporal couplings. The graph stays fixed
-within a path. The estimate is uniform over its finite size.
+For the four-dimensional Euclidean SU(2) Wilson model on a finite
+periodic cubic spatial graph, choose each layer and each Perron endpoint
+from either range of spatial and temporal couplings. The graph stays
+fixed within each path. The estimate is uniform over finite sizes.
 
 | Range | Spatial coupling | Temporal coupling |
 | --- | --- | --- |
@@ -61,6 +62,28 @@ python -B checks/wilson_audit.py
 Lean verification uses an external Mathlib checkout. See the
 [version and commands](checks/README.md#lean). Neither script needs
 network access or private input data.
+
+## What can be reproduced
+
+The [pinned research edition](https://github.com/TECT-OpenPhysics/TECT-YM/tree/f40fde1660cbf145ff27f021882be55aa7c3ec29)
+contains the calculations and the proofs discussed here. The
+[reproduction guide](checks/README.md) lists commands and versions.
+
+- **Python** checks finite examples, exact rational inequalities and the
+  message identities used to handle the denominator.
+- **Lean** checks six auxiliary implications, including the weighted
+  finite estimate and scalar inequalities, under stated hypotheses.
+- **Analytic inputs** include the conditional gradient argument, the
+  Perron endpoint limit and the trace sign argument. They require
+  mathematical review beyond these executable checks.
+
+The two rectangles leave part of the coupling box untreated. Extension
+to general centered even observables requires control of the covariance
+of exterior conditional means. Changing the graph during physical time
+would require a justified joint law. The results establish neither a
+microscopic derivation from TECT nor a continuum Yang–Mills mass gap.
+
+See [how to cite the research edition](CITATION.md).
 
 ## Project relationship
 

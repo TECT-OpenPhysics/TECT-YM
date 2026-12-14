@@ -4,6 +4,11 @@ Two different pieces of geometry enter the December estimates. One
 indexes which Wilson plaquettes share links. The other compares functions
 on different spatial tori. Both keep the original cubic lattice.
 
+The Kelvin and Weaire–Phelan analogies organize directions and
+inequivalent local blocks. They supply no derivation of these structures
+from microscopic TECT dynamics and no evidence that either geometry
+emerges as a physical lattice.
+
 ## Local directions
 
 At a vertex let $u,v$ be perpendicular signed coordinate directions.
