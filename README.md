@@ -87,6 +87,8 @@ See [how to cite the research edition](CITATION.md).
 
 ## License
 
+`SPDX-License-Identifier: CC-BY-4.0`
+
 **[Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE)**
 covers all existing and future original material in this public repository,
 including earlier public editions, mathematical notes, verification code,
