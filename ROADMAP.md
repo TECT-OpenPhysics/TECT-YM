@@ -1,0 +1,29 @@
+# Open questions and boundaries
+
+The project studies finite-regulator arguments that might eventually
+support a physical gauge theory. The following distinctions determine
+which new evidence would change the conclusions.
+
+| Question | Evidence here | Still required |
+| --- | --- | --- |
+| Can the proposed scalar covariance be represented by a positive heat mixture? | A full-axis obstruction, plus a separate resolvent construction | A justified connection between any replacement and the original theory |
+| Does a background estimate extend to a dynamical connection? | Covariance of finite cochain operators and a narrow linear reflection test | A dynamical gauge-invariant construction and an adequate reflection-positive observable algebra |
+| Is decay uniform for the chosen odd observables? | The [path estimate](notes/wilson-sewing.md) for a union of two closed rectangles | Control on the remainder of the target rectangle with spatial coupling up to 0.7 and temporal coupling up to 1.3 |
+| Does the result extend to centered even observables? | Conditional odd means vanish by symmetry | A separate estimate for the covariance of conditional means after the exterior is averaged |
+| Can the spatial graph change during a path? | [Haar isometries](evidence/kelvin-and-refinement.md) preserve projections and winding observables | A specified physical joint law between unequal rows and bounds with its own normalization |
+| What survives the limit? | Uniform bounds on stated finite systems | Construction of limiting states, nontriviality, reconstruction and a physical spectral argument |
+
+## How to review this work
+
+The most useful independent checks concern the passage to Perron
+endpoints, the conditional variance proof for odd periodic sizes, and
+the sign argument for the winding norm. A counterexample should specify
+the graph, the ordered list of couplings, the observables and the
+normalization. A failure of a numerical bound can be reported with the
+smallest reproducing input and the exact check that fails.
+
+The numerical checks are reproducible finite calculations. The Lean
+file addresses selected implications under explicit assumptions.
+Neither establishes the entire analytic argument or a continuum mass gap.
+
+[Research history](HISTORY.md) · [Reproduction guide](checks/README.md)

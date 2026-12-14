@@ -1,0 +1,69 @@
+# Research history
+
+This is a thematic chronology of selected arguments from August through
+December 2026. The project began on **22 August 2026**. The earliest
+works are grouped by research stage because individual working notes
+do not all have reliable day-level dates.
+
+## Foundations — August and the early research archive
+
+The starting point was a fourth-order precision peaked at a prescribed
+spectral scale. Positivity of the precision was easy to verify in a
+fixed adjoint background. The proposed positive heat representation
+failed a scalar monotonicity or convexity test, including the zero-shift
+case. A positive resolvent replacement made heat-kernel estimates
+available. The original shifted square also admitted a direct estimate
+under a heavy-field hypothesis.
+
+- [Heat kernels and reflection](evidence/heat-and-reflection.md) keeps the obstruction, the replacement and the limited reflection test together.
+- [Blocking and decay](evidence/blocking-and-decay.md) shows what changes under covariant block averaging and where global convexity fails.
+
+## From auxiliary fields to physical sectors — early work through September
+
+Work on Gaussian auxiliary fields, determinant compensation, source
+observables and finite gauge averaging raised a recurring issue.
+A statement about a background field or an invariant marginal might
+lose the dynamics or the sector in which it was meant to apply.
+The next step was to track explicit projections, coupling between
+sectors and the cost of comparing boundary norms.
+
+- [Symmetry and compression](evidence/symmetry-and-compression.md) gives a finite entropy identity and the conditional operator estimate used to organize that question.
+- **28 September.** The [twist correction](evidence/twist-correction.md) records the failure of a logarithmic inference after projection. The correction preserves the common neutral cancellation.
+
+## Winding cycles and temporal filtering — October and November
+
+**14 October.** A cycle selector on link-parity sectors made the overlap
+between two cycle families explicit. Contributions from remote pairs
+raised the question of how three windings can first appear under the
+original transfer.
+
+**12 November.** The analysis separated minimal contributions from
+higher orders, and tested normalized winding survival over many time
+steps. Motion inside a degenerate winding band produces a quadratic
+time coefficient under the leading matrix hypotheses. This motivated
+keeping the entire band evolution intact.
+
+- [Cycle overlap and winding bands](evidence/winding-bands.md) reproduces the overlap identity and the conditional coefficient calculation. The full derivation of the leading matrices is outside this selection.
+
+## Local geometry and physical time — December
+
+**4–14 December.** The stationary estimates moved from a size-dependent
+interval to fixed coupling intervals. The calculations progressed from
+exterior Haar averages to shared plaquettes, correlated staples, and
+blocks of adjacent faces. Kelvin directions index possible turns on the
+original graph. The use of several block types was a bookkeeping choice
+for boundary estimates.
+
+**14 December.** The question changed from how far a stationary bound
+could extend to whether it could be used on a path. Compatible Haar
+projections preserved the straight winding across resolutions. Its
+temporal eigenvalue changed. On a fixed graph, alternating two strictly
+positive layers then exposed a second problem, the loss of a uniform
+lower bound for the whole vacuum amplitude.
+
+- [Kelvin directions and refinement](evidence/kelvin-and-refinement.md) explains the angular identity and the distinction between a comparison map and a physical time step.
+- [Wilson time composition](notes/wilson-sewing.md) controls the full ratio using actual path marginals.
+- [The variance audit](notes/variance-audit.md) uses a discrete averaging proof, a polynomial certificate and an open-time sign test. It is an internal rederivation. External review remains pending.
+
+The [checks](checks/README.md) cover the examples and estimates identified
+there. The [roadmap](ROADMAP.md) lists the limits on further inference.

@@ -1,0 +1,198 @@
+{
+  "assertions": 3728,
+  "cut_tests": [
+    {
+      "N": 1,
+      "same_color": 2,
+      "transverse": 2
+    },
+    {
+      "N": 2,
+      "same_color": 0,
+      "transverse": 8
+    },
+    {
+      "N": 3,
+      "same_color": 6,
+      "transverse": 18
+    },
+    {
+      "N": 4,
+      "same_color": 0,
+      "transverse": 32
+    },
+    {
+      "N": 5,
+      "same_color": 10,
+      "transverse": 50
+    },
+    {
+      "N": 6,
+      "same_color": 0,
+      "transverse": 72
+    },
+    {
+      "N": 7,
+      "same_color": 14,
+      "transverse": 98
+    },
+    {
+      "N": 8,
+      "same_color": 0,
+      "transverse": 128
+    },
+    {
+      "N": 9,
+      "same_color": 18,
+      "transverse": 162
+    }
+  ],
+  "discrete": {
+    "C": "1200",
+    "black": "760000/5991",
+    "cutoff": 3240004,
+    "highest_load": "637555154943786132817741587/640000000000000000000000000",
+    "lift": "207478567/750000",
+    "rate_squared": "2433600/2433601",
+    "score": "1560",
+    "worst_words": [
+      "KGKK",
+      "KKGK"
+    ]
+  },
+  "enlarged_endpoints": 2560,
+  "log_hull_margins": {
+    "sGG": "2340665217/20000000000000",
+    "sKG": "2746134787/20000000000000",
+    "sKK": "11825996883/100000000000000",
+    "tG": "581279613/6250000000000",
+    "tK": "13012299047/100000000000000"
+  },
+  "normalization": {
+    "rejected": [
+      "backward indices swapped",
+      "drop vacuum",
+      "stationary substitution"
+    ],
+    "words": 31
+  },
+  "patterns": 16,
+  "polynomial_caps": {
+    "sGG": {
+      "bond": "7/10",
+      "cap": "637/625",
+      "ends": [
+        {
+          "degree": 57,
+          "gap_upper": "0.018687207120",
+          "log_spare_lower": "33079849/100000000000",
+          "side": 0,
+          "transformed_sha256": "8d6314ad7faa9848320b4f8f7ebd284e679ecb06661e13c033b2b1888ff9eebb"
+        },
+        {
+          "degree": 57,
+          "gap_upper": "0.018660802223",
+          "log_spare_lower": "357203387/1000000000000",
+          "side": 1,
+          "transformed_sha256": "e8ae2d7f75d14bd9cc2d766649925ba5ad2ffed8a5ab349f3689563ff252e536"
+        }
+      ],
+      "fraction": "19/40",
+      "omitted_tail": "104/461939506875",
+      "remaining": "29/10"
+    },
+    "sKG": {
+      "bond": "989/2000",
+      "cap": "2021/2000",
+      "ends": [
+        {
+          "degree": 57,
+          "gap_upper": "0.009964100914",
+          "log_spare_lower": "481156723/1000000000000",
+          "side": 0,
+          "transformed_sha256": "a87a008611484e9b92ef0a0a910a7771ff7c3187dac75f19f6c4b281f68600c3"
+        },
+        {
+          "degree": 57,
+          "gap_upper": "0.010112345724",
+          "log_spare_lower": "332911913/1000000000000",
+          "side": 1,
+          "transformed_sha256": "d8e5e1f30cedb7ce9f45315a17bbd2a5247eb72b3a9cdd1abd4b138da21059e9"
+        }
+      ],
+      "fraction": "12/25",
+      "omitted_tail": "104/461939506875",
+      "remaining": "6367/2000"
+    },
+    "sKK": {
+      "bond": "289/1000",
+      "cap": "10039/10000",
+      "ends": [
+        {
+          "degree": 57,
+          "gap_upper": "0.003617314074",
+          "log_spare_lower": "1074611/3906250000",
+          "side": 0,
+          "transformed_sha256": "a326afd884c2235993a60edbc4d6ea25fba7dd7b9f86efaf6c309ba87790bf77"
+        },
+        {
+          "degree": 57,
+          "gap_upper": "0.003597470638",
+          "log_spare_lower": "73735963/250000000000",
+          "side": 1,
+          "transformed_sha256": "76eee980f7ab11ea1b76fc0b62c81805da2261d9ed9052abd03d0b9fe3b3679c"
+        }
+      ],
+      "fraction": "49/100",
+      "omitted_tail": "104/461939506875",
+      "remaining": "3467/1000"
+    },
+    "tG": {
+      "bond": "2/5",
+      "cap": "1007/1000",
+      "ends": [
+        {
+          "degree": 57,
+          "gap_upper": "0.006692734713",
+          "log_spare_lower": "141439399/500000000000",
+          "side": 0,
+          "transformed_sha256": "f3ac05c9cfd6eab1b2f1bada3019aefe998e9218f12ff05d6e9d97e1f688dbba"
+        },
+        {
+          "degree": 57,
+          "gap_upper": "0.006706274675",
+          "log_spare_lower": "67334709/250000000000",
+          "side": 1,
+          "transformed_sha256": "475f83722079b407f3c9934da1a4c074f0fe18d5f76036d52ef781f02f1ac5fd"
+        }
+      ],
+      "fraction": "97/200",
+      "omitted_tail": "104/461939506875",
+      "remaining": "1639/500"
+    },
+    "tK": {
+      "bond": "13/10",
+      "cap": "10541/10000",
+      "ends": [
+        {
+          "degree": 57,
+          "gap_upper": "0.051478800162",
+          "log_spare_lower": "302130473/250000000000",
+          "side": 0,
+          "transformed_sha256": "2afe9308322db57fbcfe5437f2fdd83fe711b53d25ed4e1270406f4376532cee"
+        },
+        {
+          "degree": 57,
+          "gap_upper": "0.052456163490",
+          "log_spare_lower": "57789641/250000000000",
+          "side": 1,
+          "transformed_sha256": "d342a19f2eba80e0d7b77b9ea2c43381cb85812afe62f4d1ecb50cbb909dfea6"
+        }
+      ],
+      "fraction": "91/200",
+      "omitted_tail": "104/461939506875",
+      "remaining": "307/125"
+    }
+  },
+  "transformed_coefficients": 580
+}
