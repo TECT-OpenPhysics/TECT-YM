@@ -65,5 +65,13 @@ lower bound for the whole vacuum amplitude.
 - [Wilson time composition](notes/wilson-sewing.md) controls the full ratio using actual path marginals.
 - [The variance audit](notes/variance-audit.md) uses a discrete averaging proof, a polynomial certificate and an open-time sign test. It is an internal rederivation. External review remains pending.
 
+**14 December, centered observables.** The
+[even plaquette calculation](notes/even-plaquette.md) shows that
+the exterior means can remain correlated at separated times. On a
+smaller coupling region, separate estimates for the full law and
+the law with the exterior fixed bound that contribution. For matching
+stationary boundaries the large-time estimate also controls the
+entire Perron complement.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

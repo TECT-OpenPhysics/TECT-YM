@@ -11,7 +11,9 @@ notes, corrections and executable checks. External mathematical review
 is welcome. The continuum Yang–Mills existence and mass-gap problem
 remains open here.
 
-## Current result
+## Current results
+
+### Odd observables
 
 For the four-dimensional Euclidean SU(2) Wilson model on a finite
 periodic cubic spatial graph, choose each layer and each Perron endpoint
@@ -34,6 +36,21 @@ denominator, even when that denominator becomes exponentially small.
 - [Variance audit](notes/variance-audit.md) derives the local bounds, treats odd periodic sizes and checks the boundary normalization.
 - [Reproduction guide](checks/README.md) distinguishes the exact arithmetic, finite test cases, Lean lemmas and analytic inputs.
 
+### Centered observables including even plaquettes
+
+On the smaller region **6s + t ≤ 1.729** inside K, the
+[centered path estimate](notes/even-plaquette.md) controls both
+parities for arbitrary ordered layers and Perron endpoints in that
+region. It bounds the covariance of exterior conditional means for
+an even plaquette. A period-two example shows why that term matters.
+
+For a fixed kernel with matching endpoints and spatial period at
+least two, the normalized transfer on the orthogonal complement of
+its Perron function has norm at most **15/16**. Paths with changing
+couplings have a separate bound with a prefactor. Period one has
+its own estimate. The arguments are analytic and await independent
+mathematical review.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -52,34 +69,37 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for the two scripts.
+for all three scripts.
 
 ```sh
 python -B checks/historical_examples.py
 python -B checks/wilson_audit.py
+python -B checks/even_plaquette.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
-[version and commands](checks/README.md#lean). Neither script needs
+[version and commands](checks/README.md#lean). None of the scripts need
 network access or private input data.
 
 ## What can be reproduced
 
 The [pinned research edition](https://github.com/TECT-OpenPhysics/TECT-YM/tree/f40fde1660cbf145ff27f021882be55aa7c3ec29)
-contains the calculations and the proofs discussed here. The
+contains the earlier odd-sector results. The centered path note and
+its check were added later. For those, use the same revision of both
+files. The
 [reproduction guide](checks/README.md) lists commands and versions.
 
 - **Python** checks finite examples, exact rational inequalities and the
-  message identities used to handle the denominator.
+  message identities used to handle the denominator. The new check
+  includes the time weight and the period-two moment calculation.
 - **Lean** checks six auxiliary implications, including the weighted
-  finite estimate and scalar inequalities, under stated hypotheses.
+  finite estimate and scalar inequalities, under stated hypotheses. These lemmas concern the earlier audit.
 - **Analytic inputs** include the conditional gradient argument, the
   Perron endpoint limit and the trace sign argument. They require
   mathematical review beyond these executable checks.
 
-The two rectangles leave part of the coupling box untreated. Extension
-to general centered even observables requires control of the covariance
-of exterior conditional means. Changing the graph during physical time
+The two rectangles leave part of the coupling box untreated. The new
+centered result covers only the stated subset of K. Changing the graph during physical time
 would require a justified joint law. The results establish neither a
 microscopic derivation from TECT nor a continuum Yang–Mills mass gap.
 

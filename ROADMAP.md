@@ -9,7 +9,7 @@ which new evidence would change the conclusions.
 | Can the proposed scalar covariance be represented by a positive heat mixture? | A full-axis obstruction, plus a separate resolvent construction | A justified connection between any replacement and the original theory |
 | Does a background estimate extend to a dynamical connection? | Covariance of finite cochain operators and a narrow linear reflection test | A dynamical gauge-invariant construction and an adequate reflection-positive observable algebra |
 | Is decay uniform for the chosen odd observables? | The [path estimate](notes/wilson-sewing.md) for a union of two closed rectangles | Control on the remainder of the target rectangle with spatial coupling up to 0.7 and temporal coupling up to 1.3 |
-| Does the result extend to centered even observables? | Conditional odd means vanish by symmetry | A separate estimate for the covariance of conditional means after the exterior is averaged |
+| Does the result extend to centered even observables? | The [centered path bound](notes/even-plaquette.md) covers 6s + t ≤ 1.729 within the original box, including the exterior means | Independent review of the pinned limit and smoothing argument. Even-sector control elsewhere remains open |
 | Can the spatial graph change during a path? | [Haar isometries](evidence/kelvin-and-refinement.md) preserve projections and winding observables | A specified physical joint law between unequal rows and bounds with its own normalization |
 | What survives the limit? | Uniform bounds on stated finite systems | Construction of limiting states, nontriviality, reconstruction and a physical spectral argument |
 
@@ -17,7 +17,8 @@ which new evidence would change the conclusions.
 
 The most useful independent checks concern the passage to Perron
 endpoints, the conditional variance proof for odd periodic sizes, and
-the sign argument for the winding norm. A counterexample should specify
+the sign argument for the winding norm. For the even plaquette, test
+the time weight, the boundary cut and the period-two moment calculation. A counterexample should specify
 the graph, the ordered list of couplings, the observables and the
 normalization. A failure of a numerical bound can be reported with the
 smallest reproducing input and the exact check that fails.
