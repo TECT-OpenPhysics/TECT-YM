@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all sixteen commands. They were tested with
+From the repository root, run all seventeen commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -23,6 +23,7 @@ python -B checks/momentum_audit.py
 python -B checks/curvature.py
 python -B checks/curvature_audit.py
 python -B checks/global_minimum.py
+python -B checks/global_audit.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -190,6 +191,13 @@ energy against squared distance. Synthetic coefficients probe
 crossings. The operator and infinite-volume arguments need separate
 mathematical review.
 
+The seventeenth script tests the [global audit](../notes/global-audit.md).
+It checks 1,080 symbols, 8,640 reciprocal shifts, 864 asymmetric
+perturbations, 192 cosine modes, 10 edge signs and 1,780 residue
+pairs. The script verifies scalar margins and the conversion of
+the threshold volume to the time coefficient. The operator and
+measure arguments require mathematical review.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -204,8 +212,9 @@ mathematical review.
 [MomentumBand](MomentumBand.lean),
 [MomentumAudit](MomentumAudit.lean),
 [PlaquetteCurvature](PlaquetteCurvature.lean),
-[PlaquetteCurvatureAudit](PlaquetteCurvatureAudit.lean) and
-[PlaquetteGlobalMinimum](PlaquetteGlobalMinimum.lean) import Mathlib only. The
+[PlaquetteCurvatureAudit](PlaquetteCurvatureAudit.lean),
+[PlaquetteGlobalMinimum](PlaquetteGlobalMinimum.lean) and
+[PlaquetteGlobalAudit](PlaquetteGlobalAudit.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -227,6 +236,7 @@ momentum_audit="$PWD/checks/MomentumAudit.lean"
 curvature="$PWD/checks/PlaquetteCurvature.lean"
 curvature_audit="$PWD/checks/PlaquetteCurvatureAudit.lean"
 global_minimum="$PWD/checks/PlaquetteGlobalMinimum.lean"
+global_audit="$PWD/checks/PlaquetteGlobalAudit.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -245,11 +255,12 @@ lake env lean "$momentum_audit"
 lake env lean "$curvature"
 lake env lean "$curvature_audit"
 lake env lean "$global_minimum"
+lake env lean "$global_audit"
 ```
 
-With a prepared checkout, use the final fourteen commands with
+With a prepared checkout, use the final fifteen commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all fourteen sets of declarations from that checkout,
+zero. To inspect the axioms of all fifteen sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -336,6 +347,12 @@ zero. To inspect the axioms of all fourteen sets of declarations from that check
     echo "#print axioms TectYM.PlaquetteGlobalMinimum.$name"
   done
 } | lake env lean --stdin
+{ cat "$global_audit"
+  for name in second_minor stiffness pair_slack form_margin physical_margin window_factor
+  do
+    echo "#print axioms TectYM.PlaquetteGlobalAudit.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -385,7 +402,9 @@ curvature margins, rate division and mass bounds. The thirteenth
 set checks the full-row contour constant, generating functions,
 the rate denominator and the grid error. The fourteenth set tests
 the cosine loss, sign correction, rate and energy margins, a seam
-determinant and an overlap implication. Infinite-dimensional
+determinant and an overlap implication. The fifteenth set covers
+a principal minor, two form inequalities, the scaled margins and
+the window-to-time coefficient. Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 
 [Back to TECT-YM](../README.md)

@@ -39,7 +39,9 @@ The [kinetic mass argument](notes/curvature.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/fe0ae6d3f31a636509b86ae3af6e4b1123cafde5).
 The [curvature audit](notes/curvature-audit.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/3d5abd9eb1c43b5ef6475b2130b2d4f2a7616a46).
-For the [global minimum](notes/global-minimum.md), cite the full commit hash of
+The [global minimum](notes/global-minimum.md) has a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/426f01bbff212e5a6a01d3aec8d651f30066c563).
+For the [global audit](notes/global-audit.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)

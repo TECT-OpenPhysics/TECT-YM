@@ -188,6 +188,13 @@ at large physical delay. The ordinary row has no eigenvector at
 that threshold. This internal result awaits independent review.
 It gives no continuum mass-gap theorem or microscopic TECT derivation.
 
+The [global audit](notes/global-audit.md) improves the lower bound
+to $F d(p)^2/(46a)$ by a quadratic form estimate. It recovers the
+coefficient of the local correlation from the integrated energy
+window and gives an error one inverse power of physical time
+smaller. It shares the earlier analytic inputs. Independent
+external review remains open.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -206,7 +213,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all sixteen scripts.
+for all seventeen scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -225,6 +232,7 @@ python -B checks/momentum_audit.py
 python -B checks/curvature.py
 python -B checks/curvature_audit.py
 python -B checks/global_minimum.py
+python -B checks/global_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the

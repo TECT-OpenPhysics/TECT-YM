@@ -147,5 +147,9 @@ places the unique minimum at zero momentum despite boundary crossings.
 The stationary invariant row has the same excitation threshold as
 the lowest plaquette mode at fixed spacing.
 
+**16 December, global audit.** The [internal rederivation](notes/global-audit.md)
+uses incidence counts, joint spectral support and an energy window
+to check the fixed-spacing minimum and the local amplitude.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

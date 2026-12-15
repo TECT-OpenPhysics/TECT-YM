@@ -36,8 +36,9 @@ kinetic mass of this band at fixed positive couplings. The
 differences with the limiting derivative and checks the clock sums.
 The [full-zone comparison](notes/global-minimum.md) locates the
 unique minimum and identifies the sharp threshold on the stationary
-gauge-invariant row. Check the infinite-volume form inequality and
-the integrated local weight independently. The full quartic term,
+gauge-invariant row. The [internal audit](notes/global-audit.md)
+tests joint spectral support and the local threshold coefficient.
+Independent mathematical review remains open. The full quartic term,
 larger coupling region, relativistic interpretation and continuum
 scaling remain open.
 
