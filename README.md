@@ -104,6 +104,15 @@ of the contraction region. The result concerns the cyclic fluctuation
 measure at fixed spacing. Internal splitting, a particle interpretation
 and extension to the larger region remain open.
 
+The [band audit](notes/plaquette-band-audit.md) gives a second internal
+derivation using invariant graphs and the first two physical moments.
+On the same interval it improves the squared weight on the band to
+at least $32767/131072$. For one plane orientation and periods at
+least three the upper edge carries at least $2/25$. The locations
+and weights of both symmetry components converge separately.
+If their locations merge, dividing out the leading exponential need
+not preserve the order of limits for the remaining amplitude.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -150,19 +159,19 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   cover the period-two coefficient, a four-link tensor comparison
   and first-exit estimates for boundary effects. The fluctuation tests
   include periodic incidence counts and conditional noise moments. Band checks
-  include short cycles and an exact finite example of vacuum normalization.
+  include short cycles and an exact finite example of vacuum normalization. The audit
+  checks support parity, coupled subspaces and metric errors.
 - **Lean** checks six auxiliary implications in the earlier Wilson
   audit, six scalar lemmas in the direct transfer audit and six
   scalar implications each for the local, summed and adversarial
-  fluctuation results. Six further implications concern the upper band.
-  The analytic
-  hypotheses remain subject to mathematical review.
+  fluctuation results. The band proof and audit each add six scalar
+  implications. The analytic hypotheses remain subject to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the
   Perron endpoint limit, trace sign argument, Gaussian disintegration,
   the transport comparison, Poisson representation and limiting
   fluctuation space, analytic vacuum coordinates and the physical
-  projection weights. They require
-  mathematical review beyond these executable checks.
+  projection weights. The graph equations and stationary derivatives
+  also require mathematical review beyond these executable checks.
 
 The two rectangles leave part of the coupling box untreated. The new
 centered result covers only the stated subset of K. Changing the graph during physical time

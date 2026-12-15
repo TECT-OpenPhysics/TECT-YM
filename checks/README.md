@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all eight commands. They were tested with
+From the repository root, run all nine commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -15,6 +15,7 @@ python -B checks/plaquette_limit.py
 python -B checks/zero_momentum.py
 python -B checks/fluctuation_audit.py
 python -B checks/plaquette_band.py
+python -B checks/band_audit.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -108,14 +109,25 @@ ratio is 5103/419903. Nine moments test the observable derivative.
 The script also checks vanishing weights and grid moment bounds.
 The binary example tests algebra only. The SU(2) proof keeps all spins.
 
+The ninth script accompanies the [band audit](../notes/plaquette-band-audit.md).
+Look for 1,089 tensor multiplicities and ranks 12, 3, 3, 3, 3 at
+periods two through six. It compares local and full conjugations
+in a finite alphabet and checks two complementary invariant graphs.
+In a three-state example it compares 13 moments. The true weight is
+4/5 and the wrong coordinate metric gives 2978/18225. The estimates
+give a floor of 32767/131072 for the Wilson argument. The 512 limit
+tests include merging and disappearing atoms. Only the analytic
+argument establishes the results for arbitrary periods and delays.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
 [CenteredTransferAudit](CenteredTransferAudit.lean),
 [PlaquetteLimit](PlaquetteLimit.lean),
 [ZeroMomentum](ZeroMomentum.lean),
-[FluctuationAudit](FluctuationAudit.lean) and
-[PlaquetteBand](PlaquetteBand.lean) import Mathlib only. The
+[FluctuationAudit](FluctuationAudit.lean),
+[PlaquetteBand](PlaquetteBand.lean) and
+[BandAudit](BandAudit.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -129,6 +141,7 @@ plaquette="$PWD/checks/PlaquetteLimit.lean"
 zero="$PWD/checks/ZeroMomentum.lean"
 fluctuation="$PWD/checks/FluctuationAudit.lean"
 band="$PWD/checks/PlaquetteBand.lean"
+band_audit="$PWD/checks/BandAudit.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -139,11 +152,12 @@ lake env lean "$plaquette"
 lake env lean "$zero"
 lake env lean "$fluctuation"
 lake env lean "$band"
+lake env lean "$band_audit"
 ```
 
-With a prepared checkout, use the final six commands with
+With a prepared checkout, use the final seven commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all six sets of declarations from that checkout,
+zero. To inspect the axioms of all seven sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -182,6 +196,12 @@ zero. To inspect the axioms of all six sets of declarations from that checkout,
     echo "#print axioms TectYM.PlaquetteBand.$name"
   done
 } | lake env lean --stdin
+{ cat "$band_audit"
+  for name in doublet local_sum graph second_derivative two_moments ratio_defect
+  do
+    echo "#print axioms TectYM.BandAudit.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The expected list for each declaration is
@@ -207,6 +227,9 @@ laws or construct the quotient. The sixth six check a harmonic
 inequality, radius loss, contraction bound, separation, a Cauchy
 estimate and branch visibility. Harmonic analysis, the operator
 coordinates, resolvent, Perron identity and limit arguments remain
-analytic.
+analytic. The last six cover the doublet ratio, local sum, graph
+bounds, stationary second derivative, two-moment witness and ratio
+defect. They take the operator bounds as hypotheses. The earlier
+PlaquetteBand file gives two unused-variable warnings.
 
 [Back to TECT-YM](../README.md)

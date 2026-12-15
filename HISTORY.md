@@ -102,5 +102,11 @@ free upper eigenspace for a small positive interval of spatial
 couplings. A separate calculation of physical weights controls
 both orders of limits for the decay rate of a plane sum.
 
+**15 December, upper band audit.** The [new derivation](notes/plaquette-band-audit.md)
+reconstructs all free multipliers from tensor powers. Two invariant
+graphs isolate the cluster, and an estimate using zero and one time
+step strengthens the physical weight bound. A merging pair illustrates
+a failure of amplitude interchange.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
