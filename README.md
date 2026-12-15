@@ -152,7 +152,10 @@ zero momentum. It increases between zero and one specified point
 on the body diagonal, where the other two energies coincide.
 This proves nonconstant dispersion in the fixed-spacing fluctuation
 space. The curvature sign, effective mass and particle interpretation
-remain open. The argument is internal and needs independent review.
+remain open. The [internal adversarial audit](notes/momentum-audit.md) recovers
+the same ordering by a one-sided calculation. It bounds the physical
+weight error $\|W_N(p)-I/4\|_2$ by $2^{55}s^2$ and sharpens the
+two-point energy comparison. External review remains open.
 
 ## Explore the earlier work
 
@@ -172,7 +175,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all twelve scripts.
+for all thirteen scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -187,6 +190,7 @@ python -B checks/band_audit.py
 python -B checks/plane_splitting.py
 python -B checks/splitting_audit.py
 python -B checks/momentum_band.py
+python -B checks/momentum_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -210,13 +214,15 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   tests check shared links, short surfaces, the cube and the remainder. The connected
   path tests include 192 finite time windows and a second cube calculation.
   The Fourier tests cover phase signs, periodic incidence, spectral
-  weights and a crossing example.
+  weights and a crossing example. The audit compares full Fourier
+  symbols with periodic incidence and counts cube color indices.
 - **Lean** checks six auxiliary implications in the earlier Wilson
   audit, six scalar lemmas in the direct transfer audit and six
   scalar implications each for the local, summed and adversarial
   fluctuation results. The band proof, band audit and two splitting
   calculations each add six scalar implications. The Fourier band adds
-  six further scalar statements. The analytic hypotheses remain subject
+  six further scalar statements. Its audit adds five scalar lemmas
+  and one ring identity. The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the
   Perron endpoint limit, trace sign argument, Gaussian disintegration,

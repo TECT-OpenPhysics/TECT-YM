@@ -28,9 +28,11 @@ limit. It records a corrected boundary factor in the new path sum.
 External review of the analytic radius, the invariant graphs and
 the recovery of physical weights is welcome.
 The [momentum band](notes/momentum-band.md) extends the isolated
-cluster to all momenta on this small coupling interval. Independent
-review should test the character sums, the physical weight matrix and
-the two spatial hopping terms. Isolation on the rest of the coupling
+cluster to all momenta on this small coupling interval. The [internal audit](notes/momentum-audit.md)
+bounds the projected weight error and rederives both hopping terms.
+The next question is whether the second momentum derivative of the
+remainder can be bounded strictly below the leading curvature.
+A bound on values alone is insufficient. Isolation on the rest of the coupling
 region, effective mass and particle interpretation remain open.
 
 ## How to review this work

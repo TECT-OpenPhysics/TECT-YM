@@ -125,5 +125,11 @@ give continuous ordered energies. Comparing the two spatial hopping
 terms on a body diagonal detects a nonconstant analytic lowest branch
 near zero momentum at positive spatial coupling.
 
+**15 December, momentum audit.** The [direct projection calculation](notes/momentum-audit.md)
+shows that the physical band weight has zero first derivative at
+zero spatial coupling. A separate sign filter recovers analytic
+matrix entries. The finite checks include an odd-period signed
+stabilizer and the inverse incidence of each face in two cubes.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
