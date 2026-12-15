@@ -137,5 +137,10 @@ At fixed positive couplings, this gives a strictly positive isotropic
 curvature and finite kinetic mass of the lowest plaquette mode.
 The calculation separates opposite and adjacent faces of a cube.
 
+**15 December, curvature audit.** The [second calculation](notes/curvature-audit.md)
+checks the kinetic mass by deleting disconnected spatial couplings
+and summing integer insertion times. It improves two error bounds
+and gives a quantitative estimate for physical momentum differences.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

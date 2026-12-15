@@ -167,7 +167,12 @@ $F=C_2(t)s^2+3s^4/64$. For spatial spacing $\ell$ and $\hbar=1$
 the kinetic mass $1/(\ell^2\kappa)$ is positive and finite.
 The proof bounds the spatial second moment before differentiating.
 Actual grid differences converge to the same curvature.
-This internal argument needs independent review. It gives no
+The [curvature audit](notes/curvature-audit.md) compares the analytic
+derivative with actual energy differences using a separate bound
+on the finite-size error. It derives the two cube contributions
+from a stationary correlation including insertions outside the two
+observation times. Both arguments are internal. External review
+is open. These results give no
 finite mass at $s=0$, relativistic particle or continuum conclusion.
 
 ## Explore the earlier work
@@ -188,7 +193,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all fourteen scripts.
+for all fifteen scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -205,6 +210,7 @@ python -B checks/splitting_audit.py
 python -B checks/momentum_band.py
 python -B checks/momentum_audit.py
 python -B checks/curvature.py
+python -B checks/curvature_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -231,7 +237,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   weights and a crossing example. The audit compares full Fourier
   symbols with periodic incidence and counts cube color indices.
   The curvature checks include range, lift ties, ordered cube terms
-  and exact derivative margins.
+  and exact derivative margins. The audit adds direct integer times,
+  a separate Haar quadrature and a finite-size comparison.
 - **Lean** checks six auxiliary implications in the earlier Wilson
   audit, six scalar lemmas in the direct transfer audit and six
   scalar implications each for the local, summed and adversarial
@@ -239,7 +246,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   calculations each add six scalar implications. The Fourier band adds
   six further scalar statements. Its audit adds five scalar lemmas
   and one ring identity. Six additional implications check curvature
-  and mass algebra. The analytic hypotheses remain subject
+  and mass algebra. Six more address the contour constant, time
+  sums and grid comparison. The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the
   Perron endpoint limit, trace sign argument, Gaussian disintegration,

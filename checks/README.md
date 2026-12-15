@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all fourteen commands. They were tested with
+From the repository root, run all fifteen commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -21,6 +21,7 @@ python -B checks/splitting_audit.py
 python -B checks/momentum_band.py
 python -B checks/momentum_audit.py
 python -B checks/curvature.py
+python -B checks/curvature_audit.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -170,6 +171,15 @@ upper scaled curvature margins are 4093/24768 and 16393/73152.
 The 24 finite similarity examples test algebra only. The infinite
 spin space, graph range proof and grid limit need analytic review.
 
+The fifteenth script tests the [curvature audit](../notes/curvature-audit.md).
+It generates 16,071 rooted sets for periods three through nine and
+checks 1,137 tied displacements for a fixed root. The separate
+Haar sum has 1,024 assignments. Integer insertion heights give
+numerators [1,12,39,56,39,12,1] and [1,8,26,36,26,8,1] for
+opposite and adjacent faces in ascending powers. Both share the
+denominator $(1-x^2)^3$. Time tails are tested through power six.
+The two scaled row error bounds are 1/32768 and 1/8192.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -182,8 +192,9 @@ spin space, graph range proof and grid limit need analytic review.
 [PlaneSplitting](PlaneSplitting.lean),
 [SplittingAudit](SplittingAudit.lean),
 [MomentumBand](MomentumBand.lean),
-[MomentumAudit](MomentumAudit.lean) and
-[PlaquetteCurvature](PlaquetteCurvature.lean) import Mathlib only. The
+[MomentumAudit](MomentumAudit.lean),
+[PlaquetteCurvature](PlaquetteCurvature.lean) and
+[PlaquetteCurvatureAudit](PlaquetteCurvatureAudit.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -203,6 +214,7 @@ split_audit="$PWD/checks/SplittingAudit.lean"
 momentum="$PWD/checks/MomentumBand.lean"
 momentum_audit="$PWD/checks/MomentumAudit.lean"
 curvature="$PWD/checks/PlaquetteCurvature.lean"
+curvature_audit="$PWD/checks/PlaquetteCurvatureAudit.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -219,11 +231,12 @@ lake env lean "$split_audit"
 lake env lean "$momentum"
 lake env lean "$momentum_audit"
 lake env lean "$curvature"
+lake env lean "$curvature_audit"
 ```
 
-With a prepared checkout, use the final twelve commands with
+With a prepared checkout, use the final thirteen commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all twelve sets of declarations from that checkout,
+zero. To inspect the axioms of all thirteen sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -298,6 +311,12 @@ zero. To inspect the axioms of all twelve sets of declarations from that checkou
     echo "#print axioms TectYM.PlaquetteCurvature.$name"
   done
 } | lake env lean --stdin
+{ cat "$curvature_audit"
+  for name in contour_budget height_difference opposite_sum adjacent_sum quotient_error grid_comparison
+  do
+    echo "#print axioms TectYM.PlaquetteCurvatureAudit.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -343,6 +362,9 @@ The eleventh set checks the right transfer cost, the quotient rule
 algebra, the differentiated idempotent, the quadratic weight error,
 tail conversion and the two-error comparison. The twelfth set checks
 tail addition, the two cube polynomials, the diagonal identity,
-curvature margins, rate division and mass bounds.
+curvature margins, rate division and mass bounds. The thirteenth
+set checks the full-row contour constant, generating functions,
+the rate denominator and the grid error. Infinite-dimensional
+analytic arguments remain subject to mathematical review.
 
 [Back to TECT-YM](../README.md)

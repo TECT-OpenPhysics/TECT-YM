@@ -31,10 +31,10 @@ The [momentum band](notes/momentum-band.md) extends the isolated
 cluster to all momenta on this small coupling interval. The [internal audit](notes/momentum-audit.md)
 bounds the projected weight error and rederives both hopping terms.
 The [curvature estimate](notes/curvature.md) gives a positive
-kinetic mass of this band at fixed positive couplings. Test the
-marked support recursion, the six-face contribution at nonzero
-temporal coupling and the analytic interpolation against physical
-grid differences. The full quartic coefficient, larger coupling
+kinetic mass of this band at fixed positive couplings. The
+[internal audit](notes/curvature-audit.md) compares physical grid
+differences with the limiting derivative and checks the clock sums.
+The global minimum, full quartic coefficient, larger coupling
 region, relativistic interpretation and continuum scaling remain open.
 
 ## How to review this work
