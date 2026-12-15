@@ -151,5 +151,9 @@ the lowest plaquette mode at fixed spacing.
 uses incidence counts, joint spectral support and an energy window
 to check the fixed-spacing minimum and the local amplitude.
 
+**16 December, joint time and volume limit.** The [finite-size law](notes/joint-limit.md)
+controls the accumulated gap error and connects both local amplitudes
+at fixed positive couplings.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

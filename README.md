@@ -195,6 +195,19 @@ window and gives an error one inverse power of physical time
 smaller. It shares the earlier analytic inputs. Independent
 external review remains open.
 
+### How does finite size change the decay?
+
+At the same fixed positive couplings the [joint limit](notes/joint-limit.md)
+connects the finite zero line to the infinite-volume local signal.
+For $u=\kappa n a/N^2$, the profile is the three-dimensional Gaussian
+sum $\sum_{j\in\mathbb Z^3}\exp(-2\pi^2u|j|^2)$. It multiplies
+the zero-character weight divided by the volume and the finite-gap
+exponential. The true infinite gap can replace the finite gap on
+times of order $N^2$ by an explicit accumulated error estimate.
+The first correction is expressed in limiting derivatives. Their
+full numerical values are not evaluated. The analytic inputs and
+the new summation argument await independent mathematical review.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -213,7 +226,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all seventeen scripts.
+for all eighteen scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -233,6 +246,7 @@ python -B checks/curvature.py
 python -B checks/curvature_audit.py
 python -B checks/global_minimum.py
 python -B checks/global_audit.py
+python -B checks/joint_limit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -262,6 +276,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   and exact derivative margins. The audit adds direct integer times,
   a separate Haar quadrature and a finite-size comparison. The global
   comparison tests signs, coincidences, row bounds and seam margins.
+  The joint limit adds gap tails, synthetic weights and dual Gaussian sums.
 - **Lean** checks six auxiliary implications in the earlier Wilson
   audit, six scalar lemmas in the direct transfer audit and six
   scalar implications each for the local, summed and adversarial
@@ -271,7 +286,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   and one ring identity. Six additional implications check curvature
   and mass algebra. Six more address the contour constant, time
   sums and grid comparison. The global result adds six auxiliary
-  inequalities and identities. The analytic hypotheses remain subject
+  inequalities and identities. The joint limit adds six scalar lemmas.
+  The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the
   Perron endpoint limit, trace sign argument, Gaussian disintegration,
