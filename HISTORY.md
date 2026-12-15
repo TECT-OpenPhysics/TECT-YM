@@ -120,5 +120,10 @@ A finite-window test caught a missing factor in the new boundary
 term. Its correction preserves the earlier slope. The audit also
 bounds the remainder and resolves the intermediate time regime.
 
+**15 December, spatial momentum.** The [three Fourier modes](notes/momentum-band.md)
+give continuous ordered energies. Comparing the two spatial hopping
+terms on a body diagonal detects a nonconstant analytic lowest branch
+near zero momentum at positive spatial coupling.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

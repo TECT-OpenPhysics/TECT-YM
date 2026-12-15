@@ -137,6 +137,23 @@ to zero with $ns^2$ approaching a finite value $u$, the amplitude
 above tends to $1/12+e^{-C_2(t)u}/6$. The original duration is $na$.
 This is an internal calculation using the prior band results.
 
+### Does the energy depend on momentum?
+
+For $N\ge3$, $0<t\le1.3$ and $0\le s\le2^{-62}$, the
+[Fourier band argument](notes/momentum-band.md) gives three modes
+at each spatial momentum in the gauge-invariant, center-even sector.
+The separation from the lower transfer spectrum and the positive
+matrix weight of the three plane sources are uniform in volume.
+The ordered limiting energies are continuous. A single polarization
+can miss a mode. At crossings use the full coincident subspace.
+
+For $s>0$ the lowest band energy is simple and real analytic near
+zero momentum. It increases between zero and one specified point
+on the body diagonal, where the other two energies coincide.
+This proves nonconstant dispersion in the fixed-spacing fluctuation
+space. The curvature sign, effective mass and particle interpretation
+remain open. The argument is internal and needs independent review.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -155,7 +172,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all seven scripts.
+for all twelve scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -165,6 +182,11 @@ python -B checks/centered_audit.py
 python -B checks/plaquette_limit.py
 python -B checks/zero_momentum.py
 python -B checks/fluctuation_audit.py
+python -B checks/plaquette_band.py
+python -B checks/band_audit.py
+python -B checks/plane_splitting.py
+python -B checks/splitting_audit.py
+python -B checks/momentum_band.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -187,11 +209,15 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   checks support parity, coupled subspaces and metric errors. The splitting
   tests check shared links, short surfaces, the cube and the remainder. The connected
   path tests include 192 finite time windows and a second cube calculation.
+  The Fourier tests cover phase signs, periodic incidence, spectral
+  weights and a crossing example.
 - **Lean** checks six auxiliary implications in the earlier Wilson
   audit, six scalar lemmas in the direct transfer audit and six
   scalar implications each for the local, summed and adversarial
   fluctuation results. The band proof, band audit and two splitting
-  calculations each add six scalar implications. The analytic hypotheses remain subject to mathematical review.
+  calculations each add six scalar implications. The Fourier band adds
+  six further scalar statements. The analytic hypotheses remain subject
+  to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the
   Perron endpoint limit, trace sign argument, Gaussian disintegration,
   the transport comparison, Poisson representation and limiting

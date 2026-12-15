@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all eleven commands. They were tested with
+From the repository root, run all twelve commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -18,6 +18,7 @@ python -B checks/plaquette_band.py
 python -B checks/band_audit.py
 python -B checks/plane_splitting.py
 python -B checks/splitting_audit.py
+python -B checks/momentum_band.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -141,6 +142,13 @@ is at most 1/393216, rounded up to a dyadic bound in the proof.
 The two-sided path, analytic continuation and infinite-space limit
 require the argument in the note.
 
+The twelfth script checks the [momentum band](../notes/momentum-band.md).
+It counts signed phase transformations at periods three to six and
+verifies the twelve link neighbors and ten cube neighbors at periods
+three to eight. Check for the weight bound 32767/131072, diagonal
+margin 4095/65536, 36 cutoff tests and three crossing examples.
+These are finite controls on the analytic argument.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -150,8 +158,9 @@ require the argument in the note.
 [FluctuationAudit](FluctuationAudit.lean),
 [PlaquetteBand](PlaquetteBand.lean),
 [BandAudit](BandAudit.lean),
-[PlaneSplitting](PlaneSplitting.lean) and
-[SplittingAudit](SplittingAudit.lean) import Mathlib only. The
+[PlaneSplitting](PlaneSplitting.lean),
+[SplittingAudit](SplittingAudit.lean) and
+[MomentumBand](MomentumBand.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -168,6 +177,7 @@ band="$PWD/checks/PlaquetteBand.lean"
 band_audit="$PWD/checks/BandAudit.lean"
 splitting="$PWD/checks/PlaneSplitting.lean"
 split_audit="$PWD/checks/SplittingAudit.lean"
+momentum="$PWD/checks/MomentumBand.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -181,11 +191,12 @@ lake env lean "$band"
 lake env lean "$band_audit"
 lake env lean "$splitting"
 lake env lean "$split_audit"
+lake env lean "$momentum"
 ```
 
-With a prepared checkout, use the final nine commands with
+With a prepared checkout, use the final ten commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all nine sets of declarations from that checkout,
+zero. To inspect the axioms of all ten sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -242,6 +253,12 @@ zero. To inspect the axioms of all nine sets of declarations from that checkout,
     echo "#print axioms TectYM.SplittingAudit.$name"
   done
 } | lake env lean --stdin
+{ cat "$momentum"
+  for name in character_cost band_gap weight momentum_gap diagonal survives
+  do
+    echo "#print axioms TectYM.MomentumBand.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The expected list for each declaration is
@@ -278,6 +295,9 @@ unused-variable warning. The graph construction and Wilson
 integrals remain analytic. The ninth set covers the symmetric cost,
 the connected response identity, a sign bound, the cube prefactor,
 contour constants and relative error. It assumes the infinite sums
-and operator estimates proved in the accompanying note.
+and operator estimates proved in the accompanying note. The tenth
+set checks scalar character costs, the outer gap, the weight test,
+the inner gap and two diagonal inequalities. The Fourier chart,
+projection and limiting dispersion arguments remain analytic.
 
 [Back to TECT-YM](../README.md)

@@ -27,8 +27,11 @@ recovers the splitting and gives a joint small-coupling and long-time
 limit. It records a corrected boundary factor in the new path sum.
 External review of the analytic radius, the invariant graphs and
 the recovery of physical weights is welcome.
-Isolation on the rest of the region and any claim about a dispersing
-particle remain open.
+The [momentum band](notes/momentum-band.md) extends the isolated
+cluster to all momenta on this small coupling interval. Independent
+review should test the character sums, the physical weight matrix and
+the two spatial hopping terms. Isolation on the rest of the coupling
+region, effective mass and particle interpretation remain open.
 
 ## How to review this work
 
