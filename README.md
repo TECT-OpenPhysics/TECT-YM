@@ -208,6 +208,13 @@ The first correction is expressed in limiting derivatives. Their
 full numerical values are not evaluated. The analytic inputs and
 the new summation argument await independent mathematical review.
 
+The [joint audit](notes/joint-audit.md) obtains the same three
+regimes from a bounded polynomial in the physical rate and checks
+the Gaussian coefficient with the periodic heat equation. It
+sharpens the gap shift on the actual momentum grid and shows why
+integer time rounding can change the first correction at a fixed
+limiting argument. Independent external review remains open.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -226,7 +233,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all eighteen scripts.
+for all nineteen scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -247,6 +254,7 @@ python -B checks/curvature_audit.py
 python -B checks/global_minimum.py
 python -B checks/global_audit.py
 python -B checks/joint_limit.py
+python -B checks/joint_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -277,6 +285,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   a separate Haar quadrature and a finite-size comparison. The global
   comparison tests signs, coincidences, row bounds and seam margins.
   The joint limit adds gap tails, synthetic weights and dual Gaussian sums.
+  The audit tests grid aliases, polynomial filtering and mixed quartic terms.
 - **Lean** checks six auxiliary implications in the earlier Wilson
   audit, six scalar lemmas in the direct transfer audit and six
   scalar implications each for the local, summed and adversarial
@@ -286,7 +295,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   and one ring identity. Six additional implications check curvature
   and mass algebra. Six more address the contour constant, time
   sums and grid comparison. The global result adds six auxiliary
-  inequalities and identities. The joint limit adds six scalar lemmas.
+  inequalities and identities. The joint limit and its audit each add six scalar lemmas.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

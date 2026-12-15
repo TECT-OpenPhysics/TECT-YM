@@ -155,5 +155,9 @@ to check the fixed-spacing minimum and the local amplitude.
 controls the accumulated gap error and connects both local amplitudes
 at fixed positive couplings.
 
+**16 December, joint-limit audit.** The [internal audit](notes/joint-audit.md)
+checks physical weights and the first correction, improves the gap
+shift bound and identifies a rounding term at diffusive times.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all eighteen commands. They were tested with
+From the repository root, run all nineteen commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -25,6 +25,7 @@ python -B checks/curvature_audit.py
 python -B checks/global_minimum.py
 python -B checks/global_audit.py
 python -B checks/joint_limit.py
+python -B checks/joint_audit.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -205,6 +206,12 @@ and 72 synthetic weight cases. Nine pairs of dual Gaussian sums
 and six synthetic bands are floating-point diagnostics. These
 checks do not establish the uniform analytic estimates.
 
+The nineteenth script tests the [joint audit](../notes/joint-audit.md).
+There are 6,232 coordinate checks, 5,928 aliases, 384 filter cases,
+24 finite correction sums and 18 floating heat-kernel diagnostics.
+The analytic input, spectral estimates and limiting arguments
+require independent mathematical review.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -221,8 +228,9 @@ checks do not establish the uniform analytic estimates.
 [PlaquetteCurvature](PlaquetteCurvature.lean),
 [PlaquetteCurvatureAudit](PlaquetteCurvatureAudit.lean),
 [PlaquetteGlobalMinimum](PlaquetteGlobalMinimum.lean),
-[PlaquetteGlobalAudit](PlaquetteGlobalAudit.lean) and
-[PlaquetteJointLimit](PlaquetteJointLimit.lean) import Mathlib only. The
+[PlaquetteGlobalAudit](PlaquetteGlobalAudit.lean),
+[PlaquetteJointLimit](PlaquetteJointLimit.lean) and
+[PlaquetteJointAudit](PlaquetteJointAudit.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -246,6 +254,7 @@ curvature_audit="$PWD/checks/PlaquetteCurvatureAudit.lean"
 global_minimum="$PWD/checks/PlaquetteGlobalMinimum.lean"
 global_audit="$PWD/checks/PlaquetteGlobalAudit.lean"
 joint_limit="$PWD/checks/PlaquetteJointLimit.lean"
+joint_audit="$PWD/checks/PlaquetteJointAudit.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -266,11 +275,12 @@ lake env lean "$curvature_audit"
 lake env lean "$global_minimum"
 lake env lean "$global_audit"
 lake env lean "$joint_limit"
+lake env lean "$joint_audit"
 ```
 
-With a prepared checkout, use the final sixteen commands with
+With a prepared checkout, use the final seventeen commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all sixteen sets of declarations from that checkout,
+zero. To inspect the axioms of all seventeen sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -369,6 +379,12 @@ zero. To inspect the axioms of all sixteen sets of declarations from that checko
     echo "#print axioms TectYM.PlaquetteJointLimit.$name"
   done
 } | lake env lean --stdin
+{ cat "$joint_audit"
+  for name in short_step majority_margin filtered_rate grid_absorption cubic_average gaussian_limit
+  do
+    echo "#print axioms TectYM.PlaquetteJointAudit.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -422,7 +438,9 @@ determinant and an overlap implication. The fifteenth set covers
 a principal minor, two form inequalities, the scaled margins and
 the window-to-time coefficient. The sixteenth set covers
 logarithm control, exponent and quartic scaling, a remainder
-identity, the nearest shell and the volume factor. Infinite-dimensional
+identity, the nearest shell and the volume factor. The seventeenth
+set covers a periodic step, binomial and product inequalities,
+the grid bound and correction algebra. Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 
 [Back to TECT-YM](../README.md)

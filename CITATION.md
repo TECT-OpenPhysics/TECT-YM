@@ -43,7 +43,9 @@ The [global minimum](notes/global-minimum.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/426f01bbff212e5a6a01d3aec8d651f30066c563).
 The [global audit](notes/global-audit.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/98bd73dd0b8636ce99ff285681f3405a153312dd).
-For the [joint limit](notes/joint-limit.md), cite the full commit hash of
+The [joint limit](notes/joint-limit.md) has a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/d14b262d65934550d3e475c54301a7e3b8143866).
+For the [joint audit](notes/joint-audit.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)

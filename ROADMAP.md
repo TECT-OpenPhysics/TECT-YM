@@ -39,8 +39,9 @@ unique minimum and identifies the sharp threshold on the stationary
 gauge-invariant row. The [internal audit](notes/global-audit.md)
 tests joint spectral support and the local threshold coefficient.
 The [joint limit](notes/joint-limit.md) resolves the fixed-spacing
-crossover. Check its uniform weight estimate, accumulated shift and
-both asymptotic amplitudes independently.
+crossover. The [internal audit](notes/joint-audit.md) checks
+the accumulated shift, a bounded physical filter and both amplitudes.
+Retain the full Gaussian sum when images exceed the first correction.
 Independent mathematical review remains open. The full quartic term,
 larger coupling region, relativistic interpretation and continuum
 scaling remain open.
