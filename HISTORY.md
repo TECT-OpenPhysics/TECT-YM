@@ -159,5 +159,9 @@ at fixed positive couplings.
 checks physical weights and the first correction, improves the gap
 shift bound and identifies a rounding term at diffusive times.
 
+**16 December, spatial profile.** The [two-site result](notes/spatial-kernel.md)
+controls all same-normal offsets, including the nearest-site
+contrast, and recovers the coincident law and first correction.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

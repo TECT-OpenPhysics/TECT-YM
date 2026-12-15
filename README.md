@@ -215,6 +215,14 @@ sharpens the gap shift on the actual momentum grid and shows why
 integer time rounding can change the first correction at a fixed
 limiting argument. Independent external review remains open.
 
+The [spatial result](notes/spatial-kernel.md) keeps the relative
+phase of two faces of the same normal. For n/N^2 in any compact
+positive interval it gives a periodic heat kernel and first correction
+with absolute errors uniform over the torus. A weighted sum resolves
+even the difference at the next site. Eventual positivity at every
+offset has no practical onset estimate. This is a fixed-spacing
+Euclidean correlation law. External mathematical review remains open.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -233,7 +241,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all nineteen scripts.
+for all twenty scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -255,6 +263,7 @@ python -B checks/global_minimum.py
 python -B checks/global_audit.py
 python -B checks/joint_limit.py
 python -B checks/joint_audit.py
+python -B checks/spatial_kernel.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -286,6 +295,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   comparison tests signs, coincidences, row bounds and seam margins.
   The joint limit adds gap tails, synthetic weights and dual Gaussian sums.
   The audit tests grid aliases, polynomial filtering and mixed quartic terms.
+  The spatial tests use cyclic data, shifted images and spatial contrasts.
 - **Lean** checks six auxiliary implications in the earlier Wilson
   audit, six scalar lemmas in the direct transfer audit and six
   scalar implications each for the local, summed and adversarial
@@ -296,6 +306,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   and mass algebra. Six more address the contour constant, time
   sums and grid comparison. The global result adds six auxiliary
   inequalities and identities. The joint limit and its audit each add six scalar lemmas.
+  The spatial result adds six finite phase, sum and scalar lemmas.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

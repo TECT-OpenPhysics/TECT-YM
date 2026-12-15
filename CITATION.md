@@ -45,7 +45,9 @@ The [global audit](notes/global-audit.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/98bd73dd0b8636ce99ff285681f3405a153312dd).
 The [joint limit](notes/joint-limit.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/d14b262d65934550d3e475c54301a7e3b8143866).
-For the [joint audit](notes/joint-audit.md), cite the full commit hash of
+The [joint audit](notes/joint-audit.md) has a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/25c0c07989de3e3db5d74542db11dfde4b5ab8f3).
+For the [spatial result](notes/spatial-kernel.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)

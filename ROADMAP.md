@@ -42,6 +42,9 @@ The [joint limit](notes/joint-limit.md) resolves the fixed-spacing
 crossover. The [internal audit](notes/joint-audit.md) checks
 the accumulated shift, a bounded physical filter and both amplitudes.
 Retain the full Gaussian sum when images exceed the first correction.
+The [spatial profile](notes/spatial-kernel.md) resolves the same-normal
+covariance down to one lattice step. Check weighted summability,
+the first correction at shifted sites and the peak contrast.
 Independent mathematical review remains open. The full quartic term,
 larger coupling region, relativistic interpretation and continuum
 scaling remain open.
