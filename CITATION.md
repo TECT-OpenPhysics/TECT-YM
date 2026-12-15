@@ -21,8 +21,9 @@ The [thermodynamic plaquette result](notes/plaquette-limit.md)
 has a [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/08f348a846b1210391a6d3ff17aa94e3fed8a961).
 The [zero-momentum result](notes/zero-momentum.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/24c138c13ed56154da38cde856defb883f2fcb32).
-For the [adversarial fluctuation audit](notes/fluctuation-audit.md),
-cite the full commit hash of
+The [adversarial fluctuation audit](notes/fluctuation-audit.md)
+has a [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/c39110317b3c06f6a1c0b9f1ea859f8cdb231bc1).
+For the [plaquette band](notes/plaquette-band.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)

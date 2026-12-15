@@ -15,8 +15,13 @@ which new evidence would change the conclusions.
 | Can a spatial sum retain zero momentum? | [Positive structure factor and spectral weight](notes/zero-momentum.md) with square root volume normalization and positive temporal coupling | The fluctuation space does not supply an ordinary row eigenvector or prove an isolated pole |
 
 The [fluctuation audit](notes/fluctuation-audit.md) verifies separate
-routes to the same bounds. The limit of upper spectral edges would
-require additional control over weight near the edge.
+routes to the same bounds. The [upper band estimate](notes/plaquette-band.md)
+adds uniform control over edge weight for positive temporal coupling
+up to 1.3 and spatial coupling up to $2^{-62}$. It yields a limiting
+atom for the normalized sum. Review the analytic radius, the derivative
+of the stationary observable and the two symmetry components independently.
+Isolation on the rest of the region and any claim about a dispersing
+particle remain open.
 
 ## How to review this work
 

@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all five commands. They were tested with
+From the repository root, run all eight commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -14,6 +14,7 @@ python -B checks/centered_audit.py
 python -B checks/plaquette_limit.py
 python -B checks/zero_momentum.py
 python -B checks/fluctuation_audit.py
+python -B checks/plaquette_band.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -98,13 +99,23 @@ Perron eigenvalue of 715/34 and link denominator of 17/16. The
 finite examples check normalization and possible failures only.
 The full continuous-law proof is in the note.
 
+The eighth script checks the [upper band](../notes/plaquette-band.md).
+It enumerates short cycles and pairs of winding digons for periods
+two to six. The translation ranks are 12, 3, 3, 3, 3. The rational
+separation in units of the free multiplier is 27/64. In a four-link
+binary model the Perron factor is 419903/419823 and the visible
+ratio is 5103/419903. Nine moments test the observable derivative.
+The script also checks vanishing weights and grid moment bounds.
+The binary example tests algebra only. The SU(2) proof keeps all spins.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
 [CenteredTransferAudit](CenteredTransferAudit.lean),
 [PlaquetteLimit](PlaquetteLimit.lean),
-[ZeroMomentum](ZeroMomentum.lean) and
-[FluctuationAudit](FluctuationAudit.lean) import Mathlib only. The
+[ZeroMomentum](ZeroMomentum.lean),
+[FluctuationAudit](FluctuationAudit.lean) and
+[PlaquetteBand](PlaquetteBand.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -117,6 +128,7 @@ centered="$PWD/checks/CenteredTransferAudit.lean"
 plaquette="$PWD/checks/PlaquetteLimit.lean"
 zero="$PWD/checks/ZeroMomentum.lean"
 fluctuation="$PWD/checks/FluctuationAudit.lean"
+band="$PWD/checks/PlaquetteBand.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -126,11 +138,12 @@ lake env lean "$centered"
 lake env lean "$plaquette"
 lake env lean "$zero"
 lake env lean "$fluctuation"
+lake env lean "$band"
 ```
 
-With a prepared checkout, use the final five commands with
+With a prepared checkout, use the final six commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all five sets of declarations from that checkout,
+zero. To inspect the axioms of all six sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -163,6 +176,12 @@ zero. To inspect the axioms of all five sets of declarations from that checkout,
     echo "#print axioms TectYM.FluctuationAudit.$name"
   done
 } | lake env lean --stdin
+{ cat "$band"
+  for name in harmonic radius_loss fixed_control band_gap cauchy_weight visible_top
+  do
+    echo "#print axioms TectYM.PlaquetteBand.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The expected list for each declaration is
@@ -184,6 +203,10 @@ The spatial estimate, conditional law and limiting construction
 require mathematical review. The fifth six check the scalar replacement
 inequality, coloring bound, Poisson rates, noise comparison, null-space
 estimate and spectral minorant. They do not formalize the probability
-laws or construct the quotient.
+laws or construct the quotient. The sixth six check a harmonic
+inequality, radius loss, contraction bound, separation, a Cauchy
+estimate and branch visibility. Harmonic analysis, the operator
+coordinates, resolvent, Perron identity and limit arguments remain
+analytic.
 
 [Back to TECT-YM](../README.md)

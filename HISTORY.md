@@ -96,5 +96,11 @@ retains its norm in the limiting fluctuation space.
 tail and noise constants. It also constructs the zero-momentum space
 from delay inner products and tests the order of limits.
 
+**15 December, a separated plaquette band.** The
+[band calculation](notes/plaquette-band.md) continues the complete
+free upper eigenspace for a small positive interval of spatial
+couplings. A separate calculation of physical weights controls
+both orders of limits for the decay rate of a plane sum.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

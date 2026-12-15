@@ -90,6 +90,20 @@ cannot justify interchanging the spatial limit and the long-time limit.
 The audit retains the earlier sphere bounds, stationary contraction
 and local thermodynamic limit as inputs. External review remains open.
 
+### Isolation near product Haar
+
+At fixed $0<t\le1.3$ and $0\le s\le2^{-62}$, the
+[upper band argument](notes/plaquette-band.md) gives a volume-uniform
+separation in the gauge-invariant, center-even zero-momentum sector.
+The full band has squared weight at least $1/8$ for one normalized
+plane sum. Period two has additional winding pairs. From period
+three onward both symmetry components retain weight, giving at least
+$1/24$ at the upper edge. The spatial and long-time limits of the
+exponential rate agree. This small sufficient interval is only part
+of the contraction region. The result concerns the cyclic fluctuation
+measure at fixed spacing. Internal splitting, a particle interpretation
+and extension to the larger region remain open.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -135,16 +149,19 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   message identities used to handle the denominator. Further checks
   cover the period-two coefficient, a four-link tensor comparison
   and first-exit estimates for boundary effects. The fluctuation tests
-  include periodic incidence counts and conditional noise moments.
+  include periodic incidence counts and conditional noise moments. Band checks
+  include short cycles and an exact finite example of vacuum normalization.
 - **Lean** checks six auxiliary implications in the earlier Wilson
   audit, six scalar lemmas in the direct transfer audit and six
   scalar implications each for the local, summed and adversarial
-  fluctuation results. The analytic
+  fluctuation results. Six further implications concern the upper band.
+  The analytic
   hypotheses remain subject to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the
   Perron endpoint limit, trace sign argument, Gaussian disintegration,
   the transport comparison, Poisson representation and limiting
-  fluctuation space. They require
+  fluctuation space, analytic vacuum coordinates and the physical
+  projection weights. They require
   mathematical review beyond these executable checks.
 
 The two rectangles leave part of the coupling box untreated. The new
