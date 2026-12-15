@@ -108,5 +108,11 @@ graphs isolate the cluster, and an estimate using zero and one time
 step strengthens the physical weight bound. A merging pair illustrates
 a failure of amplitude interchange.
 
+**15 December, symmetry splitting.** The [plane calculation](notes/plane-splitting.md)
+orders the two modes by energy. Its quadratic term comes from a
+shared link. The limiting fourth coefficient comes from the closed
+cube. The proof controls the leading amplitude in both orders of
+large time and large volume at fixed positive couplings.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

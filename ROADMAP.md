@@ -19,8 +19,11 @@ routes to the same bounds. The [upper band estimate](notes/plaquette-band.md)
 adds uniform control over edge weight for positive temporal coupling
 up to 1.3 and spatial coupling up to $2^{-62}$. It yields a limiting
 atom for the normalized sum. The [band audit](notes/plaquette-band-audit.md)
-also tracks the two symmetry components separately. It leaves open
-whether their locations split or coincide at positive spatial coupling.
+also tracks the two symmetry components separately. The [splitting argument](notes/plane-splitting.md)
+orders them for positive spatial coupling on this small interval
+from period three onward. It also controls the leading amplitude
+when normalized at the corresponding volume. Check the intermediate
+vacuum, the six-face term and the uniform complex radius.
 External review of the analytic radius, the invariant graphs and
 the recovery of physical weights is welcome.
 Isolation on the rest of the region and any claim about a dispersing

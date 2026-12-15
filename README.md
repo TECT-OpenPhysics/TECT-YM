@@ -101,8 +101,8 @@ three onward both symmetry components retain weight, giving at least
 $1/24$ at the upper edge. The spatial and long-time limits of the
 exponential rate agree. This small sufficient interval is only part
 of the contraction region. The result concerns the cyclic fluctuation
-measure at fixed spacing. Internal splitting, a particle interpretation
-and extension to the larger region remain open.
+measure at fixed spacing. A particle interpretation and
+extension to the larger region remain open.
 
 The [band audit](notes/plaquette-band-audit.md) gives a second internal
 derivation using invariant graphs and the first two physical moments.
@@ -112,6 +112,22 @@ least three the upper edge carries at least $2/25$. The locations
 and weights of both symmetry components converge separately.
 If their locations merge, dividing out the leading exponential need
 not preserve the order of limits for the remaining amplitude.
+
+### Which mode sets the long-time amplitude?
+
+For $0<s\le2^{-62}$ and $0<t\le1.3$, the [splitting result](notes/plane-splitting.md)
+puts the symmetric line below the doublet in energy at zero momentum.
+It applies from period three onward in the same physical sector and
+in the fluctuation limit. A shared link gives the first nonzero term
+at order two. A cube term controls the sign near zero temporal coupling.
+The separation is uniform in volume at fixed couplings.
+
+For one plane orientation, divide the correlation at each volume by
+its own leading transfer eigenvalue raised to the number of time steps.
+The spatial and long-time limits of this amplitude agree. Sending the
+spatial coupling to zero before or after long time gives different
+answers, $1/4$ and $1/12$ respectively. The auxiliary temporal
+endpoint supplies no propagating mode at $t=0$.
 
 ## Explore the earlier work
 
@@ -160,18 +176,20 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   and first-exit estimates for boundary effects. The fluctuation tests
   include periodic incidence counts and conditional noise moments. Band checks
   include short cycles and an exact finite example of vacuum normalization. The audit
-  checks support parity, coupled subspaces and metric errors.
+  checks support parity, coupled subspaces and metric errors. The splitting
+  tests check shared links, short surfaces, the cube and the remainder.
 - **Lean** checks six auxiliary implications in the earlier Wilson
   audit, six scalar lemmas in the direct transfer audit and six
   scalar implications each for the local, summed and adversarial
-  fluctuation results. The band proof and audit each add six scalar
-  implications. The analytic hypotheses remain subject to mathematical review.
+  fluctuation results. The band proof, audit and splitting argument
+  each add six scalar implications. The analytic hypotheses remain subject to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the
   Perron endpoint limit, trace sign argument, Gaussian disintegration,
   the transport comparison, Poisson representation and limiting
   fluctuation space, analytic vacuum coordinates and the physical
   projection weights. The graph equations and stationary derivatives
-  also require mathematical review beyond these executable checks.
+  and the two-parameter analytic continuation also require
+  mathematical review beyond these executable checks.
 
 The two rectangles leave part of the coupling box untreated. The new
 centered result covers only the stated subset of K. Changing the graph during physical time
