@@ -175,6 +175,19 @@ observation times. Both arguments are internal. External review
 is open. These results give no
 finite mass at $s=0$, relativistic particle or continuum conclusion.
 
+### Where is the lowest excitation?
+
+For the same fixed-spacing box, the [global comparison](notes/global-minimum.md)
+gives $E_1(p)-E_1(0)\ge F d(p)^2/(64a)$ with $d$ the distance to
+$2\pi\mathbb Z^3$. Zero is the unique minimizing character. The
+argument allows a crossing on the boundary as the coupling varies.
+The excitation threshold of the gauge-invariant stationary row is
+$\Delta=E_1(0)$. In infinite volume a local plaquette has a leading
+connected correlation proportional to $\tau^{-3/2}e^{-\Delta\tau}$
+at large physical delay. The ordinary row has no eigenvector at
+that threshold. This internal result awaits independent review.
+It gives no continuum mass-gap theorem or microscopic TECT derivation.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -193,7 +206,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all fifteen scripts.
+for all sixteen scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -211,6 +224,7 @@ python -B checks/momentum_band.py
 python -B checks/momentum_audit.py
 python -B checks/curvature.py
 python -B checks/curvature_audit.py
+python -B checks/global_minimum.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -238,7 +252,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   symbols with periodic incidence and counts cube color indices.
   The curvature checks include range, lift ties, ordered cube terms
   and exact derivative margins. The audit adds direct integer times,
-  a separate Haar quadrature and a finite-size comparison.
+  a separate Haar quadrature and a finite-size comparison. The global
+  comparison tests signs, coincidences, row bounds and seam margins.
 - **Lean** checks six auxiliary implications in the earlier Wilson
   audit, six scalar lemmas in the direct transfer audit and six
   scalar implications each for the local, summed and adversarial
@@ -247,7 +262,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   six further scalar statements. Its audit adds five scalar lemmas
   and one ring identity. Six additional implications check curvature
   and mass algebra. Six more address the contour constant, time
-  sums and grid comparison. The analytic hypotheses remain subject
+  sums and grid comparison. The global result adds six auxiliary
+  inequalities and identities. The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the
   Perron endpoint limit, trace sign argument, Gaussian disintegration,

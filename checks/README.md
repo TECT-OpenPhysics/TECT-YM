@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all fifteen commands. They were tested with
+From the repository root, run all sixteen commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -22,6 +22,7 @@ python -B checks/momentum_band.py
 python -B checks/momentum_audit.py
 python -B checks/curvature.py
 python -B checks/curvature_audit.py
+python -B checks/global_minimum.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -180,6 +181,15 @@ opposite and adjacent faces in ascending powers. Both share the
 denominator $(1-x^2)^3$. Time tails are tested through power six.
 The two scaled row error bounds are 1/32768 and 1/8192.
 
+The sixteenth script tests the [global comparison](../notes/global-minimum.md).
+The exact controls include 875 reference matrices with 575 repeated
+diagonal cases, 7,000 lift actions, 1,152 perturbed rows and 2,016
+momentum indices from periods three through nine. The scaled lower
+bounds are 509/3072 for the rate against the sine sum and 1/64 for
+energy against squared distance. Synthetic coefficients probe
+crossings. The operator and infinite-volume arguments need separate
+mathematical review.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -193,8 +203,9 @@ The two scaled row error bounds are 1/32768 and 1/8192.
 [SplittingAudit](SplittingAudit.lean),
 [MomentumBand](MomentumBand.lean),
 [MomentumAudit](MomentumAudit.lean),
-[PlaquetteCurvature](PlaquetteCurvature.lean) and
-[PlaquetteCurvatureAudit](PlaquetteCurvatureAudit.lean) import Mathlib only. The
+[PlaquetteCurvature](PlaquetteCurvature.lean),
+[PlaquetteCurvatureAudit](PlaquetteCurvatureAudit.lean) and
+[PlaquetteGlobalMinimum](PlaquetteGlobalMinimum.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -215,6 +226,7 @@ momentum="$PWD/checks/MomentumBand.lean"
 momentum_audit="$PWD/checks/MomentumAudit.lean"
 curvature="$PWD/checks/PlaquetteCurvature.lean"
 curvature_audit="$PWD/checks/PlaquetteCurvatureAudit.lean"
+global_minimum="$PWD/checks/PlaquetteGlobalMinimum.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -232,11 +244,12 @@ lake env lean "$momentum"
 lake env lean "$momentum_audit"
 lake env lean "$curvature"
 lake env lean "$curvature_audit"
+lake env lean "$global_minimum"
 ```
 
-With a prepared checkout, use the final thirteen commands with
+With a prepared checkout, use the final fourteen commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all thirteen sets of declarations from that checkout,
+zero. To inspect the axioms of all fourteen sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -317,6 +330,12 @@ zero. To inspect the axioms of all thirteen sets of declarations from that check
     echo "#print axioms TectYM.PlaquetteCurvatureAudit.$name"
   done
 } | lake env lean --stdin
+{ cat "$global_minimum"
+  for name in face_loss signed_defect row_bound log_margin seam_block overlap_bound
+  do
+    echo "#print axioms TectYM.PlaquetteGlobalMinimum.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -364,7 +383,9 @@ tail conversion and the two-error comparison. The twelfth set checks
 tail addition, the two cube polynomials, the diagonal identity,
 curvature margins, rate division and mass bounds. The thirteenth
 set checks the full-row contour constant, generating functions,
-the rate denominator and the grid error. Infinite-dimensional
+the rate denominator and the grid error. The fourteenth set tests
+the cosine loss, sign correction, rate and energy margins, a seam
+determinant and an overlap implication. Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 
 [Back to TECT-YM](../README.md)

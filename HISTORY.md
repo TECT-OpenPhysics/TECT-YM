@@ -142,5 +142,10 @@ checks the kinetic mass by deleting disconnected spatial couplings
 and summing integer insertion times. It improves two error bounds
 and gives a quantitative estimate for physical momentum differences.
 
+**15 December, global minimum.** The [full-zone bound](notes/global-minimum.md)
+places the unique minimum at zero momentum despite boundary crossings.
+The stationary invariant row has the same excitation threshold as
+the lowest plaquette mode at fixed spacing.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

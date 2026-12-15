@@ -34,8 +34,12 @@ The [curvature estimate](notes/curvature.md) gives a positive
 kinetic mass of this band at fixed positive couplings. The
 [internal audit](notes/curvature-audit.md) compares physical grid
 differences with the limiting derivative and checks the clock sums.
-The global minimum, full quartic coefficient, larger coupling
-region, relativistic interpretation and continuum scaling remain open.
+The [full-zone comparison](notes/global-minimum.md) locates the
+unique minimum and identifies the sharp threshold on the stationary
+gauge-invariant row. Check the infinite-volume form inequality and
+the integrated local weight independently. The full quartic term,
+larger coupling region, relativistic interpretation and continuum
+scaling remain open.
 
 ## How to review this work
 
