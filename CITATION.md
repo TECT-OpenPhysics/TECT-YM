@@ -27,7 +27,9 @@ The [plaquette band](notes/plaquette-band.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/07b1eadb458d80dfde8e0fb09965155d9f16f930).
 The [band audit](notes/plaquette-band-audit.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/590600f8032114bd4a01461adfe0bbbaf771982a).
-For [plane splitting](notes/plane-splitting.md), cite the full commit hash of
+The [plane splitting argument](notes/plane-splitting.md) has a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/bccb4f787b168f28875f7ac11e0480fae9988e17).
+For the [connected path audit](notes/splitting-audit.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)

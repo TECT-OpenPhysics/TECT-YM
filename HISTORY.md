@@ -114,5 +114,11 @@ shared link. The limiting fourth coefficient comes from the closed
 cube. The proof controls the leading amplitude in both orders of
 large time and large volume at fixed positive couplings.
 
+**15 December, connected response.** A [second calculation](notes/splitting-audit.md)
+finds the same quadratic splitting from a mixed time covariance.
+A finite-window test caught a missing factor in the new boundary
+term. Its correction preserves the earlier slope. The audit also
+bounds the remainder and resolves the intermediate time regime.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

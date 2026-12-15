@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all ten commands. They were tested with
+From the repository root, run all eleven commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -17,6 +17,7 @@ python -B checks/fluctuation_audit.py
 python -B checks/plaquette_band.py
 python -B checks/band_audit.py
 python -B checks/plane_splitting.py
+python -B checks/splitting_audit.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -131,6 +132,15 @@ Eighteen amplitude examples test the normalized tail inequality.
 The checks use exact arithmetic. The infinite family and the analytic
 continuation require the argument in the note.
 
+The eleventh script checks the [connected response](../notes/splitting-audit.md).
+It enumerates horizontal boundary maps for periods two to four and
+uses a five-link quaternion quadrature after gauge fixing a tree.
+Expect cube integral 1/1024, 192 finite windows, radius 1/131072,
+perturbation 1/15 and 20 amplitude examples. The exact error comparison
+is at most 1/393216, rounded up to a dyadic bound in the proof.
+The two-sided path, analytic continuation and infinite-space limit
+require the argument in the note.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -139,8 +149,9 @@ continuation require the argument in the note.
 [ZeroMomentum](ZeroMomentum.lean),
 [FluctuationAudit](FluctuationAudit.lean),
 [PlaquetteBand](PlaquetteBand.lean),
-[BandAudit](BandAudit.lean) and
-[PlaneSplitting](PlaneSplitting.lean) import Mathlib only. The
+[BandAudit](BandAudit.lean),
+[PlaneSplitting](PlaneSplitting.lean) and
+[SplittingAudit](SplittingAudit.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -156,6 +167,7 @@ fluctuation="$PWD/checks/FluctuationAudit.lean"
 band="$PWD/checks/PlaquetteBand.lean"
 band_audit="$PWD/checks/BandAudit.lean"
 splitting="$PWD/checks/PlaneSplitting.lean"
+split_audit="$PWD/checks/SplittingAudit.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -168,11 +180,12 @@ lake env lean "$fluctuation"
 lake env lean "$band"
 lake env lean "$band_audit"
 lake env lean "$splitting"
+lake env lean "$split_audit"
 ```
 
-With a prepared checkout, use the final eight commands with
+With a prepared checkout, use the final nine commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all eight sets of declarations from that checkout,
+zero. To inspect the axioms of all nine sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -223,6 +236,12 @@ zero. To inspect the axioms of all eight sets of declarations from that checkout
     echo "#print axioms TectYM.PlaneSplitting.$name"
   done
 } | lake env lean --stdin
+{ cat "$split_audit"
+  for name in symmetric_cost response lower cube contour relative
+  do
+    echo "#print axioms TectYM.SplittingAudit.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The expected list for each declaration is
@@ -256,6 +275,9 @@ The eighth set covers vacuum cancellation, shared-pair algebra,
 the coefficient sign, graph constants, relative error and the
 amplitude ratio. The vacuum cancellation proof reports one
 unused-variable warning. The graph construction and Wilson
-integrals remain analytic.
+integrals remain analytic. The ninth set covers the symmetric cost,
+the connected response identity, a sign bound, the cube prefactor,
+contour constants and relative error. It assumes the infinite sums
+and operator estimates proved in the accompanying note.
 
 [Back to TECT-YM](../README.md)

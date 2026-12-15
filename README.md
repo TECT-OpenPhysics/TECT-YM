@@ -129,6 +129,14 @@ spatial coupling to zero before or after long time gives different
 answers, $1/4$ and $1/12$ respectively. The auxiliary temporal
 endpoint supplies no propagating mode at $t=0$.
 
+The [connected path audit](notes/splitting-audit.md) recovers the
+same quadratic coefficient from the time dependence of a mixed
+covariance. It bounds the relative error in the normalized
+splitting by $2^{-18}$. For fixed positive $t$, as $s$ decreases
+to zero with $ns^2$ approaching a finite value $u$, the amplitude
+above tends to $1/12+e^{-C_2(t)u}/6$. The original duration is $na$.
+This is an internal calculation using the prior band results.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -177,12 +185,13 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   include periodic incidence counts and conditional noise moments. Band checks
   include short cycles and an exact finite example of vacuum normalization. The audit
   checks support parity, coupled subspaces and metric errors. The splitting
-  tests check shared links, short surfaces, the cube and the remainder.
+  tests check shared links, short surfaces, the cube and the remainder. The connected
+  path tests include 192 finite time windows and a second cube calculation.
 - **Lean** checks six auxiliary implications in the earlier Wilson
   audit, six scalar lemmas in the direct transfer audit and six
   scalar implications each for the local, summed and adversarial
-  fluctuation results. The band proof, audit and splitting argument
-  each add six scalar implications. The analytic hypotheses remain subject to mathematical review.
+  fluctuation results. The band proof, band audit and two splitting
+  calculations each add six scalar implications. The analytic hypotheses remain subject to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the
   Perron endpoint limit, trace sign argument, Gaussian disintegration,
   the transport comparison, Poisson representation and limiting

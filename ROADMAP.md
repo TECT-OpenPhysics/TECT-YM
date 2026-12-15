@@ -22,8 +22,9 @@ atom for the normalized sum. The [band audit](notes/plaquette-band-audit.md)
 also tracks the two symmetry components separately. The [splitting argument](notes/plane-splitting.md)
 orders them for positive spatial coupling on this small interval
 from period three onward. It also controls the leading amplitude
-when normalized at the corresponding volume. Check the intermediate
-vacuum, the six-face term and the uniform complex radius.
+when normalized at the corresponding volume. The [connected path audit](notes/splitting-audit.md)
+recovers the splitting and gives a joint small-coupling and long-time
+limit. It records a corrected boundary factor in the new path sum.
 External review of the analytic radius, the invariant graphs and
 the recovery of physical weights is welcome.
 Isolation on the rest of the region and any claim about a dispersing
