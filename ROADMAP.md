@@ -30,10 +30,12 @@ the recovery of physical weights is welcome.
 The [momentum band](notes/momentum-band.md) extends the isolated
 cluster to all momenta on this small coupling interval. The [internal audit](notes/momentum-audit.md)
 bounds the projected weight error and rederives both hopping terms.
-The next question is whether the second momentum derivative of the
-remainder can be bounded strictly below the leading curvature.
-A bound on values alone is insufficient. Isolation on the rest of the coupling
-region, effective mass and particle interpretation remain open.
+The [curvature estimate](notes/curvature.md) gives a positive
+kinetic mass of this band at fixed positive couplings. Test the
+marked support recursion, the six-face contribution at nonzero
+temporal coupling and the analytic interpolation against physical
+grid differences. The full quartic coefficient, larger coupling
+region, relativistic interpretation and continuum scaling remain open.
 
 ## How to review this work
 

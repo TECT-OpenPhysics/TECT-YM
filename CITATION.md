@@ -33,7 +33,9 @@ The [connected path audit](notes/splitting-audit.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/0edec10c6870cb97ac5d749e363a0b4dfeeaeb37).
 The [momentum band](notes/momentum-band.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/f1412c2bd5f1e146c5add664c4d023c42633bd32).
-For the [momentum audit](notes/momentum-audit.md), cite the full commit hash of
+The [momentum audit](notes/momentum-audit.md) has a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/959ba023ca27ccf4e37fcecf35614b057e06882b).
+For the [kinetic mass argument](notes/curvature.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)

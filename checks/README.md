@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all thirteen commands. They were tested with
+From the repository root, run all fourteen commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -20,6 +20,7 @@ python -B checks/plane_splitting.py
 python -B checks/splitting_audit.py
 python -B checks/momentum_band.py
 python -B checks/momentum_audit.py
+python -B checks/curvature.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -159,6 +160,16 @@ channel weights 1/4 and 3/4, four metric rejections, 30 filter
 checks and diagonal margin 16383/262144. All outputs are finite
 controls. The analytic norm and the limit require the accompanying proof.
 
+The fourteenth script tests the [curvature calculation](../notes/curvature.md).
+For periods three through eight, the output includes 34,410 range
+checks and 2,493 tied displacements in total. It compares ordered
+partitions with a subset recursion, with 75 terms for each pair.
+The coefficient arrays list monomials by ascending total degree,
+then ascending exponent of the eight-link variable. The lower and
+upper scaled curvature margins are 4093/24768 and 16393/73152.
+The 24 finite similarity examples test algebra only. The infinite
+spin space, graph range proof and grid limit need analytic review.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -170,8 +181,9 @@ controls. The analytic norm and the limit require the accompanying proof.
 [BandAudit](BandAudit.lean),
 [PlaneSplitting](PlaneSplitting.lean),
 [SplittingAudit](SplittingAudit.lean),
-[MomentumBand](MomentumBand.lean) and
-[MomentumAudit](MomentumAudit.lean) import Mathlib only. The
+[MomentumBand](MomentumBand.lean),
+[MomentumAudit](MomentumAudit.lean) and
+[PlaquetteCurvature](PlaquetteCurvature.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -190,6 +202,7 @@ splitting="$PWD/checks/PlaneSplitting.lean"
 split_audit="$PWD/checks/SplittingAudit.lean"
 momentum="$PWD/checks/MomentumBand.lean"
 momentum_audit="$PWD/checks/MomentumAudit.lean"
+curvature="$PWD/checks/PlaquetteCurvature.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -205,11 +218,12 @@ lake env lean "$splitting"
 lake env lean "$split_audit"
 lake env lean "$momentum"
 lake env lean "$momentum_audit"
+lake env lean "$curvature"
 ```
 
-With a prepared checkout, use the final eleven commands with
+With a prepared checkout, use the final twelve commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all eleven sets of declarations from that checkout,
+zero. To inspect the axioms of all twelve sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -278,6 +292,12 @@ zero. To inspect the axioms of all eleven sets of declarations from that checkou
     echo "#print axioms TectYM.MomentumAudit.$name"
   done
 } | lake env lean --stdin
+{ cat "$curvature"
+  for name in split_tail cube_difference diagonal_check curvature_budget rate_division kinetic
+  do
+    echo "#print axioms TectYM.PlaquetteCurvature.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -321,6 +341,8 @@ the inner gap and two diagonal inequalities. The Fourier chart,
 projection and limiting dispersion arguments remain analytic.
 The eleventh set checks the right transfer cost, the quotient rule
 algebra, the differentiated idempotent, the quadratic weight error,
-tail conversion and the two-error comparison.
+tail conversion and the two-error comparison. The twelfth set checks
+tail addition, the two cube polynomials, the diagonal identity,
+curvature margins, rate division and mass bounds.
 
 [Back to TECT-YM](../README.md)

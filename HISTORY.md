@@ -131,5 +131,11 @@ zero spatial coupling. A separate sign filter recovers analytic
 matrix entries. The finite checks include an odd-period signed
 stabilizer and the inverse incidence of each face in two cubes.
 
+**15 December, kinetic mass.** The [curvature argument](notes/curvature.md)
+bounds how far a marked square can move at each expansion order.
+At fixed positive couplings, this gives a strictly positive isotropic
+curvature and finite kinetic mass of the lowest plaquette mode.
+The calculation separates opposite and adjacent faces of a cube.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
