@@ -223,6 +223,13 @@ even the difference at the next site. Eventual positivity at every
 offset has no practical onset estimate. This is a fixed-spacing
 Euclidean correlation law. External mathematical review remains open.
 
+The [spatial audit](notes/spatial-audit.md) checks the shifted
+Gaussian correction and the contrast from physical Fourier modes.
+Two signed local insertions give a strict absolute maximum at zero
+separation for every integer delay, with a volume-independent bound
+at fixed time. The all-site positive sign still uses the large-volume
+window above. This is internal mathematical work with shared inputs.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -241,7 +248,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all twenty scripts.
+for all twenty-one scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -264,6 +271,7 @@ python -B checks/global_audit.py
 python -B checks/joint_limit.py
 python -B checks/joint_audit.py
 python -B checks/spatial_kernel.py
+python -B checks/spatial_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -296,6 +304,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   The joint limit adds gap tails, synthetic weights and dual Gaussian sums.
   The audit tests grid aliases, polynomial filtering and mixed quartic terms.
   The spatial tests use cyclic data, shifted images and spatial contrasts.
+  The audit adds signed moment, two-face and modular phase controls.
 - **Lean** checks six auxiliary implications in the earlier Wilson
   audit, six scalar lemmas in the direct transfer audit and six
   scalar implications each for the local, summed and adversarial
@@ -307,6 +316,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   sums and grid comparison. The global result adds six auxiliary
   inequalities and identities. The joint limit and its audit each add six scalar lemmas.
   The spatial result adds six finite phase, sum and scalar lemmas.
+  Its audit adds six scalar implications and identities.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

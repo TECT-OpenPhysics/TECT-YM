@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all twenty commands. They were tested with
+From the repository root, run all twenty-one commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -27,6 +27,7 @@ python -B checks/global_audit.py
 python -B checks/joint_limit.py
 python -B checks/joint_audit.py
 python -B checks/spatial_kernel.py
+python -B checks/spatial_audit.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -219,6 +220,13 @@ offsets and 128 correction offsets. The 690 shifted-image and 51,999
 contrast comparisons use floating arithmetic. These synthetic checks
 do not establish the spectral estimates or the infinite sums.
 
+The twenty-first script tests the [spatial audit](../notes/spatial-audit.md).
+Expect 200 ordered inversions, 57,560 shifted pairs, 5,760 link unions,
+1,925 image counts and 480 signed moment cases. There are 9,840
+dual and 30 step diagnostics using floating arithmetic. These are
+finite controls. The operator inequalities and infinite sums
+require independent review.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -237,8 +245,9 @@ do not establish the spectral estimates or the infinite sums.
 [PlaquetteGlobalMinimum](PlaquetteGlobalMinimum.lean),
 [PlaquetteGlobalAudit](PlaquetteGlobalAudit.lean),
 [PlaquetteJointLimit](PlaquetteJointLimit.lean),
-[PlaquetteJointAudit](PlaquetteJointAudit.lean) and
-[PlaquetteSpatialKernel](PlaquetteSpatialKernel.lean) import Mathlib only. The
+[PlaquetteJointAudit](PlaquetteJointAudit.lean),
+[PlaquetteSpatialKernel](PlaquetteSpatialKernel.lean) and
+[PlaquetteSpatialAudit](PlaquetteSpatialAudit.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -264,6 +273,7 @@ global_audit="$PWD/checks/PlaquetteGlobalAudit.lean"
 joint_limit="$PWD/checks/PlaquetteJointLimit.lean"
 joint_audit="$PWD/checks/PlaquetteJointAudit.lean"
 spatial_kernel="$PWD/checks/PlaquetteSpatialKernel.lean"
+spatial_audit="$PWD/checks/PlaquetteSpatialAudit.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -286,11 +296,12 @@ lake env lean "$global_audit"
 lake env lean "$joint_limit"
 lake env lean "$joint_audit"
 lake env lean "$spatial_kernel"
+lake env lean "$spatial_audit"
 ```
 
-With a prepared checkout, use the final eighteen commands with
+With a prepared checkout, use the final nineteen commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all eighteen sets of declarations from that checkout,
+zero. To inspect the axioms of all nineteen sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -401,6 +412,12 @@ zero. To inspect the axioms of all eighteen sets of declarations from that check
     echo "#print axioms TectYM.PlaquetteSpatialKernel.$name"
   done
 } | lake env lean --stdin
+{ cat "$spatial_audit"
+  for name in strict_peak two_insertions pure_fourth mixed_fourth positive_tail first_pair
+  do
+    echo "#print axioms TectYM.PlaquetteSpatialAudit.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -459,7 +476,9 @@ identity, the nearest shell and the volume factor. The seventeenth
 set covers a periodic step, binomial and product inequalities,
 the grid bound and correction algebra. The eighteenth set covers
 phase cancellation, lattice aliases, two finite sum bounds,
-a contrast implication and coefficient scaling. Infinite-dimensional
+a contrast implication and coefficient scaling. The nineteenth
+set covers signed strictness, the center offset, polynomial identities
+and two lower-bound implications. Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 
 [Back to TECT-YM](../README.md)

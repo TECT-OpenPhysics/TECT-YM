@@ -163,5 +163,10 @@ shift bound and identifies a rounding term at diffusive times.
 controls all same-normal offsets, including the nearest-site
 contrast, and recovers the coincident law and first correction.
 
+**16 December, spatial audit.** The [audit](notes/spatial-audit.md)
+separates the exact absolute peak at every integer delay from
+positivity on the large-volume window. It gives the first correction
+to the one-step spatial contrast.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
