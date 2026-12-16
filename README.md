@@ -11,6 +11,14 @@ notes, corrections and executable checks. External mathematical review
 is welcome. The continuum Yang–Mills existence and mass-gap problem
 remains open here.
 
+## Research scope and boundaries
+
+**TECT-YM has two distinct parts.** (A) Wilson-lattice theorems at fixed spacing, including infinite spatial volume where specified: correlations, spectral bands and finite-size crossover. These use the Wilson model as an input. (B) The bridge from TECT variables to Wilson observables, measure and dynamics. That correspondence remains open; results in (A) do not prove (B) or a continuum mass gap.
+
+Related programmes: [TECT](https://github.com/TECT-OpenPhysics/TECT-Preview) (microscopic TECT derivations); [Yang–Mills](https://github.com/TECT-OpenPhysics/Yang-Mills) (independent continuum Yang–Mills); [TECT Evidence](https://github.com/TECT-OpenPhysics/TECT-Evidence) (reproduction and observational discrimination).
+
+Keep the source theorem in its owning project. When reusing a result, cite the exact revision and state the conditions under which it applies. A cross-project link is not a proof of transfer.
+
 ## Current results
 
 ### Odd observables
