@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all twenty-two commands. They were tested with
+From the repository root, run all twenty-three commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -29,6 +29,7 @@ python -B checks/joint_audit.py
 python -B checks/spatial_kernel.py
 python -B checks/spatial_audit.py
 python -B checks/gaussian_window.py
+python -B checks/gaussian_audit.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -234,6 +235,14 @@ and 324 exact walk probabilities. The 18 window and 12 boundary tests
 are numerical diagnostics on a separate scalar walk. They do not
 evaluate the Wilson quartic coefficient or certify the contour move.
 
+The twenty-third script tests the [moving saddle audit](../notes/gaussian-audit.md).
+Expect 865 character checks, 384 remainder budgets, 375 polynomial
+comparisons, 36 inversion coefficients, 72 rounding checks and 1983
+exact path probabilities. The three lists give floating discrepancies
+for synthetic common-clock walks. At the largest test size the maximum
+critical log discrepancy changes from 0.0137007 to 0.0013628 when
+the exploratory correction is included. These are diagnostics only.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -254,8 +263,9 @@ evaluate the Wilson quartic coefficient or certify the contour move.
 [PlaquetteJointLimit](PlaquetteJointLimit.lean),
 [PlaquetteJointAudit](PlaquetteJointAudit.lean),
 [PlaquetteSpatialKernel](PlaquetteSpatialKernel.lean),
-[PlaquetteSpatialAudit](PlaquetteSpatialAudit.lean) and
-[PlaquetteGaussianWindow](PlaquetteGaussianWindow.lean) import Mathlib only. The
+[PlaquetteSpatialAudit](PlaquetteSpatialAudit.lean),
+[PlaquetteGaussianWindow](PlaquetteGaussianWindow.lean) and
+[PlaquetteGaussianAudit](PlaquetteGaussianAudit.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -283,6 +293,7 @@ joint_audit="$PWD/checks/PlaquetteJointAudit.lean"
 spatial_kernel="$PWD/checks/PlaquetteSpatialKernel.lean"
 spatial_audit="$PWD/checks/PlaquetteSpatialAudit.lean"
 gaussian_window="$PWD/checks/PlaquetteGaussianWindow.lean"
+gaussian_audit="$PWD/checks/PlaquetteGaussianAudit.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -307,11 +318,12 @@ lake env lean "$joint_audit"
 lake env lean "$spatial_kernel"
 lake env lean "$spatial_audit"
 lake env lean "$gaussian_window"
+lake env lean "$gaussian_audit"
 ```
 
-With a prepared checkout, use the final twenty commands with
+With a prepared checkout, use the final twenty-one commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all twenty sets of declarations from that checkout,
+zero. To inspect the axioms of all twenty-one sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -434,6 +446,12 @@ zero. To inspect the axioms of all twenty sets of declarations from that checkou
     echo "#print axioms TectYM.PlaquetteGaussianWindow.$name"
   done
 } | lake env lean --stdin
+{ cat "$gaussian_audit"
+  for name in perron_power contour_margin saddle_square saddle_six pure_trace mixed_trace
+  do
+    echo "#print axioms TectYM.PlaquetteGaussianAudit.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -496,7 +514,9 @@ a contrast implication and coefficient scaling. The nineteenth
 set covers signed strictness, the center offset, polynomial identities
 and two lower-bound implications. The twentieth set covers
 relative comparisons, depth, the series product, the complex
-translation identity and a quartic bound. Infinite-dimensional
+translation identity and a quartic bound. The twenty-first set checks
+the Perron power, contour margin, quadratic and sixth-order identities,
+and pure and mixed traces. Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 
 [Back to TECT-YM](../README.md)

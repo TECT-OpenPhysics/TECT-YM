@@ -173,5 +173,11 @@ to the one-step spatial contrast.
 smallest signal from the integrated error, gives the first relative
 polynomial and identifies the quartic boundary ratio.
 
+**20 December, moving saddle audit.** The
+[second derivation](notes/gaussian-audit.md) recovers the mixed
+correction using the determinant and quantifies the first change
+in the log ratio on the critical scale. It retains the real-axis
+estimate for the entire spectral complement.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

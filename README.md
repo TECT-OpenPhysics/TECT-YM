@@ -248,6 +248,15 @@ $o(n^{3/4})$ distances. At order $n^{3/4}$ the limiting ratio
 depends on a quartic energy coefficient whose nonvanishing remains
 open. The two proofs share earlier spectral inputs and await review.
 
+The [moving saddle audit](notes/gaussian-audit.md) derives the same
+polynomial from the physical weight, the determinant of the tilted
+Hessian and the exact rate. For bounded $z=x/(\sqrt{a\kappa}n^{3/4})$
+it gives the first correction of order $n^{-1/2}$ to the log ratio
+and an $O(n^{-1})$ remainder at the actual site. A separate formula
+at sufficiently small fixed $|x|/n$ uses the full rate function.
+This internal audit shares the stationary and spectral inputs.
+The synthetic lattice examples test conventions and coefficients.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -266,7 +275,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all twenty-two scripts.
+for all twenty-three scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -291,6 +300,7 @@ python -B checks/joint_audit.py
 python -B checks/spatial_kernel.py
 python -B checks/spatial_audit.py
 python -B checks/gaussian_window.py
+python -B checks/gaussian_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -325,6 +335,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   The spatial tests use cyclic data, shifted images and spatial contrasts.
   The audit adds signed moment, two-face and modular phase controls.
   The Gaussian law adds order, moment and scalar walk controls.
+  The audit compares exact path probabilities and the saddle coefficients.
 - **Lean** checks six auxiliary implications in the earlier Wilson
   audit, six scalar lemmas in the direct transfer audit and six
   scalar implications each for the local, summed and adversarial
@@ -338,6 +349,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   The spatial result adds six finite phase, sum and scalar lemmas.
   Its audit adds six scalar implications and identities.
   The Gaussian law adds six scalar checks including the complex shift.
+  The moving saddle audit adds six further algebraic checks.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

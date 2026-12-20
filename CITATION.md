@@ -51,7 +51,9 @@ The [spatial result](notes/spatial-kernel.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/225719323f7b9ea6c9c923068b5d35ba839ec0c4).
 The [spatial audit](notes/spatial-audit.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/b8b0f11bf1912187e426ce446cbd50b3c54c7890).
-For the [Gaussian law](notes/gaussian-window.md), cite the full commit hash of
+The [Gaussian law](notes/gaussian-window.md) has a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/91f4b2bd66a2561598f4254bc3aa9d00db95b65f).
+For the [moving saddle audit](notes/gaussian-audit.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)
