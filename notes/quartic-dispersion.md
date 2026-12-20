@@ -295,12 +295,12 @@ The mixed monomial coefficient requires a separate check.
 The reference difference $3 f_h(1/3)-f_h(1)$ equals
 $16h(1-2h/3)/1728$. For $1/12\le h\le1$ its minimum is at
 $1/12$ by concavity and endpoint comparison. In this subrange
-$
+$$
  -\frac{3M_d-L}{F}>
  \frac{128}{129}\left(\frac{16(1-1/18)}{12\cdot1728}
                         -\frac4{6000}\right)-\frac{2}{100000}
  >\frac{1}{25000}.
-$
+$$
 This extra sufficient test was made after the directional calculation.
 As $h\downarrow0$ the reference difference vanishes and this budget
 does not settle the mixed sign on the whole box. In particular

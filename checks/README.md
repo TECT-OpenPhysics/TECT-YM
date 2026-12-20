@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all twenty-four commands. They were tested with
+From the repository root, run all twenty-five commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -31,6 +31,7 @@ python -B checks/spatial_audit.py
 python -B checks/gaussian_window.py
 python -B checks/gaussian_audit.py
 python -B checks/quartic_dispersion.py
+python -B checks/quartic_audit.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -251,6 +252,14 @@ include a fourth weighted error of $F/700$ and a fourth rate
 coefficient error of $F/6000$. The finite checks do not establish
 the analytic row bounds, the physical spectrum or the saddle estimates.
 
+The twenty-fifth script tests the [characteristic and Haar audit](../notes/quartic-audit.md).
+Expect a cubic projection of $-1/24$, a common correction of $-5/12$
+on all 15 pairs, 186021 short-period configurations, eight clock tests,
+486 synthetic pencils (284 reject a squared coupling) and 2632
+lift representatives. The fourth-order stencil has even moments
+0, 0, 72, 0 and -3528. These algebra and counting tests use no
+Wilson measurement or private input.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -273,8 +282,9 @@ the analytic row bounds, the physical spectrum or the saddle estimates.
 [PlaquetteSpatialKernel](PlaquetteSpatialKernel.lean),
 [PlaquetteSpatialAudit](PlaquetteSpatialAudit.lean),
 [PlaquetteGaussianWindow](PlaquetteGaussianWindow.lean),
-[PlaquetteGaussianAudit](PlaquetteGaussianAudit.lean) and
-[PlaquetteQuartic](PlaquetteQuartic.lean) import Mathlib only. The
+[PlaquetteGaussianAudit](PlaquetteGaussianAudit.lean),
+[PlaquetteQuartic](PlaquetteQuartic.lean) and
+[PlaquetteQuarticAudit](PlaquetteQuarticAudit.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -304,6 +314,7 @@ spatial_audit="$PWD/checks/PlaquetteSpatialAudit.lean"
 gaussian_window="$PWD/checks/PlaquetteGaussianWindow.lean"
 gaussian_audit="$PWD/checks/PlaquetteGaussianAudit.lean"
 quartic="$PWD/checks/PlaquetteQuartic.lean"
+quartic_audit="$PWD/checks/PlaquetteQuarticAudit.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -330,11 +341,12 @@ lake env lean "$spatial_audit"
 lake env lean "$gaussian_window"
 lake env lean "$gaussian_audit"
 lake env lean "$quartic"
+lake env lean "$quartic_audit"
 ```
 
-With a prepared checkout, use the final twenty-two commands with
+With a prepared checkout, use the final twenty-three commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all twenty-two sets of declarations from that checkout,
+zero. To inspect the axioms of all twenty-three sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -469,6 +481,12 @@ zero. To inspect the axioms of all twenty-two sets of declarations from that che
     echo "#print axioms TectYM.PlaquetteQuartic.$name"
   done
 } | lake env lean --stdin
+{ cat "$quartic_audit"
+  for name in axis_product axis_feedback cubic_projection clock_log stencil mixed_margin
+  do
+    echo "#print axioms TectYM.PlaquetteQuarticAudit.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -535,7 +553,9 @@ translation identity and a quartic bound. The twenty-first set checks
 the Perron power, contour margin, quadratic and sixth-order identities,
 and pure and mixed traces. The twenty-second set checks the doublet sum,
 centered squares, the angular slope, left-right errors, the sign margin
-and a grid difference. Infinite-dimensional
+and a grid difference. The twenty-third set checks contrast identities,
+the Haar projection factor, the logarithm, the four-point difference
+and a mixed sign margin. Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 
 [Back to TECT-YM](../README.md)

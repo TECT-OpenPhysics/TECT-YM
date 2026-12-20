@@ -267,6 +267,15 @@ previous analytic coefficient and spectral estimates. The sign of
 the mixed monomial by itself is unresolved on part of the box.
 The result does not remove the regulator.
 
+The [characteristic and Haar audit](notes/quartic-audit.md) recovers
+the quartic from a physical determinant and four allowed momenta.
+In the notation of that note it gives $-F/140<E_4(v)<-F/440$
+for unit directions and a diagonal minus axial contrast above $F/460$.
+The divided degree-six cube correction gives a sufficient test for
+a negative mixed coefficient at $H\ge10^{-26}$. Smaller fractions
+remain unresolved. The audit reuses the stationary, band and analytic
+estimates. Independent external review is pending.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -285,7 +294,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all twenty-four scripts.
+for all twenty-five scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -312,6 +321,7 @@ python -B checks/spatial_audit.py
 python -B checks/gaussian_window.py
 python -B checks/gaussian_audit.py
 python -B checks/quartic_dispersion.py
+python -B checks/quartic_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -348,6 +358,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   The Gaussian law adds order, moment and scalar walk controls.
   The audit compares exact path probabilities and the saddle coefficients.
   The quartic checks use rational margins, determinants and grid controls.
+  The new audit adds cube geometry, Haar projection and a longer stencil.
 - **Lean** checks six auxiliary implications in the earlier Wilson
   audit, six scalar lemmas in the direct transfer audit and six
   scalar implications each for the local, summed and adversarial
@@ -362,7 +373,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   Its audit adds six scalar implications and identities.
   The Gaussian law adds six scalar checks including the complex shift.
   The moving saddle audit adds six further algebraic checks.
-  The quartic calculation adds six scalar lemmas.
+  The quartic calculation and its audit each add six scalar lemmas.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

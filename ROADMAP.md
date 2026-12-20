@@ -52,7 +52,10 @@ Taylor error and the critical-distance ratio separately.
 The [moving saddle audit](notes/gaussian-audit.md) tests all three.
 In its log correction keep the actual scaled lattice site. The
 [full quartic](notes/quartic-dispersion.md) gives a strict directional
-sign. Check the two-sided mixing term and the physical grid differences.
+sign. The [characteristic and Haar audit](notes/quartic-audit.md)
+checks the two-sided mixing term and physical grid differences.
+Review the six-face repeated insertion and the competing error
+when the shared fraction becomes very small.
 Independent review, the mixed monomial sign over the entire box, a
 larger coupling region, relativistic interpretation and continuum
 scaling remain open.

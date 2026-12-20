@@ -185,5 +185,11 @@ the fourth coefficient including the two-dimensional complementary
 block. It separates axes and body diagonals and identifies exactly
 which growing balls admit a uniform relative Gaussian approximation.
 
+**20 December, characteristic and Haar audit.** The
+[second derivation](notes/quartic-audit.md) uses the physical Gram
+determinant, classifies the next cube contribution and improves
+the directional margins and the mixed-coefficient test.
+A four-momentum difference cancels the sixth-order Taylor term.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
