@@ -179,5 +179,11 @@ correction using the determinant and quantifies the first change
 in the log ratio on the critical scale. It retains the real-axis
 estimate for the entire spectral complement.
 
+**20 December, directional quartic.** The
+[full dispersion calculation](notes/quartic-dispersion.md) bounds
+the fourth coefficient including the two-dimensional complementary
+block. It separates axes and body diagonals and identifies exactly
+which growing balls admit a uniform relative Gaussian approximation.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

@@ -51,8 +51,9 @@ thermodynamic limit first. Check its local contour, integrated
 Taylor error and the critical-distance ratio separately.
 The [moving saddle audit](notes/gaussian-audit.md) tests all three.
 In its log correction keep the actual scaled lattice site. The
-nonvanishing of the physical directional quartic is open.
-Independent mathematical review remains open. The full quartic term,
+[full quartic](notes/quartic-dispersion.md) gives a strict directional
+sign. Check the two-sided mixing term and the physical grid differences.
+Independent review, the mixed monomial sign over the entire box, a
 larger coupling region, relativistic interpretation and continuum
 scaling remain open.
 

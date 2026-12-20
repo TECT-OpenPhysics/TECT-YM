@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all twenty-three commands. They were tested with
+From the repository root, run all twenty-four commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -30,6 +30,7 @@ python -B checks/spatial_kernel.py
 python -B checks/spatial_audit.py
 python -B checks/gaussian_window.py
 python -B checks/gaussian_audit.py
+python -B checks/quartic_dispersion.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -243,6 +244,13 @@ for synthetic common-clock walks. At the largest test size the maximum
 critical log discrepancy changes from 0.0137007 to 0.0013628 when
 the exploratory correction is included. These are diagnostics only.
 
+The twenty-fourth script tests the [quartic calculation](../notes/quartic-dispersion.md).
+Expect 252 reference moment comparisons, 36 cube clock tests, 81
+nonnormal controls and 29116 lift checks. The exact rational bounds
+include a fourth weighted error of $F/700$ and a fourth rate
+coefficient error of $F/6000$. The finite checks do not establish
+the analytic row bounds, the physical spectrum or the saddle estimates.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -264,8 +272,9 @@ the exploratory correction is included. These are diagnostics only.
 [PlaquetteJointAudit](PlaquetteJointAudit.lean),
 [PlaquetteSpatialKernel](PlaquetteSpatialKernel.lean),
 [PlaquetteSpatialAudit](PlaquetteSpatialAudit.lean),
-[PlaquetteGaussianWindow](PlaquetteGaussianWindow.lean) and
-[PlaquetteGaussianAudit](PlaquetteGaussianAudit.lean) import Mathlib only. The
+[PlaquetteGaussianWindow](PlaquetteGaussianWindow.lean),
+[PlaquetteGaussianAudit](PlaquetteGaussianAudit.lean) and
+[PlaquetteQuartic](PlaquetteQuartic.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -294,6 +303,7 @@ spatial_kernel="$PWD/checks/PlaquetteSpatialKernel.lean"
 spatial_audit="$PWD/checks/PlaquetteSpatialAudit.lean"
 gaussian_window="$PWD/checks/PlaquetteGaussianWindow.lean"
 gaussian_audit="$PWD/checks/PlaquetteGaussianAudit.lean"
+quartic="$PWD/checks/PlaquetteQuartic.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -319,11 +329,12 @@ lake env lean "$spatial_kernel"
 lake env lean "$spatial_audit"
 lake env lean "$gaussian_window"
 lake env lean "$gaussian_audit"
+lake env lean "$quartic"
 ```
 
-With a prepared checkout, use the final twenty-one commands with
+With a prepared checkout, use the final twenty-two commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all twenty-one sets of declarations from that checkout,
+zero. To inspect the axioms of all twenty-two sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -452,6 +463,12 @@ zero. To inspect the axioms of all twenty-one sets of declarations from that che
     echo "#print axioms TectYM.PlaquetteGaussianAudit.$name"
   done
 } | lake env lean --stdin
+{ cat "$quartic"
+  for name in doublet variance angular_slope mixing_error negative_quartic grid_difference
+  do
+    echo "#print axioms TectYM.PlaquetteQuartic.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -516,7 +533,9 @@ and two lower-bound implications. The twentieth set covers
 relative comparisons, depth, the series product, the complex
 translation identity and a quartic bound. The twenty-first set checks
 the Perron power, contour margin, quadratic and sixth-order identities,
-and pure and mixed traces. Infinite-dimensional
+and pure and mixed traces. The twenty-second set checks the doublet sum,
+centered squares, the angular slope, left-right errors, the sign margin
+and a grid difference. Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 
 [Back to TECT-YM](../README.md)

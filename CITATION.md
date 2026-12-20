@@ -53,7 +53,9 @@ The [spatial audit](notes/spatial-audit.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/b8b0f11bf1912187e426ce446cbd50b3c54c7890).
 The [Gaussian law](notes/gaussian-window.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/91f4b2bd66a2561598f4254bc3aa9d00db95b65f).
-For the [moving saddle audit](notes/gaussian-audit.md), cite the full commit hash of
+The [moving saddle audit](notes/gaussian-audit.md) has a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/aef5d75eca944c4493330e4929b403611de226ef).
+For the [quartic dispersion](notes/quartic-dispersion.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)
