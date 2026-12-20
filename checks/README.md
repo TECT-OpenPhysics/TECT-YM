@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all twenty-one commands. They were tested with
+From the repository root, run all twenty-two commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -28,6 +28,7 @@ python -B checks/joint_limit.py
 python -B checks/joint_audit.py
 python -B checks/spatial_kernel.py
 python -B checks/spatial_audit.py
+python -B checks/gaussian_window.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -227,6 +228,12 @@ dual and 30 step diagnostics using floating arithmetic. These are
 finite controls. The operator inequalities and infinite sums
 require independent review.
 
+The twenty-second script tests the [Gaussian law](../notes/gaussian-window.md).
+Expect 720 depth budgets, 85 moment checks, 324 series coefficients
+and 324 exact walk probabilities. The 18 window and 12 boundary tests
+are numerical diagnostics on a separate scalar walk. They do not
+evaluate the Wilson quartic coefficient or certify the contour move.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -246,8 +253,9 @@ require independent review.
 [PlaquetteGlobalAudit](PlaquetteGlobalAudit.lean),
 [PlaquetteJointLimit](PlaquetteJointLimit.lean),
 [PlaquetteJointAudit](PlaquetteJointAudit.lean),
-[PlaquetteSpatialKernel](PlaquetteSpatialKernel.lean) and
-[PlaquetteSpatialAudit](PlaquetteSpatialAudit.lean) import Mathlib only. The
+[PlaquetteSpatialKernel](PlaquetteSpatialKernel.lean),
+[PlaquetteSpatialAudit](PlaquetteSpatialAudit.lean) and
+[PlaquetteGaussianWindow](PlaquetteGaussianWindow.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -274,6 +282,7 @@ joint_limit="$PWD/checks/PlaquetteJointLimit.lean"
 joint_audit="$PWD/checks/PlaquetteJointAudit.lean"
 spatial_kernel="$PWD/checks/PlaquetteSpatialKernel.lean"
 spatial_audit="$PWD/checks/PlaquetteSpatialAudit.lean"
+gaussian_window="$PWD/checks/PlaquetteGaussianWindow.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -297,11 +306,12 @@ lake env lean "$joint_limit"
 lake env lean "$joint_audit"
 lake env lean "$spatial_kernel"
 lake env lean "$spatial_audit"
+lake env lean "$gaussian_window"
 ```
 
-With a prepared checkout, use the final nineteen commands with
+With a prepared checkout, use the final twenty commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all nineteen sets of declarations from that checkout,
+zero. To inspect the axioms of all twenty sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -418,6 +428,12 @@ zero. To inspect the axioms of all nineteen sets of declarations from that check
     echo "#print axioms TectYM.PlaquetteSpatialAudit.$name"
   done
 } | lake env lean --stdin
+{ cat "$gaussian_window"
+  for name in relative_error positive_signal depth_budget first_product gaussian_shift quartic_gain
+  do
+    echo "#print axioms TectYM.PlaquetteGaussianWindow.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -478,7 +494,9 @@ the grid bound and correction algebra. The eighteenth set covers
 phase cancellation, lattice aliases, two finite sum bounds,
 a contrast implication and coefficient scaling. The nineteenth
 set covers signed strictness, the center offset, polynomial identities
-and two lower-bound implications. Infinite-dimensional
+and two lower-bound implications. The twentieth set covers
+relative comparisons, depth, the series product, the complex
+translation identity and a quartic bound. Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 
 [Back to TECT-YM](../README.md)

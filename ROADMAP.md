@@ -46,6 +46,9 @@ The [spatial profile](notes/spatial-kernel.md) resolves the same-normal
 covariance down to one lattice step. The [spatial audit](notes/spatial-audit.md)
 rederives weighted summability and the shifted correction. Its
 all-time strict peak bound does not give an all-time sign.
+The [relative Gaussian law](notes/gaussian-window.md) takes the
+thermodynamic limit first. Check its local contour, integrated
+Taylor error and the critical-distance ratio separately.
 Independent mathematical review remains open. The full quartic term,
 larger coupling region, relativistic interpretation and continuum
 scaling remain open.

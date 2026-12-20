@@ -168,5 +168,10 @@ separates the exact absolute peak at every integer delay from
 positivity on the large-volume window. It gives the first correction
 to the one-step spatial contrast.
 
+**20 December, relative Gaussian accuracy.** The
+[infinite-volume result](notes/gaussian-window.md) separates the
+smallest signal from the integrated error, gives the first relative
+polynomial and identifies the quartic boundary ratio.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
