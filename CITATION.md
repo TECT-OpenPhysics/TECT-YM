@@ -63,7 +63,9 @@ The [two-cube result](notes/mixed-quartic.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/2f8e2237f901804b8d28f3774da05964080d299c).
 The [mixed sign checks](checks/mixed_audit.py) have a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/c7a74af9f92bfc1e46a878f168dd265eee0353da).
-For the [perpendicular momentum bound](notes/two-axis.md), cite the full commit hash of
+The [perpendicular momentum bound](notes/two-axis.md) has a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/08fd1adb22b420f2cd99a823d65f5af9162a9a03).
+For the [mixed coefficient audit](notes/mixed-audit.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)

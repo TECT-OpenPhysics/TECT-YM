@@ -270,7 +270,8 @@ before the eighth power of the coupling is $1/65536$.
 The script tests the rational margins. The finite counts do not
 prove the general classification or the physical assumptions.
 
-The twenty-seventh script is a second check of the
+The twenty-seventh script accompanies the
+[internal audit](../notes/mixed-audit.md) of the
 [mixed sign](../notes/mixed-quartic.md). It tests 32130 periodic
 masks after reduction to at most two coordinate values per axis.
 The count includes repetitions. It recovers the two-cube Haar

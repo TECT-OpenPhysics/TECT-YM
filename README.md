@@ -285,16 +285,17 @@ count for the next order and explicit positive-time errors.
 It retains the earlier analytic inputs and the fixed regulator.
 External review of the sign estimate remains open.
 
-The [mixed sign audit](checks/mixed_audit.py) tests the same result
-by a different calculation. For the two axes together the doublet
+The [mixed sign audit](notes/mixed-audit.md) gives a second
+derivation with [finite controls](checks/mixed_audit.py). For the two axes together the doublet
 feedback is $-2RL/(9\gamma)$, with the actual zero-momentum split
 $\gamma$ and separate quadratic row and column contrasts $R,L$.
 The surface and logarithm leave one positive unit of $s^8/65536$
 in the negative of the mixed coefficient at leading order as the
 shared contribution vanishes. The internal audit retains the
 stated sign. The [reproduction guide](checks/README.md) describes
-the tests and shared hypotheses. The new files do not constitute
-a formal verification of the full analytic argument.
+the tests and shared hypotheses. The local four-value comparison
+in Section 7 is extended below. The analytic inputs and the
+limit argument still require independent review.
 
 For [two perpendicular momenta](notes/two-axis.md), the cost
 of both nonzero components is strictly smaller than the sum

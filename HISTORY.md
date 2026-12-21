@@ -210,5 +210,11 @@ coefficient to physical energy differences on the grids and
 in their limit. It gives sufficient regions with explicit errors.
 The sign outside them remains open.
 
+**21 December, full mixed coefficient audit.** The
+[derivation](notes/mixed-audit.md) now accompanies the previously
+published controls. It includes the local four-value test used
+before the perpendicular momentum bound. The sign, coupling
+range and internal review status are unchanged.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
