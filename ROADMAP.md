@@ -62,8 +62,9 @@ and an alternative count of connected supports.
 The local Taylor sign alone does not settle the corresponding
 difference at arbitrary momenta. A [direct comparison](notes/two-axis.md)
 now gives a fixed square, a test at crossings and full coverage
-for a restricted shared contribution. Check the derivative and
-crossing bounds independently. The general seam sign is open.
+for a restricted shared contribution. A [second derivation](notes/two-axis-audit.md)
+checks the derivative and crossing estimates. The remaining
+double-seam sign requires a comparison of the physical rate products.
 External review, a larger
 coupling region, relativistic interpretation and continuum scaling
 remain open.

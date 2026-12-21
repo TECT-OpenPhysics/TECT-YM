@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all twenty-eight commands. They were tested with
+From the repository root, run all twenty-nine commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -35,6 +35,7 @@ python -B checks/quartic_audit.py
 python -B checks/mixed_quartic.py
 python -B checks/mixed_audit.py
 python -B checks/two_axis.py
+python -B checks/two_axis_audit.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -301,6 +302,16 @@ the derivative and crossing errors. These tests use synthetic inputs
 and the stated analytic constants. They do not compute the exact
 physical spectrum or prove the graph and thermodynamic limits.
 
+The twenty-ninth script accompanies the [two-axis audit](../notes/two-axis-audit.md).
+It checks 16740 phase residues and includes half-integral ties at
+odd periods. The trial test has 1763 negative determinants above
+the poles, 118 cases at or below a pole and 19 double seams.
+The program tests 19683 triangular norm budgets and the rational
+margins for the periods, derivatives and crossing. The larger
+period range follows from a bound, without an exhaustive grid scan.
+The inputs include the weighted Fourier remainder, reality of the
+physical rates and spectral separation from the lower band.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -327,8 +338,9 @@ physical spectrum or prove the graph and thermodynamic limits.
 [PlaquetteQuartic](PlaquetteQuartic.lean),
 [PlaquetteQuarticAudit](PlaquetteQuarticAudit.lean),
 [PlaquetteMixedQuartic](PlaquetteMixedQuartic.lean),
-[PlaquetteMixedAudit](PlaquetteMixedAudit.lean) and
-[PlaquetteTwoAxis](PlaquetteTwoAxis.lean) import Mathlib only. The
+[PlaquetteMixedAudit](PlaquetteMixedAudit.lean),
+[PlaquetteTwoAxis](PlaquetteTwoAxis.lean) and
+[PlaquetteTwoAxisAudit](PlaquetteTwoAxisAudit.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -362,6 +374,7 @@ quartic_audit="$PWD/checks/PlaquetteQuarticAudit.lean"
 mixed_quartic="$PWD/checks/PlaquetteMixedQuartic.lean"
 mixed_audit="$PWD/checks/PlaquetteMixedAudit.lean"
 two_axis="$PWD/checks/PlaquetteTwoAxis.lean"
+two_axis_audit="$PWD/checks/PlaquetteTwoAxisAudit.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -392,11 +405,12 @@ lake env lean "$quartic_audit"
 lake env lean "$mixed_quartic"
 lake env lean "$mixed_audit"
 lake env lean "$two_axis"
+lake env lean "$two_axis_audit"
 ```
 
-With a prepared checkout, use the final twenty-six commands with
+With a prepared checkout, use the final twenty-seven commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all twenty-six sets of declarations from that checkout,
+zero. To inspect the axioms of all twenty-seven sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -555,6 +569,12 @@ zero. To inspect the axioms of all twenty-six sets of declarations from that che
     echo "#print axioms TectYM.PlaquetteTwoAxis.$name"
   done
 } | lake env lean --stdin
+{ cat "$two_axis_audit"
+  for name in axial_factor trial_slack trial_gain schur_budget log_cancellation finite_barrier
+  do
+    echo "#print axioms TectYM.PlaquetteTwoAxisAudit.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -631,6 +651,8 @@ checks a cut inequality, the radial recursion, a box identity, the
 crossed product, the reference numerator and a sign implication.
 The twenty-sixth set covers subtraction of the secular equations,
 two lower bounds, the logarithm and two sign implications.
+The twenty-seventh checks the axial polynomial, trial margins,
+a triangular norm bound, log cancellation and a period inequality.
 Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 

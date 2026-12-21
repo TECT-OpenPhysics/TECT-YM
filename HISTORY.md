@@ -216,5 +216,11 @@ published controls. It includes the local four-value test used
 before the perpendicular momentum bound. The sign, coupling
 range and internal review status are unchanged.
 
+**21 December, second two-axis derivation.** The
+[comparison audit](notes/two-axis-audit.md) checks both bounds
+with a trial root estimate, a local polynomial for the remainder
+and a comparison of all ordered rates. It gives stronger sufficient
+tests. The sign on the entire double seam remains undecided.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

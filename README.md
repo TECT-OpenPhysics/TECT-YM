@@ -309,7 +309,16 @@ double seam. Its location need not equal the reference threshold.
 The sign is still open in parts of the plane. These are comparisons
 of one excitation. No two-particle binding or continuum conclusion
 follows. The analysis assumes the prior spectral graph and
-localization bounds. It awaits independent review.
+localization bounds.
+
+The [second two-axis calculation](notes/two-axis-audit.md) retains
+those bounds. At fixed couplings in the stated box, its stronger
+test covers all pairs with both components nonzero for periods
+from 5 through 33000 except the double seam. The seam is absent
+for odd periods. The note distinguishes the possible location
+of a triple crossing from the sign of the energy difference.
+The [finite checks](checks/two_axis_audit.py) cover phases,
+determinants and constants. External review remains open.
 
 ## Explore the earlier work
 
@@ -329,7 +338,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all twenty-eight scripts.
+for all twenty-nine scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -360,6 +369,7 @@ python -B checks/quartic_audit.py
 python -B checks/mixed_quartic.py
 python -B checks/mixed_audit.py
 python -B checks/two_axis.py
+python -B checks/two_axis_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -400,6 +410,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   The mixed sign checks include two-cube counts and a connected bound.
   Their audit adds periodic cuts, mixed determinants and tree counts.
   The two-axis check uses integer principal minors and rational margins.
+  Its audit tests phase residues, trial roots and triangular norm bounds.
 - **Lean** checks six auxiliary implications in the earlier Wilson
   audit, six scalar lemmas in the direct transfer audit and six
   scalar implications each for the local, summed and adversarial
@@ -416,7 +427,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   The moving saddle audit adds six further algebraic checks.
   The quartic calculation, its audit and the mixed sign calculation
   each add six scalar lemmas. The mixed sign audit and the
-  two-axis comparison add six each.
+  two-axis comparison add six each. The two-axis audit adds six more.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the
