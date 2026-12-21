@@ -279,8 +279,16 @@ for all odd edges of this intermediate state.
 * If an observed face occurs only on one side, it has a
   private edge absent on the other. Integrating that edge
   makes its tilt a scalar integral, canceled in the normalized
-  expectation before differentiation. Thus both observations
-  split. If only $f,g$ split, the eight distinct edges force
+  expectation before differentiation.
+  **Clarification from the [seam audit](seam-audit.md), Section 4.**
+  Presence on both rows also permits two copies of $f$ and
+  one of $g$ per row, or the exchange. The repeated square
+  carries spin zero or one on its whole loop by the square
+  of the fundamental character. The other loop carries spin
+  one half. Thus the total twice-spin degree is four or twelve,
+  even at a shared vertex. Neither contributes here.
+  Both observations therefore split oddly in a surviving term.
+  If only $f,g$ split, the eight distinct edges force
   unit labels throughout and no other label. The projection
   used by the contraction is exactly the vector
   $\chi_f\chi_g$ at leading order, even if the two squares

@@ -332,6 +332,14 @@ rational estimates. The harmonic elimination, localization,
 analytic bounds and infinite-volume passage require mathematical
 review. External review remains open.
 
+The [seam audit](notes/seam-audit.md) closes a gap in the
+degree-eight classification in Section 4 of the preceding proof.
+Two copies of one observed square in each row cannot contribute
+to the degree-eight projection. The original bounds survive.
+The [new controls](checks/seam_audit.py) include periodic geometry
+at sizes 6, 8 and 10, quaternion moments and rational estimates.
+This is a second internal derivation using shared analytic inputs.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -350,7 +358,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all thirty scripts.
+for all thirty-one scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -383,6 +391,7 @@ python -B checks/mixed_audit.py
 python -B checks/two_axis.py
 python -B checks/two_axis_audit.py
 python -B checks/double_seam.py
+python -B checks/seam_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -425,6 +434,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   The two-axis check uses integer principal minors and rational margins.
   Its audit tests phase residues, trial roots and triangular norm bounds.
   The seam check counts both orders of the two disk fillings.
+  Its audit reconstructs the edge sets on periodic grids.
 - **Lean** checks six auxiliary implications in the earlier Wilson
   audit, six scalar lemmas in the direct transfer audit and six
   scalar implications each for the local, summed and adversarial
@@ -442,7 +452,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   The quartic calculation, its audit and the mixed sign calculation
   each add six scalar lemmas. The mixed sign audit and the
   two-axis comparison add six each. The two-axis audit and
-  double seam each add another six.
+  double seam each add another six. The seam audit adds six.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

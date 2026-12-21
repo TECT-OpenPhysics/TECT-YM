@@ -64,9 +64,11 @@ difference at arbitrary momenta. A [direct comparison](notes/two-axis.md)
 now gives a fixed square, a test at crossings and full coverage
 for a restricted shared contribution. A [second derivation](notes/two-axis-audit.md)
 checks the derivative and crossing estimates. The [double seam](notes/double-seam.md)
-has a strict energy saving including the triple crossing. Check both
-disk orders, the eight-edge multiplicities and the small-support
-Cauchy argument independently. General off-seam signs remain open.
+has a strict energy saving including the triple crossing. A
+[second derivation](notes/seam-audit.md) checks both disk orders
+and tightens the tail. It supplies the repeated-mark exclusion
+in the earlier degree-eight argument. General off-seam signs
+remain open.
 External review, a larger
 coupling region, relativistic interpretation and continuum scaling
 remain open.

@@ -227,5 +227,11 @@ has a positive margin throughout the stated coupling box at the
 double seam. The proof counts both disk orders and the inverse
 correction. It includes the true triple crossing.
 
+**21 December, double seam audit.** The [audit](notes/seam-audit.md)
+supplies a missing exclusion in Section 4 of the earlier note.
+A repeated mark on both rows has total twice-spin degree four or
+twelve. The sign and scope survive. The independent internal
+calculation gives a smaller error at the crossing.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
