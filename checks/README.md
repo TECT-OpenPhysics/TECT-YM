@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all thirty-five commands. They were tested with
+From the repository root, run all thirty-six commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -42,6 +42,7 @@ python -B checks/near_seam.py
 python -B checks/near_audit.py
 python -B checks/thin_axis.py
 python -B checks/plane_audit.py
+python -B checks/three_axis.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -357,6 +358,11 @@ top tie, Fourier residues and the new partition. The matrices are
 synthetic. The proof supplies the analytic estimates and identifies
 which inputs are shared.
 
+The thirty-sixth script checks the [three-axis comparison](../notes/three-axis.md).
+It exercises the two corner regimes, rational budgets, the secular
+polynomial at its poles and phase parity on odd and even periods.
+The complete coverage argument and physical inputs are analytic.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -390,8 +396,9 @@ which inputs are shared.
 [PlaquetteSeamAudit](PlaquetteSeamAudit.lean),
 [PlaquetteNearSeam](PlaquetteNearSeam.lean),
 [PlaquetteNearAudit](PlaquetteNearAudit.lean),
-[PlaquetteThinAxis](PlaquetteThinAxis.lean) and
-[PlaquettePlaneAudit](PlaquettePlaneAudit.lean) import Mathlib only. The
+[PlaquetteThinAxis](PlaquetteThinAxis.lean),
+[PlaquettePlaneAudit](PlaquettePlaneAudit.lean) and
+[PlaquetteThreeAxis](PlaquetteThreeAxis.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -432,6 +439,7 @@ near_seam="$PWD/checks/PlaquetteNearSeam.lean"
 near_audit="$PWD/checks/PlaquetteNearAudit.lean"
 thin_axis="$PWD/checks/PlaquetteThinAxis.lean"
 plane_audit="$PWD/checks/PlaquettePlaneAudit.lean"
+three_axis="$PWD/checks/PlaquetteThreeAxis.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -469,11 +477,12 @@ lake env lean "$near_seam"
 lake env lean "$near_audit"
 lake env lean "$thin_axis"
 lake env lean "$plane_audit"
+lake env lean "$three_axis"
 ```
 
-With a prepared checkout, use the final thirty-three commands with
+With a prepared checkout, use the final thirty-four commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all thirty-three sets of declarations from that checkout,
+zero. To inspect the axioms of all thirty-four sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -674,6 +683,12 @@ zero. To inspect the axioms of all thirty-three sets of declarations from that c
     echo "#print axioms TectYM.PlaquettePlaneAudit.$name"
   done
 } | lake env lean --stdin
+{ cat "$three_axis"
+  for name in lower_det upper_det pair_weight square_contrast joint_diagonal rate_product
+  do
+    echo "#print axioms TectYM.PlaquetteThreeAxis.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -764,6 +779,8 @@ The thirty-second checks the tilt, loss identity, determinant margin,
 completion of a square, product identity and a coverage implication.
 The thirty-third checks scalar steps for cycle balance, similarity,
 the two loss bounds, logarithmic comparison and strip coverage.
+The thirty-fourth checks two corner determinant inequalities,
+the pair weights, a diagonal identity and the rate product.
 Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 

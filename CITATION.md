@@ -79,7 +79,9 @@ The [second comparison](notes/near-audit.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/c0feae0d4f586b15165b305bd9cd689c62e46a57).
 The [whole-plane sign](notes/thin-axis.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/ad67723242a0473bf23d09326247b7098883c4a6).
-For the [plane audit](notes/plane-audit.md), cite the full commit hash of
+The [plane audit](notes/plane-audit.md) has a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/ce73c04c2d50b5ac5a31417dc6a1cb5c6d924c10).
+For the [three-axis comparison](notes/three-axis.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)

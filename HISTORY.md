@@ -253,5 +253,10 @@ balances the graph at one axial angle and bounds both physical
 logarithms separately. It confirms both margins and the exact zero
 set with shared analytic inputs.
 
+**22 December, three axes.** The [joint comparison](notes/three-axis.md)
+treats the full momentum cube and proves strict saving whenever
+two or more components are nonzero. It retains the earlier plane
+bounds and uses the same fixed lattice inputs.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

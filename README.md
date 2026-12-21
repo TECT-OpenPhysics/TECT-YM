@@ -385,6 +385,18 @@ include a repeated maximum, asymmetric entries and boundary cases.
 This is a second internal derivation with shared analytic inputs.
 External mathematical review remains open.
 
+The [three-axis comparison](notes/three-axis.md) extends the sign
+to the entire momentum cube at the same fixed spacings and positive
+couplings. Let $X_i=\sin^2(p_i/2)$ and $P=\sum_{i<j}X_iX_j$.
+At physical grid angles for $N\ge5$ and in the limiting symbol,
+the sum of the three energy increases along individual axes exceeds
+the joint increase by more than $4(s/4)^8P/a$ when $P>0$.
+Equality holds precisely on the axes. All increases start at zero
+momentum. The [finite checks](checks/three_axis.py) cover selected
+constants, phases and degeneracies. The proof relies on the earlier
+physical spectral and Fourier estimates. Independent audit remains
+open. No continuum limit or microscopic TECT derivation follows.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -403,7 +415,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all thirty-five scripts.
+for all thirty-six scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -441,6 +453,7 @@ python -B checks/near_seam.py
 python -B checks/near_audit.py
 python -B checks/thin_axis.py
 python -B checks/plane_audit.py
+python -B checks/three_axis.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -503,7 +516,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   two-axis comparison add six each. The two-axis audit and
   double seam each add another six. The seam audit and the
   neighborhood comparison each add six. The near-seam audit and
-  the whole-plane comparison each add six. The plane audit adds six.
+  the whole-plane comparison each add six. The plane audit and
+  the three-axis comparison each add six.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

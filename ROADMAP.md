@@ -74,8 +74,9 @@ verifies the phase factors, zero components and odd-period transfer
 with a different matrix bound. The [thin-strip argument](notes/thin-axis.md)
 gives the strict sign on each full coordinate plane off its axes.
 The [second proof](notes/plane-audit.md) checks the cycle comparison,
-small increments and coverage. The corresponding three-coordinate
-question is open.
+small increments and coverage. The [full cube](notes/three-axis.md)
+comparison gives the sign from zero for all three components.
+An independent check of the simultaneous bound remains open.
 External review, a larger
 coupling region, relativistic interpretation and continuum scaling
 remain open.
