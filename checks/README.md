@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all twenty-six commands. They were tested with
+From the repository root, run all twenty-seven commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -33,6 +33,7 @@ python -B checks/gaussian_audit.py
 python -B checks/quartic_dispersion.py
 python -B checks/quartic_audit.py
 python -B checks/mixed_quartic.py
+python -B checks/mixed_audit.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -268,6 +269,27 @@ before the eighth power of the coupling is $1/65536$.
 The script tests the rational margins. The finite counts do not
 prove the general classification or the physical assumptions.
 
+The twenty-seventh script is a second check of the
+[mixed sign](../notes/mixed-quartic.md). It tests 32130 periodic
+masks after reduction to at most two coordinate values per axis.
+The count includes repetitions. It recovers the two-cube Haar
+factor $1/65536$ and matches 270 ordered displacements over three
+output normals after subtracting 30 returns. Of 486 synthetic
+determinants, 304 detect a squared contrast and 444 detect a
+missing logarithm. These are tests of failure modes.
+
+The program also checks the old degree-ten and tail margins.
+For the alternative count, a rooted face has twelve neighbor
+slots and descendants have eleven after removing the parent.
+The optional slot series solves $T=1+zT^{11}$. Combining the
+coefficients of $zT^{12}$ with positive face multiplicities
+gives 523601437974595 and 364012716969383897 as upper counts
+at total degrees twelve and fourteen. The extra rational margins
+and mixed difference tests are exploratory. The code assumes
+the general slice reduction, the stationary graph, localization,
+analyticity, the physical projection and convergence estimates.
+The tests cannot prove those inputs.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -292,8 +314,9 @@ prove the general classification or the physical assumptions.
 [PlaquetteGaussianWindow](PlaquetteGaussianWindow.lean),
 [PlaquetteGaussianAudit](PlaquetteGaussianAudit.lean),
 [PlaquetteQuartic](PlaquetteQuartic.lean),
-[PlaquetteQuarticAudit](PlaquetteQuarticAudit.lean) and
-[PlaquetteMixedQuartic](PlaquetteMixedQuartic.lean) import Mathlib only. The
+[PlaquetteQuarticAudit](PlaquetteQuarticAudit.lean),
+[PlaquetteMixedQuartic](PlaquetteMixedQuartic.lean) and
+[PlaquetteMixedAudit](PlaquetteMixedAudit.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -325,6 +348,7 @@ gaussian_audit="$PWD/checks/PlaquetteGaussianAudit.lean"
 quartic="$PWD/checks/PlaquetteQuartic.lean"
 quartic_audit="$PWD/checks/PlaquetteQuarticAudit.lean"
 mixed_quartic="$PWD/checks/PlaquetteMixedQuartic.lean"
+mixed_audit="$PWD/checks/PlaquetteMixedAudit.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -353,11 +377,12 @@ lake env lean "$gaussian_audit"
 lake env lean "$quartic"
 lake env lean "$quartic_audit"
 lake env lean "$mixed_quartic"
+lake env lean "$mixed_audit"
 ```
 
-With a prepared checkout, use the final twenty-four commands with
+With a prepared checkout, use the final twenty-five commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all twenty-four sets of declarations from that checkout,
+zero. To inspect the axioms of all twenty-five sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -504,10 +529,17 @@ zero. To inspect the axioms of all twenty-four sets of declarations from that ch
     echo "#print axioms TectYM.PlaquetteMixedQuartic.$name"
   done
 } | lake env lean --stdin
+{ cat "$mixed_audit"
+  for name in cut_count haar_recursion box_factor cross_feedback reference log_bound
+  do
+    echo "#print axioms TectYM.PlaquetteMixedAudit.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
 The spatial identities `same_normal` and `grid_alias` use only `propext`.
+The mixed audit cut_count uses only propext and Quot.sound.
 The expected list for every other declaration is
 `[propext, Classical.choice, Quot.sound]`. The earlier six establish a weighted
 row inequality, a finite scan estimate and four scalar implications.
@@ -574,7 +606,10 @@ and a grid difference. The twenty-third set checks contrast identities,
 the Haar projection factor, the logarithm, the four-point difference
 and a mixed sign margin. The twenty-fourth set covers the fifth-order
 projection, repeated faces, the incidence polynomial, logarithm algebra,
-the directional contrast and the sign implication. Infinite-dimensional
+the directional contrast and the sign implication. The twenty-fifth set
+checks a cut inequality, the radial recursion, a box identity, the
+crossed product, the reference numerator and a sign implication.
+Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 
 [Back to TECT-YM](../README.md)

@@ -197,5 +197,12 @@ the small shared fraction left open on 20 December. A connected
 count at spatial degree ten controls the error of the degree-eight
 surface contribution relative to the physical logarithm.
 
+**21 December, independent mixed sign controls.** An internal
+[second calculation](checks/mixed_audit.py) tests periodic cuts,
+fundamental Haar convolution, crossed derivatives, normalization
+and the connected count in the preceding result. No correction
+to its sign or coupling range was identified. The new material
+is a summary and finite controls. External review remains open.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

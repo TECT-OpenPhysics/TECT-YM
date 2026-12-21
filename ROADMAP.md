@@ -55,9 +55,11 @@ In its log correction keep the actual scaled lattice site. The
 sign. The [characteristic and Haar audit](notes/quartic-audit.md)
 checks the two-sided mixing term and physical grid differences.
 The [two-cube calculation](notes/mixed-quartic.md) determines the
-mixed monomial sign throughout the stated box. Check the ten-face
-classification, the return subtraction, the small splitting and
-the degree-ten bound independently. External review, a larger
+mixed monomial sign throughout the stated box. The
+[additional controls](checks/mixed_audit.py) use two momentum
+variables and an alternative count of connected supports.
+The local Taylor sign alone does not settle the corresponding
+difference at arbitrary momenta. External review, a larger
 coupling region, relativistic interpretation and continuum scaling
 remain open.
 

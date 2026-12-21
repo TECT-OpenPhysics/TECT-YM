@@ -285,6 +285,17 @@ count for the next order and explicit positive-time errors.
 It retains the earlier analytic inputs and the fixed regulator.
 External review of the sign estimate remains open.
 
+The [mixed sign audit](checks/mixed_audit.py) tests the same result
+by a different calculation. For the two axes together the doublet
+feedback is $-2RL/(9\gamma)$, with the actual zero-momentum split
+$\gamma$ and separate quadratic row and column contrasts $R,L$.
+The surface and logarithm leave one positive unit of $s^8/65536$
+in the negative of the mixed coefficient at leading order as the
+shared contribution vanishes. The internal audit retains the
+stated sign. The [reproduction guide](checks/README.md) describes
+the tests and shared hypotheses. The new files do not constitute
+a formal verification of the full analytic argument.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -303,7 +314,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all twenty-six scripts.
+for all twenty-seven scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -332,6 +343,7 @@ python -B checks/gaussian_audit.py
 python -B checks/quartic_dispersion.py
 python -B checks/quartic_audit.py
 python -B checks/mixed_quartic.py
+python -B checks/mixed_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -370,6 +382,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   The quartic checks use rational margins, determinants and grid controls.
   The audit adds cube geometry, Haar projection and a longer stencil.
   The mixed sign checks include two-cube counts and a connected bound.
+  Their audit adds periodic cuts, mixed determinants and tree counts.
 - **Lean** checks six auxiliary implications in the earlier Wilson
   audit, six scalar lemmas in the direct transfer audit and six
   scalar implications each for the local, summed and adversarial
@@ -385,7 +398,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   The Gaussian law adds six scalar checks including the complex shift.
   The moving saddle audit adds six further algebraic checks.
   The quartic calculation, its audit and the mixed sign calculation
-  each add six scalar lemmas.
+  each add six scalar lemmas. The mixed sign audit adds six more.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the
