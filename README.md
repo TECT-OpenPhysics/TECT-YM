@@ -340,6 +340,19 @@ The [new controls](checks/seam_audit.py) include periodic geometry
 at sizes 6, 8 and 10, quaternion moments and rational estimates.
 This is a second internal derivation using shared analytic inputs.
 
+The [neighborhood proof](notes/near-seam.md) extends the sign to
+physical angles on periodic cubes of side $N\ge5$ and to the
+thermodynamic symbol for $0<s\le2^{-62}$ and $0<t\le1.3$.
+With $X=\sin^2(x/2)$ and $Y=\sin^2(y/2)$, the saving
+$a(E(x,0)+E(0,y)-E(0,0)-E(x,y))$ exceeds $8(s/4)^8$
+for $2-X-Y\le10^{-4}$ and $2(s/4)^8$ for $XY\ge1/4$.
+At a triple crossing there is a further bound linear in the
+distance from the seam. The comparison keeps all three rates
+and uses the physical Perron normalization. The [finite tests](checks/near_seam.py)
+check phase residues and scalar inequalities. Independent review
+of the analytic extension and a full classification near the axes
+remain open. This is a fixed-spacing single-excitation result.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -358,7 +371,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all thirty-one scripts.
+for all thirty-two scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -392,6 +405,7 @@ python -B checks/two_axis.py
 python -B checks/two_axis_audit.py
 python -B checks/double_seam.py
 python -B checks/seam_audit.py
+python -B checks/near_seam.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -452,7 +466,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   The quartic calculation, its audit and the mixed sign calculation
   each add six scalar lemmas. The mixed sign audit and the
   two-axis comparison add six each. The two-axis audit and
-  double seam each add another six. The seam audit adds six.
+  double seam each add another six. The seam audit and the
+  neighborhood comparison each add six.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

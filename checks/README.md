@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all thirty-one commands. They were tested with
+From the repository root, run all thirty-two commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -38,6 +38,7 @@ python -B checks/two_axis.py
 python -B checks/two_axis_audit.py
 python -B checks/double_seam.py
 python -B checks/seam_audit.py
+python -B checks/near_seam.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -328,6 +329,12 @@ the rational bounds. The calculation uses exact moments through
 degree two per integrated variable. The analytic arguments include
 the graph continuation and volume-uniform coefficient estimates.
 
+The thirty-second script tests the [neighborhood proof](../notes/near-seam.md).
+It checks rational error budgets, period residues, joint and
+axial comparisons and crossing directions. The sampled matrices
+are synthetic. The phase inequalities, analytic graph estimates
+and volume-uniform conclusion require the argument in the note.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -357,8 +364,9 @@ the graph continuation and volume-uniform coefficient estimates.
 [PlaquetteMixedAudit](PlaquetteMixedAudit.lean),
 [PlaquetteTwoAxis](PlaquetteTwoAxis.lean),
 [PlaquetteTwoAxisAudit](PlaquetteTwoAxisAudit.lean),
-[PlaquetteDoubleSeam](PlaquetteDoubleSeam.lean) and
-[PlaquetteSeamAudit](PlaquetteSeamAudit.lean) import Mathlib only. The
+[PlaquetteDoubleSeam](PlaquetteDoubleSeam.lean),
+[PlaquetteSeamAudit](PlaquetteSeamAudit.lean) and
+[PlaquetteNearSeam](PlaquetteNearSeam.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -395,6 +403,7 @@ two_axis="$PWD/checks/PlaquetteTwoAxis.lean"
 two_axis_audit="$PWD/checks/PlaquetteTwoAxisAudit.lean"
 double_seam="$PWD/checks/PlaquetteDoubleSeam.lean"
 seam_audit="$PWD/checks/PlaquetteSeamAudit.lean"
+near_seam="$PWD/checks/PlaquetteNearSeam.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -428,11 +437,12 @@ lake env lean "$two_axis"
 lake env lean "$two_axis_audit"
 lake env lean "$double_seam"
 lake env lean "$seam_audit"
+lake env lean "$near_seam"
 ```
 
-With a prepared checkout, use the final twenty-nine commands with
+With a prepared checkout, use the final thirty commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all twenty-nine sets of declarations from that checkout,
+zero. To inspect the axioms of all thirty sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -609,6 +619,12 @@ zero. To inspect the axioms of all twenty-nine sets of declarations from that ch
     echo "#print axioms TectYM.PlaquetteSeamAudit.$name"
   done
 } | lake env lean --stdin
+{ cat "$near_seam"
+  for name in rate_identity lower_slack upper_slack product_increment radial cone_budget
+  do
+    echo "#print axioms TectYM.PlaquetteNearSeam.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -691,6 +707,8 @@ The twenty-eighth checks the parity factor, the exact ordered product,
 feedback, the polynomial and two margin implications.
 The twenty-ninth checks the tangent identity, feedback, vacuum
 cancellation, crossing and drift budgets and a large-clock estimate.
+The thirtieth checks two product identities, the lower and upper
+polynomial margins, the radial inequality and the crossing budget.
 Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 

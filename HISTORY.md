@@ -233,5 +233,10 @@ A repeated mark on both rows has total twice-spin degree four or
 twelve. The sign and scope survive. The independent internal
 calculation gives a smaller error at the crossing.
 
+**21 December, near the double seam.** The [extension](notes/near-seam.md)
+compares the three rates together. It gives a strict energy saving
+on a fixed neighborhood, including odd grids at their physical
+momenta, and a stronger bound at an actual triple crossing.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

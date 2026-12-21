@@ -67,8 +67,11 @@ checks the derivative and crossing estimates. The [double seam](notes/double-sea
 has a strict energy saving including the triple crossing. A
 [second derivation](notes/seam-audit.md) checks both disk orders
 and tightens the tail. It supplies the repeated-mark exclusion
-in the earlier degree-eight argument. General off-seam signs
-remain open.
+in the earlier degree-eight argument. The [extension](notes/near-seam.md)
+uses the three-component comparison near this seam, including
+at a triple crossing. Check its phase factors, axial witnesses and
+odd-period transfer independently. Thin strips near a single axis
+still need a complete classification.
 External review, a larger
 coupling region, relativistic interpretation and continuum scaling
 remain open.

@@ -71,7 +71,9 @@ The [two-axis audit](notes/two-axis-audit.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/a2bc6fbd86aad617b9de04c4660b3580feb45f1d).
 The first [double seam](notes/double-seam.md) proof has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/2efa0d697efea89478c9dcd587fccac78f36d8fb).
-For its clarification and the [seam audit](notes/seam-audit.md), cite the full commit hash of
+Its clarification and the [seam audit](notes/seam-audit.md) have a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/4d1b20841612cefec003110b7d542dca9675b457).
+For the [neighborhood proof](notes/near-seam.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)
