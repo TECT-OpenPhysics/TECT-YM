@@ -69,8 +69,9 @@ has a strict energy saving including the triple crossing. A
 and tightens the tail. It supplies the repeated-mark exclusion
 in the earlier degree-eight argument. The [extension](notes/near-seam.md)
 uses the three-component comparison near this seam, including
-at a triple crossing. Check its phase factors, axial witnesses and
-odd-period transfer independently. Thin strips near a single axis
+at a triple crossing. The [second comparison](notes/near-audit.md)
+verifies the phase factors, zero components and odd-period transfer
+with a different matrix bound. Thin strips near a single axis
 still need a complete classification.
 External review, a larger
 coupling region, relativistic interpretation and continuum scaling

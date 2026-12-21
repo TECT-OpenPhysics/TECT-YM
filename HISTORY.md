@@ -238,5 +238,10 @@ compares the three rates together. It gives a strict energy saving
 on a fixed neighborhood, including odd grids at their physical
 momenta, and a stronger bound at an actual triple crossing.
 
+**21 December, near-seam audit.** The [second comparison](notes/near-audit.md)
+bounds the nonsymmetric matrix above and below by symmetric ones.
+Two determinants recover all three energy inequalities with larger
+margins, including the one-sided zeros and odd-period transfer.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

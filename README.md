@@ -349,9 +349,17 @@ for $2-X-Y\le10^{-4}$ and $2(s/4)^8$ for $XY\ge1/4$.
 At a triple crossing there is a further bound linear in the
 distance from the seam. The comparison keeps all three rates
 and uses the physical Perron normalization. The [finite tests](checks/near_seam.py)
-check phase residues and scalar inequalities. Independent review
-of the analytic extension and a full classification near the axes
-remain open. This is a fixed-spacing single-excitation result.
+check phase residues and scalar inequalities.
+
+A [second internal derivation](notes/near-audit.md) uses symmetric
+bounds and compressed determinants. Writing $R=2-X-Y$ and
+$w=(s/4)^8$, the dimensionless saving exceeds $15w+0.22\alpha R$
+for $R\le10^{-4}$ and $3.9w+0.058\alpha R$ for $XY\ge1/4$.
+At an actual triple seam at the same parameters and volume it
+exceeds $78w+3.6L\sqrt R$ in the inner region. The [audit tests](checks/near_audit.py)
+include two deliberately defective comparisons. This is a fixed-spacing
+single-excitation result with shared analytic inputs. External review
+and a complete sign classification near the axes remain open.
 
 ## Explore the earlier work
 
@@ -371,7 +379,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all thirty-two scripts.
+for all thirty-three scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -406,6 +414,7 @@ python -B checks/two_axis_audit.py
 python -B checks/double_seam.py
 python -B checks/seam_audit.py
 python -B checks/near_seam.py
+python -B checks/near_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -467,7 +476,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   each add six scalar lemmas. The mixed sign audit and the
   two-axis comparison add six each. The two-axis audit and
   double seam each add another six. The seam audit and the
-  neighborhood comparison each add six.
+  neighborhood comparison each add six. The near-seam audit adds six.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the
