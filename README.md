@@ -326,7 +326,7 @@ from six and in the limiting symbol, with the third component
 zero. This includes any actual triple crossing. Combined with
 the preceding audit, the strict comparison holds on all physical
 pairs with both components nonzero for periods 5 through 33000.
-Some off-seam regions at larger periods remain open. The
+This left some off-seam regions at larger periods open. The
 [finite controls](checks/double_seam.py) test path counts and
 rational estimates. The harmonic elimination, localization,
 analytic bounds and infinite-volume passage require mathematical
@@ -358,8 +358,24 @@ for $R\le10^{-4}$ and $3.9w+0.058\alpha R$ for $XY\ge1/4$.
 At an actual triple seam at the same parameters and volume it
 exceeds $78w+3.6L\sqrt R$ in the inner region. The [audit tests](checks/near_audit.py)
 include two deliberately defective comparisons. This is a fixed-spacing
-single-excitation result with shared analytic inputs. External review
-and a complete sign classification near the axes remain open.
+single-excitation result with shared analytic inputs. External review remains open.
+
+The [thin-strip result](notes/thin-axis.md) fills the remaining
+regions for $N\ge5$ and the limiting symbol with $0<s\le2^{-62}$
+and $0<t\le1.3$ at fixed positive spacings. For principal angles
+$x,y$ in any two coordinate directions with third component zero,
+$X=\sin^2(x/2)$, $Y=\sin^2(y/2)$, $w=(s/4)^8$, and the shared-link
+coefficient $\alpha$ of the note,
+$$
+ a(E(x,0)+E(0,y)-E(0,0)-E(x,y))>XY(15w+\alpha(2-X-Y)/5)
+ \qquad(XY>0).
+$$
+Equality to zero holds exactly on the axes. The proof uses a
+directed-cycle identity to compare the actual axial and joint
+rates with an error proportional to the small squared half-angle
+sine. The [rational controls](checks/thin_axis.py) check phases
+and margins. Independent review is pending. The comparison starts
+at zero momentum and concerns a single excitation.
 
 ## Explore the earlier work
 
@@ -379,7 +395,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all thirty-three scripts.
+for all thirty-four scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -415,6 +431,7 @@ python -B checks/double_seam.py
 python -B checks/seam_audit.py
 python -B checks/near_seam.py
 python -B checks/near_audit.py
+python -B checks/thin_axis.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -476,7 +493,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   each add six scalar lemmas. The mixed sign audit and the
   two-axis comparison add six each. The two-axis audit and
   double seam each add another six. The seam audit and the
-  neighborhood comparison each add six. The near-seam audit adds six.
+  neighborhood comparison each add six. The near-seam audit and
+  the whole-plane comparison each add six.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

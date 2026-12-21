@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all thirty-three commands. They were tested with
+From the repository root, run all thirty-four commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -40,6 +40,7 @@ python -B checks/double_seam.py
 python -B checks/seam_audit.py
 python -B checks/near_seam.py
 python -B checks/near_audit.py
+python -B checks/thin_axis.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -343,6 +344,12 @@ gain when both active links are suppressed. The synthetic examples
 test reasoning about the matrices. The Wilson graph and its uniform
 estimates are analytic inputs.
 
+The thirty-fourth script checks the [full two-axis sign](../notes/thin-axis.md).
+It uses rational Chebyshev phases, directed-cycle products, asymmetric
+increments and endpoint determinant tests. The numerical cases are
+synthetic. The physical graph, its Fourier remainder and uniform
+comparison require the analytic argument.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -374,8 +381,9 @@ estimates are analytic inputs.
 [PlaquetteTwoAxisAudit](PlaquetteTwoAxisAudit.lean),
 [PlaquetteDoubleSeam](PlaquetteDoubleSeam.lean),
 [PlaquetteSeamAudit](PlaquetteSeamAudit.lean),
-[PlaquetteNearSeam](PlaquetteNearSeam.lean) and
-[PlaquetteNearAudit](PlaquetteNearAudit.lean) import Mathlib only. The
+[PlaquetteNearSeam](PlaquetteNearSeam.lean),
+[PlaquetteNearAudit](PlaquetteNearAudit.lean) and
+[PlaquetteThinAxis](PlaquetteThinAxis.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -414,6 +422,7 @@ double_seam="$PWD/checks/PlaquetteDoubleSeam.lean"
 seam_audit="$PWD/checks/PlaquetteSeamAudit.lean"
 near_seam="$PWD/checks/PlaquetteNearSeam.lean"
 near_audit="$PWD/checks/PlaquetteNearAudit.lean"
+thin_axis="$PWD/checks/PlaquetteThinAxis.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -449,11 +458,12 @@ lake env lean "$double_seam"
 lake env lean "$seam_audit"
 lake env lean "$near_seam"
 lake env lean "$near_audit"
+lake env lean "$thin_axis"
 ```
 
-With a prepared checkout, use the final thirty-one commands with
+With a prepared checkout, use the final thirty-two commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all thirty-one sets of declarations from that checkout,
+zero. To inspect the axioms of all thirty-two sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -642,6 +652,12 @@ zero. To inspect the axioms of all thirty-one sets of declarations from that che
     echo "#print axioms TectYM.PlaquetteNearAudit.$name"
   done
 } | lake env lean --stdin
+{ cat "$thin_axis"
+  for name in tilt joint_loss square_margin certificate product coverage
+  do
+    echo "#print axioms TectYM.PlaquetteThinAxis.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -728,6 +744,8 @@ The thirtieth checks two product identities, the lower and upper
 polynomial margins, the radial inequality and the crossing budget.
 The thirty-first checks both determinant margins, a compression
 identity, a zero-coupling implication and two algebraic identities.
+The thirty-second checks the tilt, loss identity, determinant margin,
+completion of a square, product identity and a coverage implication.
 Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 

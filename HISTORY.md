@@ -243,5 +243,10 @@ bounds the nonsymmetric matrix above and below by symmetric ones.
 Two determinants recover all three energy inequalities with larger
 margins, including the one-sided zeros and odd-period transfer.
 
+**21 December, full two-axis sign.** The [thin-strip proof](notes/thin-axis.md)
+uses a symmetric matrix with the exact axial characteristic polynomial.
+The physical saving is strictly positive on every coordinate plane
+off its two axes and vanishes on the axes, in the stated Wilson box.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

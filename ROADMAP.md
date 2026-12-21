@@ -71,8 +71,9 @@ in the earlier degree-eight argument. The [extension](notes/near-seam.md)
 uses the three-component comparison near this seam, including
 at a triple crossing. The [second comparison](notes/near-audit.md)
 verifies the phase factors, zero components and odd-period transfer
-with a different matrix bound. Thin strips near a single axis
-still need a complete classification.
+with a different matrix bound. The [thin-strip argument](notes/thin-axis.md)
+gives the strict sign on each full coordinate plane off its axes.
+Check the directed cycles, small increments and coverage separately.
 External review, a larger
 coupling region, relativistic interpretation and continuum scaling
 remain open.
