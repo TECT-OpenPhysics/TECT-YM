@@ -296,6 +296,20 @@ stated sign. The [reproduction guide](checks/README.md) describes
 the tests and shared hypotheses. The new files do not constitute
 a formal verification of the full analytic argument.
 
+For [two perpendicular momenta](notes/two-axis.md), the cost
+of both nonzero components is strictly smaller than the sum
+of their separate costs for principal angles up to $\pi/2$ in
+each direction. This includes the first grid step at every
+$N\ge5$ in the same fixed-spacing box. The note also gives a
+test valid at crossings and a sufficient condition on the
+couplings for the full plane. The [earlier crossing argument](notes/global-audit.md)
+gives a physical triple coincidence for some coupling on the
+double seam. Its location need not equal the reference threshold.
+The sign is still open in parts of the plane. These are comparisons
+of one excitation. No two-particle binding or continuum conclusion
+follows. The analysis assumes the prior spectral graph and
+localization bounds. It awaits independent review.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -314,7 +328,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all twenty-seven scripts.
+for all twenty-eight scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -344,6 +358,7 @@ python -B checks/quartic_dispersion.py
 python -B checks/quartic_audit.py
 python -B checks/mixed_quartic.py
 python -B checks/mixed_audit.py
+python -B checks/two_axis.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -383,6 +398,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   The audit adds cube geometry, Haar projection and a longer stencil.
   The mixed sign checks include two-cube counts and a connected bound.
   Their audit adds periodic cuts, mixed determinants and tree counts.
+  The two-axis check uses integer principal minors and rational margins.
 - **Lean** checks six auxiliary implications in the earlier Wilson
   audit, six scalar lemmas in the direct transfer audit and six
   scalar implications each for the local, summed and adversarial
@@ -398,7 +414,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   The Gaussian law adds six scalar checks including the complex shift.
   The moving saddle audit adds six further algebraic checks.
   The quartic calculation, its audit and the mixed sign calculation
-  each add six scalar lemmas. The mixed sign audit adds six more.
+  each add six scalar lemmas. The mixed sign audit and the
+  two-axis comparison add six each.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

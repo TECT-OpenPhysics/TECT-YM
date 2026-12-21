@@ -59,7 +59,11 @@ mixed monomial sign throughout the stated box. The
 [additional controls](checks/mixed_audit.py) use two momentum
 variables and an alternative count of connected supports.
 The local Taylor sign alone does not settle the corresponding
-difference at arbitrary momenta. External review, a larger
+difference at arbitrary momenta. A [direct comparison](notes/two-axis.md)
+now gives a fixed square, a test at crossings and full coverage
+for a restricted shared contribution. Check the derivative and
+crossing bounds independently. The general seam sign is open.
+External review, a larger
 coupling region, relativistic interpretation and continuum scaling
 remain open.
 

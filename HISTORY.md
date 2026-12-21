@@ -204,5 +204,11 @@ and the connected count in the preceding result. No correction
 to its sign or coupling range was identified. The new material
 is a summary and finite controls. External review remains open.
 
+**21 December, perpendicular momenta.** The
+[two-axis comparison](notes/two-axis.md) passes from a Taylor
+coefficient to physical energy differences on the grids and
+in their limit. It gives sufficient regions with explicit errors.
+The sign outside them remains open.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
