@@ -73,7 +73,9 @@ at a triple crossing. The [second comparison](notes/near-audit.md)
 verifies the phase factors, zero components and odd-period transfer
 with a different matrix bound. The [thin-strip argument](notes/thin-axis.md)
 gives the strict sign on each full coordinate plane off its axes.
-Check the directed cycles, small increments and coverage separately.
+The [second proof](notes/plane-audit.md) checks the cycle comparison,
+small increments and coverage. The corresponding three-coordinate
+question is open.
 External review, a larger
 coupling region, relativistic interpretation and continuum scaling
 remain open.

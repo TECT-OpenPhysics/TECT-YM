@@ -248,5 +248,10 @@ uses a symmetric matrix with the exact axial characteristic polynomial.
 The physical saving is strictly positive on every coordinate plane
 off its two axes and vanishes on the axes, in the stated Wilson box.
 
+**21 December, plane audit.** A [second proof](notes/plane-audit.md)
+balances the graph at one axial angle and bounds both physical
+logarithms separately. It confirms both margins and the exact zero
+set with shared analytic inputs.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

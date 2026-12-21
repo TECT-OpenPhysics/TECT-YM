@@ -374,8 +374,16 @@ Equality to zero holds exactly on the axes. The proof uses a
 directed-cycle identity to compare the actual axial and joint
 rates with an error proportional to the small squared half-angle
 sine. The [rational controls](checks/thin_axis.py) check phases
-and margins. Independent review is pending. The comparison starts
-at zero momentum and concerns a single excitation.
+and margins. The comparison starts at zero momentum and concerns
+a single excitation.
+
+The [plane audit](notes/plane-audit.md) recovers the strict sign
+and the two axial zero sets by one fixed diagonal similarity and
+separate log increments. In the same box it improves the bound
+to $XY(15w+0.22\alpha(2-X-Y))$ for $XY>0$. The [new controls](checks/plane_audit.py)
+include a repeated maximum, asymmetric entries and boundary cases.
+This is a second internal derivation with shared analytic inputs.
+External mathematical review remains open.
 
 ## Explore the earlier work
 
@@ -395,7 +403,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all thirty-four scripts.
+for all thirty-five scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -432,6 +440,7 @@ python -B checks/seam_audit.py
 python -B checks/near_seam.py
 python -B checks/near_audit.py
 python -B checks/thin_axis.py
+python -B checks/plane_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -494,7 +503,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   two-axis comparison add six each. The two-axis audit and
   double seam each add another six. The seam audit and the
   neighborhood comparison each add six. The near-seam audit and
-  the whole-plane comparison each add six.
+  the whole-plane comparison each add six. The plane audit adds six.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the
