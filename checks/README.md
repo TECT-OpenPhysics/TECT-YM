@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all twenty-nine commands. They were tested with
+From the repository root, run all thirty commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -36,6 +36,7 @@ python -B checks/mixed_quartic.py
 python -B checks/mixed_audit.py
 python -B checks/two_axis.py
 python -B checks/two_axis_audit.py
+python -B checks/double_seam.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -312,6 +313,13 @@ period range follows from a bound, without an exhaustive grid scan.
 The inputs include the weighted Fourier remainder, reality of the
 physical rates and spectral separation from the lower band.
 
+The thirtieth script checks [the double seam](../notes/double-seam.md).
+It counts 48 splits at each of sizes one and five. The contrast
+coefficients are 32, 64 and 128. The rate product after subtraction
+has coefficients 16, 0 and 64. The program bounds the residual
+constants with rational arithmetic. The proof of the physical
+projection, Haar integrations and convergence is analytic.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -339,8 +347,9 @@ physical rates and spectral separation from the lower band.
 [PlaquetteQuarticAudit](PlaquetteQuarticAudit.lean),
 [PlaquetteMixedQuartic](PlaquetteMixedQuartic.lean),
 [PlaquetteMixedAudit](PlaquetteMixedAudit.lean),
-[PlaquetteTwoAxis](PlaquetteTwoAxis.lean) and
-[PlaquetteTwoAxisAudit](PlaquetteTwoAxisAudit.lean) import Mathlib only. The
+[PlaquetteTwoAxis](PlaquetteTwoAxis.lean),
+[PlaquetteTwoAxisAudit](PlaquetteTwoAxisAudit.lean) and
+[PlaquetteDoubleSeam](PlaquetteDoubleSeam.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -375,6 +384,7 @@ mixed_quartic="$PWD/checks/PlaquetteMixedQuartic.lean"
 mixed_audit="$PWD/checks/PlaquetteMixedAudit.lean"
 two_axis="$PWD/checks/PlaquetteTwoAxis.lean"
 two_axis_audit="$PWD/checks/PlaquetteTwoAxisAudit.lean"
+double_seam="$PWD/checks/PlaquetteDoubleSeam.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -406,11 +416,12 @@ lake env lean "$mixed_quartic"
 lake env lean "$mixed_audit"
 lake env lean "$two_axis"
 lake env lean "$two_axis_audit"
+lake env lean "$double_seam"
 ```
 
-With a prepared checkout, use the final twenty-seven commands with
+With a prepared checkout, use the final twenty-eight commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all twenty-seven sets of declarations from that checkout,
+zero. To inspect the axioms of all twenty-eight sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -575,6 +586,12 @@ zero. To inspect the axioms of all twenty-seven sets of declarations from that c
     echo "#print axioms TectYM.PlaquetteTwoAxisAudit.$name"
   done
 } | lake env lean --stdin
+{ cat "$double_seam"
+  for name in parity seam_product time_feedback product_lead margin ordered
+  do
+    echo "#print axioms TectYM.PlaquetteDoubleSeam.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -653,6 +670,8 @@ The twenty-sixth set covers subtraction of the secular equations,
 two lower bounds, the logarithm and two sign implications.
 The twenty-seventh checks the axial polynomial, trial margins,
 a triangular norm bound, log cancellation and a period inequality.
+The twenty-eighth checks the parity factor, the exact ordered product,
+feedback, the polynomial and two margin implications.
 Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 

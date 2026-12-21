@@ -222,5 +222,10 @@ with a trial root estimate, a local polynomial for the remainder
 and a comparison of all ordered rates. It gives stronger sufficient
 tests. The sign on the entire double seam remains undecided.
 
+**21 December, double seam.** The [rate product](notes/double-seam.md)
+has a positive margin throughout the stated coupling box at the
+double seam. The proof counts both disk orders and the inverse
+correction. It includes the true triple crossing.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

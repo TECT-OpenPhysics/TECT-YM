@@ -67,7 +67,9 @@ The [perpendicular momentum bound](notes/two-axis.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/08fd1adb22b420f2cd99a823d65f5af9162a9a03).
 The [mixed coefficient audit](notes/mixed-audit.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/49d09d496918dc2a5c81e9b28adbfaa1b435f0be).
-For the [two-axis audit](notes/two-axis-audit.md), cite the full commit hash of
+The [two-axis audit](notes/two-axis-audit.md) has a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/a2bc6fbd86aad617b9de04c4660b3580feb45f1d).
+For the [double seam](notes/double-seam.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)
