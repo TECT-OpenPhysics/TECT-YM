@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all twenty-five commands. They were tested with
+From the repository root, run all twenty-six commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -32,6 +32,7 @@ python -B checks/gaussian_window.py
 python -B checks/gaussian_audit.py
 python -B checks/quartic_dispersion.py
 python -B checks/quartic_audit.py
+python -B checks/mixed_quartic.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -260,6 +261,13 @@ lift representatives. The fourth-order stencil has even moments
 0, 0, 72, 0 and -3528. These algebra and counting tests use no
 Wilson measurement or private input.
 
+The twenty-sixth script tests the [two-cube formula](../notes/mixed-quartic.md).
+Expect 2052 boxes, 2052 incidence rows, ten rate comparisons and
+the cube series factors 1, $-5/12$ and $5/48$. The per-box weight
+before the eighth power of the coupling is $1/65536$.
+The script tests the rational margins. The finite counts do not
+prove the general classification or the physical assumptions.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -283,8 +291,9 @@ Wilson measurement or private input.
 [PlaquetteSpatialAudit](PlaquetteSpatialAudit.lean),
 [PlaquetteGaussianWindow](PlaquetteGaussianWindow.lean),
 [PlaquetteGaussianAudit](PlaquetteGaussianAudit.lean),
-[PlaquetteQuartic](PlaquetteQuartic.lean) and
-[PlaquetteQuarticAudit](PlaquetteQuarticAudit.lean) import Mathlib only. The
+[PlaquetteQuartic](PlaquetteQuartic.lean),
+[PlaquetteQuarticAudit](PlaquetteQuarticAudit.lean) and
+[PlaquetteMixedQuartic](PlaquetteMixedQuartic.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -315,6 +324,7 @@ gaussian_window="$PWD/checks/PlaquetteGaussianWindow.lean"
 gaussian_audit="$PWD/checks/PlaquetteGaussianAudit.lean"
 quartic="$PWD/checks/PlaquetteQuartic.lean"
 quartic_audit="$PWD/checks/PlaquetteQuarticAudit.lean"
+mixed_quartic="$PWD/checks/PlaquetteMixedQuartic.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -342,11 +352,12 @@ lake env lean "$gaussian_window"
 lake env lean "$gaussian_audit"
 lake env lean "$quartic"
 lake env lean "$quartic_audit"
+lake env lean "$mixed_quartic"
 ```
 
-With a prepared checkout, use the final twenty-three commands with
+With a prepared checkout, use the final twenty-four commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all twenty-three sets of declarations from that checkout,
+zero. To inspect the axioms of all twenty-four sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -487,6 +498,12 @@ zero. To inspect the axioms of all twenty-three sets of declarations from that c
     echo "#print axioms TectYM.PlaquetteQuarticAudit.$name"
   done
 } | lake env lean --stdin
+{ cat "$mixed_quartic"
+  for name in quintic_projection cube_multiplicity incidence_square mixed_log mixed_contrast strict_sign
+  do
+    echo "#print axioms TectYM.PlaquetteMixedQuartic.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -555,7 +572,9 @@ and pure and mixed traces. The twenty-second set checks the doublet sum,
 centered squares, the angular slope, left-right errors, the sign margin
 and a grid difference. The twenty-third set checks contrast identities,
 the Haar projection factor, the logarithm, the four-point difference
-and a mixed sign margin. Infinite-dimensional
+and a mixed sign margin. The twenty-fourth set covers the fifth-order
+projection, repeated faces, the incidence polynomial, logarithm algebra,
+the directional contrast and the sign implication. Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 
 [Back to TECT-YM](../README.md)

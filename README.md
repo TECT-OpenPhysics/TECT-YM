@@ -263,8 +263,8 @@ on the unit sphere, most negative on axes and least negative on body
 diagonals. At any nonzero scaled displacement of order $n^{3/4}$ the
 limiting ratio exceeds one. Pure Gaussian relative accuracy is uniform
 on balls exactly for radii $o(n^{3/4})$. The argument uses the
-previous analytic coefficient and spectral estimates. The sign of
-the mixed monomial by itself is unresolved on part of the box.
+previous analytic coefficient and spectral estimates. That calculation left
+the mixed monomial sign unresolved on part of the box.
 The result does not remove the regulator.
 
 The [characteristic and Haar audit](notes/quartic-audit.md) recovers
@@ -272,9 +272,18 @@ the quartic from a physical determinant and four allowed momenta.
 In the notation of that note it gives $-F/140<E_4(v)<-F/440$
 for unit directions and a diagonal minus axial contrast above $F/460$.
 The divided degree-six cube correction gives a sufficient test for
-a negative mixed coefficient at $H\ge10^{-26}$. Smaller fractions
-remain unresolved. The audit reuses the stationary, band and analytic
+a negative mixed coefficient at $H\ge10^{-26}$. The test alone
+is inconclusive at smaller fractions. The audit reuses the stationary, band and analytic
 estimates. Independent external review is pending.
+
+The [two-cube surface calculation](notes/mixed-quartic.md) extends
+the strict negative sign of each mixed coefficient $p_i^2p_j^2$
+to the entire same box of positive couplings. The degree-eight
+surface contributes twice the leading logarithmic correction
+at the divided endpoint. The note uses a separate connected
+count for the next order and explicit positive-time errors.
+It retains the earlier analytic inputs and the fixed regulator.
+External review of the sign estimate remains open.
 
 ## Explore the earlier work
 
@@ -294,7 +303,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all twenty-five scripts.
+for all twenty-six scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -322,6 +331,7 @@ python -B checks/gaussian_window.py
 python -B checks/gaussian_audit.py
 python -B checks/quartic_dispersion.py
 python -B checks/quartic_audit.py
+python -B checks/mixed_quartic.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -358,7 +368,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   The Gaussian law adds order, moment and scalar walk controls.
   The audit compares exact path probabilities and the saddle coefficients.
   The quartic checks use rational margins, determinants and grid controls.
-  The new audit adds cube geometry, Haar projection and a longer stencil.
+  The audit adds cube geometry, Haar projection and a longer stencil.
+  The mixed sign checks include two-cube counts and a connected bound.
 - **Lean** checks six auxiliary implications in the earlier Wilson
   audit, six scalar lemmas in the direct transfer audit and six
   scalar implications each for the local, summed and adversarial
@@ -373,7 +384,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   Its audit adds six scalar implications and identities.
   The Gaussian law adds six scalar checks including the complex shift.
   The moving saddle audit adds six further algebraic checks.
-  The quartic calculation and its audit each add six scalar lemmas.
+  The quartic calculation, its audit and the mixed sign calculation
+  each add six scalar lemmas.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

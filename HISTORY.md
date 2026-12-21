@@ -191,5 +191,11 @@ determinant, classifies the next cube contribution and improves
 the directional margins and the mixed-coefficient test.
 A four-momentum difference cancels the sixth-order Taylor term.
 
+**21 December, two adjacent cubes.** The
+[mixed coefficient calculation](notes/mixed-quartic.md) resolves
+the small shared fraction left open on 20 December. A connected
+count at spatial degree ten controls the error of the degree-eight
+surface contribution relative to the physical logarithm.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

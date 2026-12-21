@@ -54,11 +54,12 @@ In its log correction keep the actual scaled lattice site. The
 [full quartic](notes/quartic-dispersion.md) gives a strict directional
 sign. The [characteristic and Haar audit](notes/quartic-audit.md)
 checks the two-sided mixing term and physical grid differences.
-Review the six-face repeated insertion and the competing error
-when the shared fraction becomes very small.
-Independent review, the mixed monomial sign over the entire box, a
-larger coupling region, relativistic interpretation and continuum
-scaling remain open.
+The [two-cube calculation](notes/mixed-quartic.md) determines the
+mixed monomial sign throughout the stated box. Check the ten-face
+classification, the return subtraction, the small splitting and
+the degree-ten bound independently. External review, a larger
+coupling region, relativistic interpretation and continuum scaling
+remain open.
 
 ## How to review this work
 
