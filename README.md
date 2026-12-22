@@ -419,7 +419,16 @@ uses the least centered energy at each momentum. It allows
 crossings and does not assert monotonicity between arbitrary
 bases. The [finite checks](checks/third_axis.py) accompany an
 internal argument using the preceding physical and analytic
-inputs. Independent review remains open.
+inputs.
+
+The [marginal audit](notes/marginal-audit.md) rederives this
+result with a direct rescaling on one winning block and two
+determinant tests. For this comparison put $P=Z(X_1+X_2)$,
+$Q=Z\sum_{i=1,2}X_i(2-Z-X_i)$. The stronger lower bound is
+$(15wP+0.07\alpha Q)/a$ when $P>0$, with the same shared-link
+coefficient. The [finite tests](checks/marginal_audit.py) check
+reference roots, corners and phase conventions. This is internal
+work with shared physical inputs. External review remains open.
 
 ## Explore the earlier work
 
@@ -439,7 +448,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all thirty-eight scripts.
+for all thirty-nine scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -480,6 +489,7 @@ python -B checks/plane_audit.py
 python -B checks/three_axis.py
 python -B checks/cube_audit.py
 python -B checks/third_axis.py
+python -B checks/marginal_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -543,8 +553,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   double seam each add another six. The seam audit and the
   neighborhood comparison each add six. The near-seam audit and
   the whole-plane comparison each add six. The plane audit,
-  the three-axis comparison, the cube audit and the third-axis
-  comparison each add six.
+  the three-axis comparison, the cube audit, the third-axis
+  comparison and the marginal audit each add six.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

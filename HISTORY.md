@@ -266,5 +266,9 @@ with an explicit shared-link contribution. The physical inputs are shared.
 orders the cost of a transverse increment from a plane against
 its cost from zero, including crossings and both equality sets.
 
+**22 December, marginal audit.** A [second derivation](notes/marginal-audit.md)
+recovers the exact equality sets and strengthens the saving using
+a shared-link term. External review remains open.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

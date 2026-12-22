@@ -79,8 +79,9 @@ comparison gives the sign from zero for all three components.
 The [cube audit](notes/cube-audit.md) confirms this comparison by
 a second internal argument. The [third-axis comparison](notes/third-axis.md)
 gives a strict saving for adding a nonzero transverse component
-to an occupied plane relative to adding it from zero. Independent
-review of this marginal bound remains open.
+to an occupied plane relative to adding it from zero. The [marginal audit](notes/marginal-audit.md)
+recovers and strengthens the bound internally. Comparing the cost
+at two different nonzero bases remains open.
 External review, a larger
 coupling region, relativistic interpretation and continuum scaling
 remain open.
