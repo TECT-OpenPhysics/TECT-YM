@@ -76,7 +76,9 @@ gives the strict sign on each full coordinate plane off its axes.
 The [second proof](notes/plane-audit.md) checks the cycle comparison,
 small increments and coverage. The [full cube](notes/three-axis.md)
 comparison gives the sign from zero for all three components.
-An independent check of the simultaneous bound remains open.
+The [cube audit](notes/cube-audit.md) confirms this comparison by
+a second internal argument. The marginal cost of adding a third
+component to an already occupied plane is a separate question.
 External review, a larger
 coupling region, relativistic interpretation and continuum scaling
 remain open.

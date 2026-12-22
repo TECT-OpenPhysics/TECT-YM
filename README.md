@@ -394,8 +394,18 @@ the joint increase by more than $4(s/4)^8P/a$ when $P>0$.
 Equality holds precisely on the axes. All increases start at zero
 momentum. The [finite checks](checks/three_axis.py) cover selected
 constants, phases and degeneracies. The proof relies on the earlier
-physical spectral and Fourier estimates. Independent audit remains
-open. No continuum limit or microscopic TECT derivation follows.
+physical spectral and Fourier estimates.
+
+The [cube audit](notes/cube-audit.md) confirms the sign by a
+second internal derivation and improves the lower bound to
+$(15wP+0.20\alpha Q)/a$ for $P>0$, with $w=(s/4)^8$,
+$Q=\sum_{i<j}X_iX_j(2-X_i-X_j)$ and the same shared-link
+coefficient $\alpha$. This proof checks both corners without
+dividing by a small band splitting. The [finite controls](checks/cube_audit.py)
+include integer spectral enclosures and tests of missing terms.
+The physical band and coefficient estimates are shared inputs.
+External review remains open. No continuum limit or microscopic
+TECT derivation follows.
 
 ## Explore the earlier work
 
@@ -415,7 +425,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all thirty-six scripts.
+for all thirty-seven scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -454,6 +464,7 @@ python -B checks/near_audit.py
 python -B checks/thin_axis.py
 python -B checks/plane_audit.py
 python -B checks/three_axis.py
+python -B checks/cube_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -516,8 +527,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   two-axis comparison add six each. The two-axis audit and
   double seam each add another six. The seam audit and the
   neighborhood comparison each add six. The near-seam audit and
-  the whole-plane comparison each add six. The plane audit and
-  the three-axis comparison each add six.
+  the whole-plane comparison each add six. The plane audit,
+  the three-axis comparison and the cube audit each add six.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

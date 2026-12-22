@@ -258,5 +258,9 @@ treats the full momentum cube and proves strict saving whenever
 two or more components are nonzero. It retains the earlier plane
 bounds and uses the same fixed lattice inputs.
 
+**22 December, three-axis audit.** A [second derivation](notes/cube-audit.md)
+checks the sign in the full cube and recovers a larger lower bound
+with an explicit shared-link contribution. The physical inputs are shared.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
