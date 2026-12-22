@@ -407,6 +407,20 @@ The physical band and coefficient estimates are shared inputs.
 External review remains open. No continuum limit or microscopic
 TECT derivation follows.
 
+The [third-axis comparison](notes/third-axis.md) asks what changes
+if the excitation already carries momentum in a plane. With the
+same fixed spacings and couplings, $X_i=\sin^2(p_i/2)$ and
+$Z=X_3$, we obtain
+$$
+ E(0,0,z)-E(0)-E(x,y,z)+E(x,y,0)>10w Z(X_1+X_2)/a
+$$
+when $Z(X_1+X_2)>0$. Otherwise the costs agree. The comparison
+uses the least centered energy at each momentum. It allows
+crossings and does not assert monotonicity between arbitrary
+bases. The [finite checks](checks/third_axis.py) accompany an
+internal argument using the preceding physical and analytic
+inputs. Independent review remains open.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -425,7 +439,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all thirty-seven scripts.
+for all thirty-eight scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -465,6 +479,7 @@ python -B checks/thin_axis.py
 python -B checks/plane_audit.py
 python -B checks/three_axis.py
 python -B checks/cube_audit.py
+python -B checks/third_axis.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -528,7 +543,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   double seam each add another six. The seam audit and the
   neighborhood comparison each add six. The near-seam audit and
   the whole-plane comparison each add six. The plane audit,
-  the three-axis comparison and the cube audit each add six.
+  the three-axis comparison, the cube audit and the third-axis
+  comparison each add six.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

@@ -77,8 +77,10 @@ The [second proof](notes/plane-audit.md) checks the cycle comparison,
 small increments and coverage. The [full cube](notes/three-axis.md)
 comparison gives the sign from zero for all three components.
 The [cube audit](notes/cube-audit.md) confirms this comparison by
-a second internal argument. The marginal cost of adding a third
-component to an already occupied plane is a separate question.
+a second internal argument. The [third-axis comparison](notes/third-axis.md)
+gives a strict saving for adding a nonzero transverse component
+to an occupied plane relative to adding it from zero. Independent
+review of this marginal bound remains open.
 External review, a larger
 coupling region, relativistic interpretation and continuum scaling
 remain open.

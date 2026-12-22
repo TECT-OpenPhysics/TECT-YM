@@ -83,7 +83,9 @@ The [plane audit](notes/plane-audit.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/ce73c04c2d50b5ac5a31417dc6a1cb5c6d924c10).
 The [three-axis comparison](notes/three-axis.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/a94ff2704d46663dd3bf8c6a249cb14317dd28e4).
-For the [cube audit](notes/cube-audit.md), cite the full commit hash of
+The [cube audit](notes/cube-audit.md) has a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/5ab34e40ece9c9e95164dd27ffa7915e68306c08).
+For the [third-axis comparison](notes/third-axis.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)

@@ -262,5 +262,9 @@ bounds and uses the same fixed lattice inputs.
 checks the sign in the full cube and recovers a larger lower bound
 with an explicit shared-link contribution. The physical inputs are shared.
 
+**22 December, marginal cost.** The [third-axis comparison](notes/third-axis.md)
+orders the cost of a transverse increment from a plane against
+its cost from zero, including crossings and both equality sets.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

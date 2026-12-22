@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all thirty-seven commands. They were tested with
+From the repository root, run all thirty-eight commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -44,6 +44,7 @@ python -B checks/thin_axis.py
 python -B checks/plane_audit.py
 python -B checks/three_axis.py
 python -B checks/cube_audit.py
+python -B checks/third_axis.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -370,6 +371,11 @@ against their reverses, both directed comparisons and 1820 cases
 in the partition. It also detects the omission of a mixed slice.
 The program uses exact integers and fractions.
 
+The thirty-eighth script checks the [third-axis comparison](../notes/third-axis.md).
+It tests 1080 reference matrices by integer bisection, 6561
+balanced flows, 768 tilted row bounds and 245 routing cases.
+The finite samples use exact integers and fractions.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -405,8 +411,9 @@ The program uses exact integers and fractions.
 [PlaquetteNearAudit](PlaquetteNearAudit.lean),
 [PlaquetteThinAxis](PlaquetteThinAxis.lean),
 [PlaquettePlaneAudit](PlaquettePlaneAudit.lean),
-[PlaquetteThreeAxis](PlaquetteThreeAxis.lean) and
-[PlaquetteCubeAudit](PlaquetteCubeAudit.lean) import Mathlib only. The
+[PlaquetteThreeAxis](PlaquetteThreeAxis.lean),
+[PlaquetteCubeAudit](PlaquetteCubeAudit.lean) and
+[PlaquetteThirdAxis](PlaquetteThirdAxis.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -449,6 +456,7 @@ thin_axis="$PWD/checks/PlaquetteThinAxis.lean"
 plane_audit="$PWD/checks/PlaquettePlaneAudit.lean"
 three_axis="$PWD/checks/PlaquetteThreeAxis.lean"
 cube_audit="$PWD/checks/PlaquetteCubeAudit.lean"
+third_axis="$PWD/checks/PlaquetteThirdAxis.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -488,11 +496,12 @@ lake env lean "$thin_axis"
 lake env lean "$plane_audit"
 lake env lean "$three_axis"
 lake env lean "$cube_audit"
+lake env lean "$third_axis"
 ```
 
-With a prepared checkout, use the final thirty-five commands with
+With a prepared checkout, use the final thirty-six commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all thirty-five sets of declarations from that checkout,
+zero. To inspect the axioms of all thirty-six sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -705,6 +714,12 @@ zero. To inspect the axioms of all thirty-five sets of declarations from that ch
     echo "#print axioms TectYM.PlaquetteCubeAudit.$name"
   done
 } | lake env lean --stdin
+{ cat "$third_axis"
+  for name in group_balance group_floor balanced_flow stationary_loss tilt product
+  do
+    echo "#print axioms TectYM.PlaquetteThirdAxis.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -799,6 +814,9 @@ The thirty-fourth checks two corner determinant inequalities,
 the pair weights, a diagonal identity and the rate product.
 The thirty-fifth checks the root identity, its scalar lower bound,
 path reversal, two row comparisons and corner weights.
+The thirty-sixth checks the grouped balance and floor, potential
+cancellation, stationary loss identity, the original row defect
+and a product identity.
 Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 
