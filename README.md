@@ -447,6 +447,17 @@ in the full coupling box remains open. The opposite synthetic
 signs in the [checks](checks/shifted_cost.py) test the error
 bound alone. External review remains open.
 
+The [triple seam calculation](notes/triple-rate.md) settles this
+point at $(\pi,\pi,\pi)$ throughout the stated positive coupling
+box for even $N\ge6$ and the limiting dispersion. At fixed
+$t>0$ the fourth spatial coefficient of the physical product
+difference is $k^8 C(t)$ with $C(t)>0.023$. The bound uses the
+symmetric axial line and a separate comparison when $t\le2s$.
+The [checks](checks/triple_rate.py) cover clock sums, repeated
+faces, corner masses and rational margins. The proof uses shared
+analytic inputs. External review and the general off-seam
+comparison outside the earlier subrange remain open.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -465,7 +476,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all forty scripts.
+for all forty-one scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -508,6 +519,7 @@ python -B checks/cube_audit.py
 python -B checks/third_axis.py
 python -B checks/marginal_audit.py
 python -B checks/shifted_cost.py
+python -B checks/triple_rate.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -572,8 +584,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   neighborhood comparison each add six. The near-seam audit and
   the whole-plane comparison each add six. The plane audit,
   the three-axis comparison, the cube audit, the third-axis
-  comparison, the marginal audit and the shared momentum comparison
-  each add six.
+  comparison, the marginal audit, the shared momentum comparison
+  and the triple seam calculation each add six.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

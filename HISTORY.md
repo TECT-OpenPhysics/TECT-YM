@@ -274,5 +274,9 @@ a shared-link term. External review remains open.
 holds on the whole momentum cube in a coupling subrange. Two
 synthetic rate products delimit the aggregate error estimate.
 
+**26 December, triple seam.** The [fourth spatial coefficient](notes/triple-rate.md)
+is positive at fixed temporal coupling. The calculation keeps the
+joint law of the three shared links and the spectral derivative.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

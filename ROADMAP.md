@@ -81,9 +81,10 @@ a second internal argument. The [third-axis comparison](notes/third-axis.md)
 gives a strict saving for adding a nonzero transverse component
 to an occupied plane relative to adding it from zero. The [marginal audit](notes/marginal-audit.md)
 recovers and strengthens the bound internally. The [shared momentum comparison](notes/shifted-cost.md)
-orders two such costs for $h\le1/4$. The physical sign throughout
-the larger coupling box remains open, particularly at the triple
-seam for fixed positive temporal coupling.
+orders two such costs for $h\le1/4$. The [triple seam](notes/triple-rate.md) has
+a positive fourth coefficient at fixed temporal coupling. The sign at
+that point persists under a switch of the double seam. The larger
+coupling box remains open for general momenta.
 External review, a larger
 coupling region, relativistic interpretation and continuum scaling
 remain open.

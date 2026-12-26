@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all forty commands. They were tested with
+From the repository root, run all forty-one commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -47,6 +47,7 @@ python -B checks/cube_audit.py
 python -B checks/third_axis.py
 python -B checks/marginal_audit.py
 python -B checks/shifted_cost.py
+python -B checks/triple_rate.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -388,6 +389,11 @@ It brackets 7986 reference cases including 1386 zero increments,
 checks 3294 positive reserves and tests the analytic budgets.
 The two synthetic signs do not decide the Wilson sign.
 
+The forty-first script checks the [triple seam](../notes/triple-rate.md).
+It tests 11520 word and cut combinations, 62208 oriented neighbors,
+the joint singlet law by quaternion quadrature, seven rational
+clock points and bounds for the coefficient, split and tail.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -426,8 +432,9 @@ The two synthetic signs do not decide the Wilson sign.
 [PlaquetteThreeAxis](PlaquetteThreeAxis.lean),
 [PlaquetteCubeAudit](PlaquetteCubeAudit.lean),
 [PlaquetteThirdAxis](PlaquetteThirdAxis.lean),
-[PlaquetteMarginalAudit](PlaquetteMarginalAudit.lean) and
-[PlaquetteShiftedCost](PlaquetteShiftedCost.lean) import Mathlib only. The
+[PlaquetteMarginalAudit](PlaquetteMarginalAudit.lean),
+[PlaquetteShiftedCost](PlaquetteShiftedCost.lean) and
+[PlaquetteTripleRate](PlaquetteTripleRate.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -473,6 +480,7 @@ cube_audit="$PWD/checks/PlaquetteCubeAudit.lean"
 third_axis="$PWD/checks/PlaquetteThirdAxis.lean"
 marginal_audit="$PWD/checks/PlaquetteMarginalAudit.lean"
 shifted_cost="$PWD/checks/PlaquetteShiftedCost.lean"
+triple_rate="$PWD/checks/PlaquetteTripleRate.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -515,11 +523,12 @@ lake env lean "$cube_audit"
 lake env lean "$third_axis"
 lake env lean "$marginal_audit"
 lake env lean "$shifted_cost"
+lake env lean "$triple_rate"
 ```
 
-With a prepared checkout, use the final thirty-eight commands with
+With a prepared checkout, use the final thirty-nine commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all thirty-eight sets of declarations from that checkout,
+zero. To inspect the axioms of all thirty-nine sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -750,6 +759,12 @@ zero. To inspect the axioms of all thirty-eight sets of declarations from that c
     echo "#print axioms TectYM.PlaquetteShiftedCost.$name"
   done
 } | lake env lean --stdin
+{ cat "$triple_rate"
+  for name in central_cut no_middle feedback product_drift two_paths chain_lower
+  do
+    echo "#print axioms TectYM.PlaquetteTripleRate.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -851,6 +866,8 @@ The thirty-seventh checks the rate product, a trial margin,
 the rescaling identity, the pair radical and two corner budgets.
 The thirty-eighth checks the common rate product, common pole,
 decreasing term, square contrast and both corner expansions.
+The thirty-ninth checks two cut identities, feedback, product drift,
+the combination of two path types and a lower bound.
 Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 
