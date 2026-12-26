@@ -458,6 +458,15 @@ faces, corner masses and rational margins. The proof uses shared
 analytic inputs. External review and the general off-seam
 comparison outside the earlier subrange remain open.
 
+The [log-rate audit](notes/triple-audit.md) recovers the same
+coefficient using only odd interaction vertices. It also gives
+the exploratory bound $C(t)>1/32+11x/32+0.46x^2$ with $x=k^2$
+and a separate estimate for each competing double-seam rate.
+The [finite tests](checks/triple_audit.py) check projections,
+time orders, periodic phases and rational error budgets.
+The target was known. This is an internal audit with shared
+analytic inputs and no extension away from the specified point.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -476,7 +485,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all forty-one scripts.
+for all forty-two scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -520,6 +529,7 @@ python -B checks/third_axis.py
 python -B checks/marginal_audit.py
 python -B checks/shifted_cost.py
 python -B checks/triple_rate.py
+python -B checks/triple_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -585,7 +595,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   the whole-plane comparison each add six. The plane audit,
   the three-axis comparison, the cube audit, the third-axis
   comparison, the marginal audit, the shared momentum comparison
-  and the triple seam calculation each add six.
+  the triple seam calculation and the log-rate audit each add six.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

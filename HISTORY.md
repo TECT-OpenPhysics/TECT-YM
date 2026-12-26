@@ -278,5 +278,9 @@ synthetic rate products delimit the aggregate error estimate.
 is positive at fixed temporal coupling. The calculation keeps the
 joint law of the three shared links and the spectral derivative.
 
+**26 December, log-rate audit.** An [alternative derivation](notes/triple-audit.md)
+recovers the fourth coefficient and compares the two candidate
+products before selecting the larger double-seam rate.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

@@ -91,7 +91,9 @@ The [marginal audit](notes/marginal-audit.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/bffbb9116d0f4414ebab139ddc94344c130d38bf).
 The [shared momentum comparison](notes/shifted-cost.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/fe06fee06c3e9b26cb2a57c5c3e4165f4e6e09f0).
-For the [triple seam](notes/triple-rate.md), cite the full commit hash of
+The [triple seam](notes/triple-rate.md) has a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/4ff0283d74b6455d108b7bd8aa57b2bdf9c24b8a).
+For the [log-rate audit](notes/triple-audit.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)
