@@ -80,8 +80,10 @@ The [cube audit](notes/cube-audit.md) confirms this comparison by
 a second internal argument. The [third-axis comparison](notes/third-axis.md)
 gives a strict saving for adding a nonzero transverse component
 to an occupied plane relative to adding it from zero. The [marginal audit](notes/marginal-audit.md)
-recovers and strengthens the bound internally. Comparing the cost
-at two different nonzero bases remains open.
+recovers and strengthens the bound internally. The [shared momentum comparison](notes/shifted-cost.md)
+orders two such costs for $h\le1/4$. The physical sign throughout
+the larger coupling box remains open, particularly at the triple
+seam for fixed positive temporal coupling.
 External review, a larger
 coupling region, relativistic interpretation and continuum scaling
 remain open.

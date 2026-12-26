@@ -430,6 +430,23 @@ coefficient. The [finite tests](checks/marginal_audit.py) check
 reference roots, corners and phase conventions. This is internal
 work with shared physical inputs. External review remains open.
 
+The [shared momentum comparison](notes/shifted-cost.md) keeps
+the same longitudinal component $x$ at both starting points.
+For $0<s\le2^{-62}$, $0<t\le13/10$ and $h=\alpha/L\le1/4$
+(including $0<t\le s/8$), it gives
+
+$$
+ (E(x,0,z)-E(x,0,0))-(E(x,y,z)-E(x,y,0))
+ >15(s/4)^8\sin^2(y/2)\sin^2(z/2)/a
+$$
+
+when both transverse components are nonzero modulo $2\pi$.
+The two costs coincide if either component vanishes. This uses
+the same physical periods and limiting dispersion. The sign
+in the full coupling box remains open. The opposite synthetic
+signs in the [checks](checks/shifted_cost.py) test the error
+bound alone. External review remains open.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -448,7 +465,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all thirty-nine scripts.
+for all forty scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -490,6 +507,7 @@ python -B checks/three_axis.py
 python -B checks/cube_audit.py
 python -B checks/third_axis.py
 python -B checks/marginal_audit.py
+python -B checks/shifted_cost.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -554,7 +572,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   neighborhood comparison each add six. The near-seam audit and
   the whole-plane comparison each add six. The plane audit,
   the three-axis comparison, the cube audit, the third-axis
-  comparison and the marginal audit each add six.
+  comparison, the marginal audit and the shared momentum comparison
+  each add six.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

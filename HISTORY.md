@@ -270,5 +270,9 @@ its cost from zero, including crossings and both equality sets.
 recovers the exact equality sets and strengthens the saving using
 a shared-link term. External review remains open.
 
+**26 December, common momentum.** The [transverse cost bound](notes/shifted-cost.md)
+holds on the whole momentum cube in a coupling subrange. Two
+synthetic rate products delimit the aggregate error estimate.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
