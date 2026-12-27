@@ -87,8 +87,9 @@ that point persists under a switch of the double seam.
 The [log-rate audit](notes/triple-audit.md) independently checks
 both candidate products with shared analytic estimates.
 The [radius proof](notes/triple-radius.md) gives a sufficient
-neighborhood for the remaining ratios. Its matrix reduction
-and error bounds still need independent review. The larger
+neighborhood for the remaining ratios. The [radius audit](notes/radius-audit.md)
+checks the matrix and error bounds with a different internal
+derivation. Its stronger margin needs independent review. The larger
 coupling box remains open for general momenta.
 External review, a larger
 coupling region, relativistic interpretation and continuum scaling

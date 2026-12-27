@@ -479,8 +479,16 @@ $$
 This holds at allowed grid momenta and in the limiting dispersion.
 The [rational checks](checks/triple_radius.py) test the scalar
 budgets and matrix formulas. The argument uses earlier analytic
-inputs. Independent review, the optimal radius and the sign at
+inputs. External review, the optimal radius and the sign at
 general momenta outside the earlier subrange remain open.
+
+The [internal radius audit](notes/radius-audit.md) recovers the
+full region by a different log equation and direct elimination
+of one plane coordinate. It gives the additional lower bound
+$s^4/(512a)$ for the same energy difference. This stronger constant
+is exploratory. The [finite controls](checks/radius_audit.py) cover
+periodic phases, cube orders, feedback and rational errors.
+The target was known and analytic inputs are shared.
 
 ## Explore the earlier work
 
@@ -500,7 +508,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all forty-three scripts.
+for all forty-four scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -546,6 +554,7 @@ python -B checks/shifted_cost.py
 python -B checks/triple_rate.py
 python -B checks/triple_audit.py
 python -B checks/triple_radius.py
+python -B checks/radius_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -611,7 +620,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   the whole-plane comparison each add six. The plane audit,
   the three-axis comparison, the cube audit, the third-axis
   comparison, the marginal audit, the shared momentum comparison
-  the triple seam calculation, the log-rate audit and the radius proof each add six.
+  the triple seam calculation, the log-rate audit, the radius proof
+  and its audit each add six.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the
