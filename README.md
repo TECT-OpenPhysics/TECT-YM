@@ -500,6 +500,13 @@ vanishes. Higher orders still matter there at positive coupling.
 The [exact controls](checks/q2_equality.py) test the cubic,
 boundary cases and margins. Independent review remains open.
 
+A [second internal derivation](notes/q2-audit.md) proves that the
+ratio to the weight on its positive domain approaches $4/27$ exactly
+when all three angles approach zero. It bounds the physical error
+before taking logarithms, including at band crossings.
+The [audit checks](checks/q2_audit.py) include cases where a
+pointwise constant lower bound on the mixed derivative would fail.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -518,7 +525,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all forty-five scripts.
+for all forty-six scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -566,6 +573,7 @@ python -B checks/triple_audit.py
 python -B checks/triple_radius.py
 python -B checks/radius_audit.py
 python -B checks/q2_equality.py
+python -B checks/q2_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -633,6 +641,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   comparison, the marginal audit, the shared momentum comparison
   the triple seam calculation, the log-rate audit, the radius proof,
   its audit and the endpoint classification each add six.
+  The endpoint audit adds seven scalar results.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

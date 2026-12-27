@@ -99,7 +99,9 @@ The [radius proof](notes/triple-radius.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/f5b4e75a2b32aa1e95da5ecfd5712d5899033d45).
 The [radius audit](notes/radius-audit.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/76bee8a730cceb146e5c4c82b6b574e6e1854b84).
-For the [endpoint classification](notes/q2-equality.md), cite the full commit hash of
+The [endpoint classification](notes/q2-equality.md) has a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/dec14af167f94e5e4a6d50b32887653d2b35ce0f).
+For the [endpoint audit](notes/q2-audit.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)

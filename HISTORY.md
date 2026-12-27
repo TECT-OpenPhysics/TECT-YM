@@ -295,5 +295,9 @@ bounds on the two-step contribution.
 plane and the two trivial transverse planes. A sharp weighted
 lower bound quantifies the leading contrast elsewhere.
 
+**28 December, endpoint audit.** A [second derivation](notes/q2-audit.md)
+identifies all sequences approaching the sharp lower ratio.
+It also reduces the absolute error for the physical energy comparison.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
