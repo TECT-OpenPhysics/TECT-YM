@@ -89,7 +89,10 @@ both candidate products with shared analytic estimates.
 The [radius proof](notes/triple-radius.md) gives a sufficient
 neighborhood for the remaining ratios. The [radius audit](notes/radius-audit.md)
 checks the matrix and error bounds with a different internal
-derivation. Its stronger margin needs independent review. The larger
+derivation. Its stronger margin needs independent review.
+The [endpoint calculation](notes/q2-equality.md) identifies all
+zeros of the leading coefficient. It leaves the physical higher
+orders on the common pi plane to be checked separately. The larger
 coupling box remains open for general momenta.
 External review, a larger
 coupling region, relativistic interpretation and continuum scaling

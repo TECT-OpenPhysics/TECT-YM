@@ -490,6 +490,16 @@ is exploratory. The [finite controls](checks/radius_audit.py) cover
 periodic phases, cube orders, feedback and rational errors.
 The target was known and analytic inputs are shared.
 
+The [endpoint classification](notes/q2-equality.md) concerns the
+leading term of the same energy difference. In the $q=2h\to2$
+limit the reference bracket vanishes exactly at $x=\pi$, $y=0$
+or $z=0$ modulo $2\pi$, for common axis $x$. The sharp lower
+constant multiplying $|\cos(x/2)|\sin^2(y/2)\sin^2(z/2)$ is $4/27$.
+On the common pi plane the physical second-order coefficient
+vanishes. Higher orders still matter there at positive coupling.
+The [exact controls](checks/q2_equality.py) test the cubic,
+boundary cases and margins. Independent review remains open.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -508,7 +518,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all forty-four scripts.
+for all forty-five scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -555,6 +565,7 @@ python -B checks/triple_rate.py
 python -B checks/triple_audit.py
 python -B checks/triple_radius.py
 python -B checks/radius_audit.py
+python -B checks/q2_equality.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -620,8 +631,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   the whole-plane comparison each add six. The plane audit,
   the three-axis comparison, the cube audit, the third-axis
   comparison, the marginal audit, the shared momentum comparison
-  the triple seam calculation, the log-rate audit, the radius proof
-  and its audit each add six.
+  the triple seam calculation, the log-rate audit, the radius proof,
+  its audit and the endpoint classification each add six.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

@@ -290,5 +290,10 @@ momentum near the triple seam for the remaining coupling ratios.
 checks the whole region through a plane reduction and absolute
 bounds on the two-step contribution.
 
+**27 December, equality at the reference endpoint.** The
+[full zero set](notes/q2-equality.md) consists of the common pi
+plane and the two trivial transverse planes. A sharp weighted
+lower bound quantifies the leading contrast elsewhere.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

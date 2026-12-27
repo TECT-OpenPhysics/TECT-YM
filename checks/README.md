@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all forty-four commands. They were tested with
+From the repository root, run all forty-five commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -51,6 +51,7 @@ python -B checks/triple_rate.py
 python -B checks/triple_audit.py
 python -B checks/triple_radius.py
 python -B checks/radius_audit.py
+python -B checks/q2_equality.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -409,6 +410,10 @@ The forty-fourth script checks the [radius audit](../notes/radius-audit.md).
 It counts 6480 two-step paths and 120 cube orders, tests the
 corner law and checks the absolute loss and crossing estimates.
 
+The forty-fifth script tests the [endpoint classification](../notes/q2-equality.md).
+It uses signed determinants and rational root enclosures, checks
+the sharp limit and samples both odd and even periods.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -451,8 +456,9 @@ corner law and checks the absolute loss and crossing estimates.
 [PlaquetteShiftedCost](PlaquetteShiftedCost.lean),
 [PlaquetteTripleRate](PlaquetteTripleRate.lean),
 [PlaquetteTripleAudit](PlaquetteTripleAudit.lean),
-[PlaquetteTripleRadius](PlaquetteTripleRadius.lean) and
-[PlaquetteRadiusAudit](PlaquetteRadiusAudit.lean) import Mathlib only. The
+[PlaquetteTripleRadius](PlaquetteTripleRadius.lean),
+[PlaquetteRadiusAudit](PlaquetteRadiusAudit.lean) and
+[PlaquetteQTwoEquality](PlaquetteQTwoEquality.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -502,6 +508,7 @@ triple_rate="$PWD/checks/PlaquetteTripleRate.lean"
 triple_audit="$PWD/checks/PlaquetteTripleAudit.lean"
 triple_radius="$PWD/checks/PlaquetteTripleRadius.lean"
 radius_audit="$PWD/checks/PlaquetteRadiusAudit.lean"
+q2_equality="$PWD/checks/PlaquetteQTwoEquality.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -548,11 +555,12 @@ lake env lean "$triple_rate"
 lake env lean "$triple_audit"
 lake env lean "$triple_radius"
 lake env lean "$radius_audit"
+lake env lean "$q2_equality"
 ```
 
-With a prepared checkout, use the final forty-two commands with
+With a prepared checkout, use the final forty-three commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all forty-two sets of declarations from that checkout,
+zero. To inspect the axioms of all forty-three sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -807,6 +815,12 @@ zero. To inspect the axioms of all forty-two sets of declarations from that chec
     echo "#print axioms TectYM.PlaquetteRadiusAudit.$name"
   done
 } | lake env lean --stdin
+{ cat "$q2_equality"
+  for name in characteristic mixed_numerator balanced_factor sharp_constant rectangle seam_discriminant
+  do
+    echo "#print axioms TectYM.PlaquetteQTwoEquality.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -916,6 +930,8 @@ The forty-first checks the plane gap, contrast, rank reduction,
 log feedback, seam coefficient and final margin.
 The forty-second tests the two-coordinate estimate, plane determinant,
 pole identity, direct saving, feedback and absolute loss.
+The forty-third tests the characteristic polynomial, derivative
+numerators, balanced factor, sharp inequality and rectangle identity.
 Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 
