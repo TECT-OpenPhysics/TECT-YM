@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all forty-two commands. They were tested with
+From the repository root, run all forty-three commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -49,6 +49,7 @@ python -B checks/marginal_audit.py
 python -B checks/shifted_cost.py
 python -B checks/triple_rate.py
 python -B checks/triple_audit.py
+python -B checks/triple_radius.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -399,6 +400,10 @@ The forty-second script tests the [log-rate audit](../notes/triple-audit.md).
 It evaluates 60 harmonic controls and 144 periodic rows, the
 corner label constraints and the improved coefficient margins.
 
+The forty-third script tests the [radius proof](../notes/triple-radius.md).
+It checks the two plane bounds, fourth-order budgets, 352 matrix
+controls, the crossing error allowance and the first grid sizes.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -439,8 +444,9 @@ corner label constraints and the improved coefficient margins.
 [PlaquetteThirdAxis](PlaquetteThirdAxis.lean),
 [PlaquetteMarginalAudit](PlaquetteMarginalAudit.lean),
 [PlaquetteShiftedCost](PlaquetteShiftedCost.lean),
-[PlaquetteTripleRate](PlaquetteTripleRate.lean) and
-[PlaquetteTripleAudit](PlaquetteTripleAudit.lean) import Mathlib only. The
+[PlaquetteTripleRate](PlaquetteTripleRate.lean),
+[PlaquetteTripleAudit](PlaquetteTripleAudit.lean) and
+[PlaquetteTripleRadius](PlaquetteTripleRadius.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -488,6 +494,7 @@ marginal_audit="$PWD/checks/PlaquetteMarginalAudit.lean"
 shifted_cost="$PWD/checks/PlaquetteShiftedCost.lean"
 triple_rate="$PWD/checks/PlaquetteTripleRate.lean"
 triple_audit="$PWD/checks/PlaquetteTripleAudit.lean"
+triple_radius="$PWD/checks/PlaquetteTripleRadius.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -532,11 +539,12 @@ lake env lean "$marginal_audit"
 lake env lean "$shifted_cost"
 lake env lean "$triple_rate"
 lake env lean "$triple_audit"
+lake env lean "$triple_radius"
 ```
 
-With a prepared checkout, use the final forty commands with
+With a prepared checkout, use the final forty-one commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all forty sets of declarations from that checkout,
+zero. To inspect the axioms of all forty-one sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -779,6 +787,12 @@ zero. To inspect the axioms of all forty sets of declarations from that checkout
     echo "#print axioms TectYM.PlaquetteTripleAudit.$name"
   done
 } | lake env lean --stdin
+{ cat "$triple_radius"
+  for name in plane_gap contrast_gain rank_reduction log_feedback seam_coefficient final_margin
+  do
+    echo "#print axioms TectYM.PlaquetteTripleRadius.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -884,6 +898,8 @@ The thirty-ninth checks two cut identities, feedback, product drift,
 the combination of two path types and a lower bound.
 The fortieth checks the transformed denominator, clock polynomial,
 mixed difference, log contrast and both product formulas.
+The forty-first checks the plane gap, contrast, rank reduction,
+log feedback, seam coefficient and final margin.
 Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 

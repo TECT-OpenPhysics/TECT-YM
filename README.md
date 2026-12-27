@@ -467,6 +467,21 @@ time orders, periodic phases and rational error budgets.
 The target was known. This is an internal audit with shared
 analytic inputs and no extension away from the specified point.
 
+The [radius proof](notes/triple-radius.md) extends the shared
+momentum comparison to a neighborhood of the triple seam for
+$1/4<h<1$ in the same coupling box. For $\sum_i\cos^2(p_i/2)\le1/16$,
+which includes the closed torus ball of radius $1/2$ in lattice units,
+
+$$
+ (E(x,0,z)-E(x,0,0))-(E(x,y,z)-E(x,y,0))>s^4/(2560a).
+$$
+
+This holds at allowed grid momenta and in the limiting dispersion.
+The [rational checks](checks/triple_radius.py) test the scalar
+budgets and matrix formulas. The argument uses earlier analytic
+inputs. Independent review, the optimal radius and the sign at
+general momenta outside the earlier subrange remain open.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -485,7 +500,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all forty-two scripts.
+for all forty-three scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -530,6 +545,7 @@ python -B checks/marginal_audit.py
 python -B checks/shifted_cost.py
 python -B checks/triple_rate.py
 python -B checks/triple_audit.py
+python -B checks/triple_radius.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -595,7 +611,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   the whole-plane comparison each add six. The plane audit,
   the three-axis comparison, the cube audit, the third-axis
   comparison, the marginal audit, the shared momentum comparison
-  the triple seam calculation and the log-rate audit each add six.
+  the triple seam calculation, the log-rate audit and the radius proof each add six.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

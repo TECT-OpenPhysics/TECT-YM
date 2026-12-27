@@ -282,5 +282,9 @@ joint law of the three shared links and the spectral derivative.
 recovers the fourth coefficient and compares the two candidate
 products before selecting the larger double-seam rate.
 
+**27 December, a fixed radius.** The [shared momentum estimate](notes/triple-radius.md)
+now holds throughout a ball of radius one half in dimensionless
+momentum near the triple seam for the remaining coupling ratios.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

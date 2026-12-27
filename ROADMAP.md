@@ -85,7 +85,10 @@ orders two such costs for $h\le1/4$. The [triple seam](notes/triple-rate.md) has
 a positive fourth coefficient at fixed temporal coupling. The sign at
 that point persists under a switch of the double seam.
 The [log-rate audit](notes/triple-audit.md) independently checks
-both candidate products with shared analytic estimates. The larger
+both candidate products with shared analytic estimates.
+The [radius proof](notes/triple-radius.md) gives a sufficient
+neighborhood for the remaining ratios. Its matrix reduction
+and error bounds still need independent review. The larger
 coupling box remains open for general momenta.
 External review, a larger
 coupling region, relativistic interpretation and continuum scaling
