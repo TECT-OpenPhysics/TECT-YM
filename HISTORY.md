@@ -307,5 +307,10 @@ remainder controls the sign down to vanishing transverse increments.
 recovers the fourth coefficient from the symmetric transfer and
 bounds the directed errors at vanishing transverse signals.
 
+**28 December, common momentum near pi.** The [strip result](notes/pi-strip.md)
+treats the upper pair jointly. At fixed positive temporal coupling
+and sufficiently small spatial coupling it bounds the saving even
+for arbitrarily small transverse increments.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

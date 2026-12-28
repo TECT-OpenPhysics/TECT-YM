@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all forty-eight commands. They were tested with
+From the repository root, run all forty-nine commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -55,6 +55,7 @@ python -B checks/q2_equality.py
 python -B checks/q2_audit.py
 python -B checks/common_seam.py
 python -B checks/common_audit.py
+python -B checks/pi_strip.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -431,6 +432,11 @@ The forty-eighth script checks the [common plane audit](../notes/common-audit.md
 It enumerates periodic neighbors, cuts and repeated words, and tests
 the determinant and derivative estimates using the standard library.
 
+The forty-ninth script checks the [strip](../notes/pi-strip.md).
+It encloses the largest polynomial eigenvalue by principal minors
+using standard library rational arithmetic. Expect 980 comparisons,
+720 strict and 260 with a zero increment.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -477,8 +483,9 @@ the determinant and derivative estimates using the standard library.
 [PlaquetteRadiusAudit](PlaquetteRadiusAudit.lean),
 [PlaquetteQTwoEquality](PlaquetteQTwoEquality.lean),
 [PlaquetteQTwoAudit](PlaquetteQTwoAudit.lean),
-[PlaquetteCommonSeam](PlaquetteCommonSeam.lean) and
-[PlaquetteCommonAudit](PlaquetteCommonAudit.lean) import Mathlib only. The
+[PlaquetteCommonSeam](PlaquetteCommonSeam.lean),
+[PlaquetteCommonAudit](PlaquetteCommonAudit.lean) and
+[PlaquettePiStrip](PlaquettePiStrip.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -532,6 +539,7 @@ q2_equality="$PWD/checks/PlaquetteQTwoEquality.lean"
 q2_audit="$PWD/checks/PlaquetteQTwoAudit.lean"
 common_seam="$PWD/checks/PlaquetteCommonSeam.lean"
 common_audit="$PWD/checks/PlaquetteCommonAudit.lean"
+pi_strip="$PWD/checks/PlaquettePiStrip.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -582,11 +590,12 @@ lake env lean "$q2_equality"
 lake env lean "$q2_audit"
 lake env lean "$common_seam"
 lake env lean "$common_audit"
+lake env lean "$pi_strip"
 ```
 
-With a prepared checkout, use the final forty-six commands with
+With a prepared checkout, use the final forty-seven commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all forty-six sets of declarations from that checkout,
+zero. To inspect the axioms of all forty-seven sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -865,6 +874,12 @@ zero. To inspect the axioms of all forty-six sets of declarations from that chec
     echo "#print axioms TectYM.PlaquetteCommonAudit.$name"
   done
 } | lake env lean --stdin
+{ cat "$pi_strip"
+  for name in scalar_part compression harmonic reserve_polynomial chain slope curvature pair_root margin
+  do
+    echo "#print axioms TectYM.PlaquettePiStrip.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -982,6 +997,8 @@ The forty-fifth checks the compression, two differences, two
 inequalities, two quadratic identities, the corner and the sign.
 The forty-sixth checks the signed cuts, mass logarithm,
 determinant, root identities, brackets and a margin.
+The forty-seventh checks compression, mixed differences,
+the radical, its slope and curvature bounds and a margin.
 Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 

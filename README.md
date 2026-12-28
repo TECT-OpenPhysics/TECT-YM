@@ -525,6 +525,15 @@ gap. The [finite tests](checks/common_audit.py) include erroneous
 vacuum removal and independent corner labels as adverse controls.
 The analytic inputs are shared and outside review remains open.
 
+The [common momentum strip](notes/pi-strip.md) covers
+$|\cos(x/2)|\le10^{-12}$ when $\alpha\ge2\cdot10^{12}\beta$
+in the same fixed-spacing box. For $YZ>0$ the dimensionless saving
+exceeds $YZ(\beta+\alpha|\cos(x/2)|/5)$ for all transverse momenta.
+Here $Y=\sin^2(y/2)$ and $Z=\sin^2(z/2)$. The strip can miss all
+off-plane points on a finite grid. The [rational checks](checks/pi_strip.py)
+test the polynomial matrix. The analytic error estimates and the
+physical inputs still require independent review.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -543,7 +552,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all forty-eight scripts.
+for all forty-nine scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -594,6 +603,7 @@ python -B checks/q2_equality.py
 python -B checks/q2_audit.py
 python -B checks/common_seam.py
 python -B checks/common_audit.py
+python -B checks/pi_strip.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -662,7 +672,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   the triple seam calculation, the log-rate audit, the radius proof,
   its audit and the endpoint classification each add six.
   The endpoint audit adds seven scalar results and the common plane
-  and its audit each add nine.
+  and its audit each add nine. The strip adds nine scalar checks.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the
