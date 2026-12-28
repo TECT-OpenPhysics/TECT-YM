@@ -507,6 +507,15 @@ before taking logarithms, including at band crossings.
 The [audit checks](checks/q2_audit.py) include cases where a
 pointwise constant lower bound on the mixed derivative would fail.
 
+On the [whole common pi plane](notes/common-seam.md) the physical
+second coefficient cancels. At fixed positive temporal coupling the
+fourth coefficient of the saving in units of the time step exceeds
+$\sin^2(y/2)\sin^2(z/2)/64$ for nonzero transverse components.
+The sign persists in the stated box, including the triple crossing.
+The [checks](checks/common_seam.py) test the compressed matrices,
+clock sums and error budgets. The analytic row and derivative
+estimates remain subject to independent review.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -525,7 +534,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all forty-six scripts.
+for all forty-seven scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -574,6 +583,7 @@ python -B checks/triple_radius.py
 python -B checks/radius_audit.py
 python -B checks/q2_equality.py
 python -B checks/q2_audit.py
+python -B checks/common_seam.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -641,7 +651,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   comparison, the marginal audit, the shared momentum comparison
   the triple seam calculation, the log-rate audit, the radius proof,
   its audit and the endpoint classification each add six.
-  The endpoint audit adds seven scalar results.
+  The endpoint audit adds seven scalar results and the common plane
+  adds nine.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

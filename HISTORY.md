@@ -299,5 +299,9 @@ lower bound quantifies the leading contrast elsewhere.
 identifies all sequences approaching the sharp lower ratio.
 It also reduces the absolute error for the physical energy comparison.
 
+**28 December, common pi plane.** The [physical fourth coefficient](notes/common-seam.md)
+is positive when both transverse momenta are nonzero. A weighted
+remainder controls the sign down to vanishing transverse increments.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

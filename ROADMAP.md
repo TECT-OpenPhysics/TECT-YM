@@ -92,8 +92,9 @@ checks the matrix and error bounds with a different internal
 derivation. Its stronger margin needs independent review.
 The [endpoint calculation](notes/q2-equality.md) identifies all
 zeros of the leading coefficient. Its [audit](notes/q2-audit.md)
-locates the sharp limit at the origin. It leaves the physical higher
-orders on the common pi plane to be checked separately. The larger
+locates the sharp limit at the origin. The [common plane](notes/common-seam.md)
+has a strictly positive fourth coefficient away from trivial zeros.
+The larger
 coupling box remains open for general momenta.
 External review, a larger
 coupling region, relativistic interpretation and continuum scaling

@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all forty-six commands. They were tested with
+From the repository root, run all forty-seven commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -53,6 +53,7 @@ python -B checks/triple_radius.py
 python -B checks/radius_audit.py
 python -B checks/q2_equality.py
 python -B checks/q2_audit.py
+python -B checks/common_seam.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -420,6 +421,11 @@ It uses rank-one tests with integer bounds, exact derivatives at
 prescribed roots, two series, both period parities and symmetric
 transfer weights. It uses only the standard library.
 
+The forty-seventh script checks the [common plane](../notes/common-seam.md)
+with exact fractions, integer square roots and both half-angle signs.
+It tests algebraic identities, coefficient bounds and the directed
+perturbation budget using only the standard library.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -464,8 +470,9 @@ transfer weights. It uses only the standard library.
 [PlaquetteTripleAudit](PlaquetteTripleAudit.lean),
 [PlaquetteTripleRadius](PlaquetteTripleRadius.lean),
 [PlaquetteRadiusAudit](PlaquetteRadiusAudit.lean),
-[PlaquetteQTwoEquality](PlaquetteQTwoEquality.lean) and
-[PlaquetteQTwoAudit](PlaquetteQTwoAudit.lean) import Mathlib only. The
+[PlaquetteQTwoEquality](PlaquetteQTwoEquality.lean),
+[PlaquetteQTwoAudit](PlaquetteQTwoAudit.lean) and
+[PlaquetteCommonSeam](PlaquetteCommonSeam.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -517,6 +524,7 @@ triple_radius="$PWD/checks/PlaquetteTripleRadius.lean"
 radius_audit="$PWD/checks/PlaquetteRadiusAudit.lean"
 q2_equality="$PWD/checks/PlaquetteQTwoEquality.lean"
 q2_audit="$PWD/checks/PlaquetteQTwoAudit.lean"
+common_seam="$PWD/checks/PlaquetteCommonSeam.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -565,11 +573,12 @@ lake env lean "$triple_radius"
 lake env lean "$radius_audit"
 lake env lean "$q2_equality"
 lake env lean "$q2_audit"
+lake env lean "$common_seam"
 ```
 
-With a prepared checkout, use the final forty-four commands with
+With a prepared checkout, use the final forty-five commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all forty-four sets of declarations from that checkout,
+zero. To inspect the axioms of all forty-five sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -836,6 +845,12 @@ zero. To inspect the axioms of all forty-four sets of declarations from that che
     echo "#print axioms TectYM.PlaquetteQTwoAudit.$name"
   done
 } | lake env lean --stdin
+{ cat "$common_seam"
+  for name in double_projection square_bracket harmonic_rectangle range_lower range_upper rationalized radical_numerator corner coefficient_margin
+  do
+    echo "#print axioms TectYM.PlaquetteCommonSeam.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -949,6 +964,8 @@ The forty-third tests the characteristic polynomial, derivative
 numerators, balanced factor, sharp inequality and rectangle identity.
 The forty-fourth checks the form, the imbalance inequality, two
 scalar bounds, two series residuals and the symmetric weight.
+The forty-fifth checks the compression, two differences, two
+inequalities, two quadratic identities, the corner and the sign.
 Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 
