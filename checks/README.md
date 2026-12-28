@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all forty-nine commands. They were tested with
+From the repository root, run all fifty commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -56,6 +56,7 @@ python -B checks/q2_audit.py
 python -B checks/common_seam.py
 python -B checks/common_audit.py
 python -B checks/pi_strip.py
+python -B checks/strip_audit.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -437,6 +438,11 @@ It encloses the largest polynomial eigenvalue by principal minors
 using standard library rational arithmetic. Expect 980 comparisons,
 720 strict and 260 with a zero increment.
 
+The fiftieth script checks the [strip audit](../notes/strip-audit.md).
+It uses rational cubic coefficients and tests directed errors,
+phase lifts and adverse simplifications. Expect 1960 cases,
+1440 strict and 520 with a zero increment.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -484,8 +490,9 @@ using standard library rational arithmetic. Expect 980 comparisons,
 [PlaquetteQTwoEquality](PlaquetteQTwoEquality.lean),
 [PlaquetteQTwoAudit](PlaquetteQTwoAudit.lean),
 [PlaquetteCommonSeam](PlaquetteCommonSeam.lean),
-[PlaquetteCommonAudit](PlaquetteCommonAudit.lean) and
-[PlaquettePiStrip](PlaquettePiStrip.lean) import Mathlib only. The
+[PlaquetteCommonAudit](PlaquetteCommonAudit.lean),
+[PlaquettePiStrip](PlaquettePiStrip.lean) and
+[PlaquetteStripAudit](PlaquetteStripAudit.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -540,6 +547,7 @@ q2_audit="$PWD/checks/PlaquetteQTwoAudit.lean"
 common_seam="$PWD/checks/PlaquetteCommonSeam.lean"
 common_audit="$PWD/checks/PlaquetteCommonAudit.lean"
 pi_strip="$PWD/checks/PlaquettePiStrip.lean"
+strip_audit="$PWD/checks/PlaquetteStripAudit.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -591,11 +599,12 @@ lake env lean "$q2_audit"
 lake env lean "$common_seam"
 lake env lean "$common_audit"
 lake env lean "$pi_strip"
+lake env lean "$strip_audit"
 ```
 
-With a prepared checkout, use the final forty-seven commands with
+With a prepared checkout, use the final forty-eight commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all forty-seven sets of declarations from that checkout,
+zero. To inspect the axioms of all forty-eight sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -880,6 +889,12 @@ zero. To inspect the axioms of all forty-seven sets of declarations from that ch
     echo "#print axioms TectYM.PlaquettePiStrip.$name"
   done
 } | lake env lean --stdin
+{ cat "$strip_audit"
+  for name in pivot_det metric feedback determinant reciprocal slope_poly slope_large retained saving
+  do
+    echo "#print axioms TectYM.PlaquetteStripAudit.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -999,6 +1014,8 @@ The forty-sixth checks the signed cuts, mass logarithm,
 determinant, root identities, brackets and a margin.
 The forty-seventh checks compression, mixed differences,
 the radical, its slope and curvature bounds and a margin.
+The forty-eighth checks the elimination, metric, determinant,
+reciprocal, two slope bounds, harmonic difference and saving.
 Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 

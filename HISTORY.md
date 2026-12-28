@@ -312,5 +312,10 @@ treats the upper pair jointly. At fixed positive temporal coupling
 and sufficiently small spatial coupling it bounds the saving even
 for arbitrarily small transverse increments.
 
+**28 December, independent internal strip check.** The
+[second derivation](notes/strip-audit.md) eliminates one normal
+at the trial eigenvalue, keeps the induced metric and tests the
+weighted error at crossings. The original sufficient strip survives.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

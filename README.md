@@ -534,6 +534,13 @@ off-plane points on a finite grid. The [rational checks](checks/pi_strip.py)
 test the polynomial matrix. The analytic error estimates and the
 physical inputs still require independent review.
 
+The [internal strip audit](notes/strip-audit.md) recovers the sign
+by scalar elimination. In the same strip and coupling regime it gives
+the stronger sufficient estimate $D>YZ(3.33\beta+0.33\alpha|\cos(x/2)|)$
+for $YZ>0$. The new constants await independent review. The
+[synthetic checks](checks/strip_audit.py) use directed errors and
+ordered cubic roots. The physical and locality inputs are shared.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -552,7 +559,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all forty-nine scripts.
+for all fifty scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -604,6 +611,7 @@ python -B checks/q2_audit.py
 python -B checks/common_seam.py
 python -B checks/common_audit.py
 python -B checks/pi_strip.py
+python -B checks/strip_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -672,7 +680,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   the triple seam calculation, the log-rate audit, the radius proof,
   its audit and the endpoint classification each add six.
   The endpoint audit adds seven scalar results and the common plane
-  and its audit each add nine. The strip adds nine scalar checks.
+  and its audit each add nine. The strip and its audit each add nine scalar checks.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

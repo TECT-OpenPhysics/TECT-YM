@@ -107,7 +107,9 @@ The [common plane](notes/common-seam.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/7d2ba1557973cc79a81af03c92c43e63dec72eeb).
 The [common plane audit](notes/common-audit.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/40cc190c5196c453970062a6ffd56ca55a7dd6ce).
-For the [strip result](notes/pi-strip.md), cite the full commit hash of
+The [strip result](notes/pi-strip.md) has a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/fa3a970af701ba65c55e59392479d46a4b406008).
+For the [strip audit](notes/strip-audit.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)
