@@ -541,6 +541,17 @@ for $YZ>0$. The new constants await independent review. The
 [synthetic checks](checks/strip_audit.py) use directed errors and
 ordered cubic roots. The physical and locality inputs are shared.
 
+The [full comparison](notes/all-common.md) covers every common
+momentum $x$ on all physical grids of side $N\ge6$ and in the
+thermodynamic dispersion at fixed lattice spacing. For
+$0<t\le 1.3$ and $0<s\le\min(2^{-62},10^{-10}t)$, adding $z$
+to $(x,y,0)$ costs strictly less energy than adding it to $(x,0,0)$
+if both $y,z$ are nonzero modulo $2\pi$. Equality holds otherwise.
+The normalized infimum in (3) tends to $16/27$ as $s\downarrow0$
+at fixed $t$. The proof uses earlier Wilson spectral and locality
+estimates. The [finite checks](checks/all_common.py) test the
+comparison on synthetic matrices. Independent review is pending.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -559,7 +570,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all fifty scripts.
+for all fifty-one scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -612,6 +623,7 @@ python -B checks/common_seam.py
 python -B checks/common_audit.py
 python -B checks/pi_strip.py
 python -B checks/strip_audit.py
+python -B checks/all_common.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -680,7 +692,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   the triple seam calculation, the log-rate audit, the radius proof,
   its audit and the endpoint classification each add six.
   The endpoint audit adds seven scalar results and the common plane
-  and its audit each add nine. The strip and its audit each add nine scalar checks.
+  and its audit each add nine. The strip, its audit and the full
+  comparison each add nine scalar checks.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

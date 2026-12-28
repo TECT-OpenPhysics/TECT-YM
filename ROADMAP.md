@@ -98,12 +98,11 @@ The [internal audit](notes/common-audit.md) confirms this result
 including the limiting plane and degenerate edges.
 The [strip estimate](notes/pi-strip.md) covers a sufficient neighborhood
 for a restricted ratio of the two coupling coefficients. The [second derivation](notes/strip-audit.md)
-tests this sign through collisions. A sharp width, the general
-sign and external review remain open. The larger
-coupling box remains open for general momenta.
-External review, a larger
-coupling region, relativistic interpretation and continuum scaling
-remain open.
+tests this sign through collisions. The [full comparison](notes/all-common.md)
+extends the sign to the whole momentum torus for $0<t\le 1.3$
+and $0<s\le\min(2^{-62},10^{-10}t)$. The largest admissible region,
+independent review of the weighted estimate and its sharp limit,
+relativistic interpretation and continuum scaling remain open.
 
 ## How to review this work
 

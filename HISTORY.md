@@ -317,5 +317,11 @@ for arbitrarily small transverse increments.
 at the trial eigenvalue, keeps the induced metric and tests the
 weighted error at crossings. The original sufficient strip survives.
 
+**29 December, all common momenta.** The
+[full comparison](notes/all-common.md) relates the two marginal
+energy costs across the whole torus. It controls the mixed error
+even as the increments vanish and gives a sharp normalized limit
+at fixed admissible positive temporal coupling.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
