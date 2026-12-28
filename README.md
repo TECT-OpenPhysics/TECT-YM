@@ -516,6 +516,15 @@ The [checks](checks/common_seam.py) test the compressed matrices,
 clock sums and error budgets. The analytic row and derivative
 estimates remain subject to independent review.
 
+The [internal plane audit](notes/common-audit.md) obtains the same
+coefficient from a symmetric generalized eigenvalue problem. For
+$h>1/4$ and both transverse half cosines nonzero the transverse
+block strictly beats the isolated component. The audit gives
+tighter sufficient bounds without assuming an internal spectral
+gap. The [finite tests](checks/common_audit.py) include erroneous
+vacuum removal and independent corner labels as adverse controls.
+The analytic inputs are shared and outside review remains open.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -534,7 +543,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all forty-seven scripts.
+for all forty-eight scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -584,6 +593,7 @@ python -B checks/radius_audit.py
 python -B checks/q2_equality.py
 python -B checks/q2_audit.py
 python -B checks/common_seam.py
+python -B checks/common_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -652,7 +662,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   the triple seam calculation, the log-rate audit, the radius proof,
   its audit and the endpoint classification each add six.
   The endpoint audit adds seven scalar results and the common plane
-  adds nine.
+  and its audit each add nine.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

@@ -94,7 +94,8 @@ The [endpoint calculation](notes/q2-equality.md) identifies all
 zeros of the leading coefficient. Its [audit](notes/q2-audit.md)
 locates the sharp limit at the origin. The [common plane](notes/common-seam.md)
 has a strictly positive fourth coefficient away from trivial zeros.
-The larger
+The [internal audit](notes/common-audit.md) confirms this result
+including the limiting plane and degenerate edges. The larger
 coupling box remains open for general momenta.
 External review, a larger
 coupling region, relativistic interpretation and continuum scaling

@@ -303,5 +303,9 @@ It also reduces the absolute error for the physical energy comparison.
 is positive when both transverse momenta are nonzero. A weighted
 remainder controls the sign down to vanishing transverse increments.
 
+**28 December, common plane audit.** A [second derivation](notes/common-audit.md)
+recovers the fourth coefficient from the symmetric transfer and
+bounds the directed errors at vanishing transverse signals.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
