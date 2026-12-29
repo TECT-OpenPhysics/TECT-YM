@@ -323,5 +323,11 @@ energy costs across the whole torus. It controls the mixed error
 even as the increments vanish and gives a sharp normalized limit
 at fixed admissible positive temporal coupling.
 
+**29 December, second internal comparison.** The
+[cubic audit](notes/all-audit.md) uses a scalar equation and
+projector cofactors to handle small spectral separations.
+It recovers the weighted sign and identifies all sequences
+approaching the normalized limiting infimum.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all fifty-one commands. They were tested with
+From the repository root, run all fifty-two commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -58,6 +58,7 @@ python -B checks/common_audit.py
 python -B checks/pi_strip.py
 python -B checks/strip_audit.py
 python -B checks/all_common.py
+python -B checks/all_audit.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -450,6 +451,11 @@ equalities, plus 36 periodic support checks. It includes directed
 tails and tiny increments. The analytic mixed derivative estimate
 and the transfer to the physical band require separate review.
 
+The fifty-second script tests the [cubic audit](../notes/all-audit.md).
+Expect 1792 strict comparisons and 476 equalities with 360-bit
+rational brackets, 315 leading checks and 12861 periodic phase tests.
+The artificial zero-mode modification is a sensitivity test.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -499,8 +505,9 @@ and the transfer to the physical band require separate review.
 [PlaquetteCommonSeam](PlaquetteCommonSeam.lean),
 [PlaquetteCommonAudit](PlaquetteCommonAudit.lean),
 [PlaquettePiStrip](PlaquettePiStrip.lean),
-[PlaquetteStripAudit](PlaquetteStripAudit.lean) and
-[PlaquetteAllCommon](PlaquetteAllCommon.lean) import Mathlib only. The
+[PlaquetteStripAudit](PlaquetteStripAudit.lean),
+[PlaquetteAllCommon](PlaquetteAllCommon.lean) and
+[PlaquetteAllAudit](PlaquetteAllAudit.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -557,6 +564,7 @@ common_audit="$PWD/checks/PlaquetteCommonAudit.lean"
 pi_strip="$PWD/checks/PlaquettePiStrip.lean"
 strip_audit="$PWD/checks/PlaquetteStripAudit.lean"
 all_common="$PWD/checks/PlaquetteAllCommon.lean"
+all_audit="$PWD/checks/PlaquetteAllAudit.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -610,11 +618,12 @@ lake env lean "$common_audit"
 lake env lean "$pi_strip"
 lake env lean "$strip_audit"
 lake env lean "$all_common"
+lake env lean "$all_audit"
 ```
 
-With a prepared checkout, use the final forty-nine commands with
+With a prepared checkout, use the final fifty commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all forty-nine sets of declarations from that checkout,
+zero. To inspect the axioms of all fifty sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -911,6 +920,12 @@ zero. To inspect the axioms of all forty-nine sets of declarations from that che
     echo "#print axioms TectYM.PlaquetteAllCommon.$name"
   done
 } | lake env lean --stdin
+{ cat "$all_audit"
+  for name in balanced numerator increment residual minor cofactor imbalance radical clock inner outer
+  do
+    echo "#print axioms TectYM.PlaquetteAllAudit.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -1034,6 +1049,9 @@ The forty-eighth checks the elimination, metric, determinant,
 reciprocal, two slope bounds, harmonic difference and saving.
 The forty-ninth checks the cubic, scalar difference, two pencil
 identities, edge combination, inner and outer bounds and scale.
+The fiftieth checks the balanced and unequal cases, rectangle
+increment, cubic residual, minors, rank-one bound, radical,
+temporal inequality and the two margins.
 Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 

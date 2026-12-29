@@ -550,7 +550,15 @@ if both $y,z$ are nonzero modulo $2\pi$. Equality holds otherwise.
 The normalized infimum in (3) tends to $16/27$ as $s\downarrow0$
 at fixed $t$. The proof uses earlier Wilson spectral and locality
 estimates. The [finite checks](checks/all_common.py) test the
-comparison on synthetic matrices. Independent review is pending.
+comparison on synthetic matrices.
+
+The [cubic audit](notes/all-audit.md) rederives the sign and the
+limiting value at fixed $t$. With $YZ>0$ and $s\downarrow0$, the
+ratio approaches $16/27$ exactly along sequences for which all three
+angles approach zero modulo $2\pi$. The limiting minimum is strictly
+higher on each fixed finite grid. The [new checks](checks/all_audit.py)
+use principal minors. This internal derivation shares the physical,
+locality and inner-strip inputs. External review remains pending.
 
 ## Explore the earlier work
 
@@ -570,7 +578,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all fifty-one scripts.
+for all fifty-two scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -624,6 +632,7 @@ python -B checks/common_audit.py
 python -B checks/pi_strip.py
 python -B checks/strip_audit.py
 python -B checks/all_common.py
+python -B checks/all_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -693,7 +702,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   its audit and the endpoint classification each add six.
   The endpoint audit adds seven scalar results and the common plane
   and its audit each add nine. The strip, its audit and the full
-  comparison each add nine scalar checks.
+  comparison each add nine scalar checks. The cubic audit adds eleven.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the
