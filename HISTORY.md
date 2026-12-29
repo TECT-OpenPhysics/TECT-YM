@@ -329,5 +329,10 @@ projector cofactors to handle small spectral separations.
 It recovers the weighted sign and identifies all sequences
 approaching the normalized limiting infimum.
 
+**29 December, fixed positive couplings.** The
+[optimal saving](notes/fixed-infimum.md) is determined by the
+mixed derivative at zero throughout the preceding sufficient box.
+The finite cube selects the two smallest transverse frequencies.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

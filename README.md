@@ -560,6 +560,15 @@ higher on each fixed finite grid. The [new checks](checks/all_audit.py)
 use principal minors. This internal derivation shares the physical,
 locality and inner-strip inputs. External review remains pending.
 
+The [fixed-coupling result](notes/fixed-infimum.md) keeps both
+couplings positive in the same range. The best lower bound for
+$D/(YZ(\alpha u+\beta))$ is the continued value at zero, both on
+the thermodynamic torus and over all physical grids. It is within
+$10^{-12}$ of $16/27$. On each grid the minimum occurs exactly at
+$(0,\pm2\pi/N,\pm2\pi/N)$ for the chosen common axis. The
+[finite comparisons](checks/fixed_infimum.py) use rational
+enclosures. The analytic argument awaits independent review.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -578,7 +587,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all fifty-two scripts.
+for all fifty-three scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -633,6 +642,7 @@ python -B checks/pi_strip.py
 python -B checks/strip_audit.py
 python -B checks/all_common.py
 python -B checks/all_audit.py
+python -B checks/fixed_infimum.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -703,6 +713,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   The endpoint audit adds seven scalar results and the common plane
   and its audit each add nine. The strip, its audit and the full
   comparison each add nine scalar checks. The cubic audit adds eleven.
+  The fixed-coupling result adds ten.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

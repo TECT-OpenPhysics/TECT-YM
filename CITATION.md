@@ -113,7 +113,9 @@ The [strip audit](notes/strip-audit.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/6b9a07134f1025f28aa6eb03d1a886e40978b2b7).
 The [full comparison](notes/all-common.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/5b02fd230a4eae8df8187a6d2a96d8e9dab155cb).
-For the [cubic audit](notes/all-audit.md), cite the full commit hash of
+The [cubic audit](notes/all-audit.md) has a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/afdbe8f3d099c4745ebcd8ce39afa83937ec6ea5).
+For the [fixed-coupling result](notes/fixed-infimum.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)

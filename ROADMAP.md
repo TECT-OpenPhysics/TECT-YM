@@ -102,8 +102,10 @@ tests this sign through collisions. The [full comparison](notes/all-common.md)
 extends the sign to the whole momentum torus for $0<t\le 1.3$
 and $0<s\le\min(2^{-62},10^{-10}t)$. The [cubic audit](notes/all-audit.md)
 recovers the limiting infimum and describes the sequences approaching it.
-The exact infimum at fixed positive spatial coupling on the torus,
-the largest admissible region, external review,
+The [fixed-coupling argument](notes/fixed-infimum.md) identifies
+the infimum with a mixed derivative and locates each grid minimum.
+A closed formula for that derivative, the largest admissible
+region, external review,
 relativistic interpretation and continuum scaling remain open.
 
 ## How to review this work
