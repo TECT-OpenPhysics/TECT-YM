@@ -567,7 +567,13 @@ the thermodynamic torus and over all physical grids. It is within
 $10^{-12}$ of $16/27$. On each grid the minimum occurs exactly at
 $(0,\pm2\pi/N,\pm2\pi/N)$ for the chosen common axis. The
 [finite comparisons](checks/fixed_infimum.py) use rational
-enclosures. The analytic argument awaits independent review.
+enclosures. A [second internal derivation](notes/fixed-audit.md)
+shares the Wilson and large-angle inputs. It recovers the infimum
+and shows that each nonminimizer exceeds its grid
+minimum by more than $1/(25N^2)$ in the normalized ratio. This is
+a comparison of ratios. The [independent calculation](checks/fixed_audit.py)
+counts all allowed characters on periods 6 through 35. External
+review of the analytic arguments remains open.
 
 ## Explore the earlier work
 
@@ -587,7 +593,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all fifty-three scripts.
+for all fifty-four scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -643,6 +649,7 @@ python -B checks/strip_audit.py
 python -B checks/all_common.py
 python -B checks/all_audit.py
 python -B checks/fixed_infimum.py
+python -B checks/fixed_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -713,7 +720,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   The endpoint audit adds seven scalar results and the common plane
   and its audit each add nine. The strip, its audit and the full
   comparison each add nine scalar checks. The cubic audit adds eleven.
-  The fixed-coupling result adds ten.
+  The fixed-coupling result and its audit each add ten.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

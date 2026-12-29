@@ -334,5 +334,10 @@ approaching the normalized limiting infimum.
 mixed derivative at zero throughout the preceding sufficient box.
 The finite cube selects the two smallest transverse frequencies.
 
+**29 December, fixed-coupling review.** A
+[second derivation](notes/fixed-audit.md) uses implicit
+derivatives and full small grids. The normalized ratio at
+each nonminimizer exceeds its grid minimum by more than $1/(25N^2)$.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

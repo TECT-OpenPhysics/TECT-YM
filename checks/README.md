@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all fifty-three commands. They were tested with
+From the repository root, run all fifty-four commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -60,6 +60,7 @@ python -B checks/strip_audit.py
 python -B checks/all_common.py
 python -B checks/all_audit.py
 python -B checks/fixed_infimum.py
+python -B checks/fixed_audit.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -462,6 +463,11 @@ Expect 250 periods and 123932 retained competitors with 88-bit
 rational enclosures for the leading calculation. The analytic
 tail and its Wilson interpretation remain mathematical inputs.
 
+The fifty-fourth script checks the [fixed-coupling audit](../notes/fixed-audit.md).
+Expect 367580 points counting signs, 6535 on the common seam,
+120 minimizers, 32953 phase checks and 31 ties. It also encloses
+implicit derivatives by interval subdivision. Run with assertions enabled.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -513,8 +519,9 @@ tail and its Wilson interpretation remain mathematical inputs.
 [PlaquettePiStrip](PlaquettePiStrip.lean),
 [PlaquetteStripAudit](PlaquetteStripAudit.lean),
 [PlaquetteAllCommon](PlaquetteAllCommon.lean),
-[PlaquetteAllAudit](PlaquetteAllAudit.lean) and
-[PlaquetteFixedInfimum](PlaquetteFixedInfimum.lean) import Mathlib only. The
+[PlaquetteAllAudit](PlaquetteAllAudit.lean),
+[PlaquetteFixedInfimum](PlaquetteFixedInfimum.lean) and
+[PlaquetteFixedAudit](PlaquetteFixedAudit.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -573,6 +580,7 @@ strip_audit="$PWD/checks/PlaquetteStripAudit.lean"
 all_common="$PWD/checks/PlaquetteAllCommon.lean"
 all_audit="$PWD/checks/PlaquetteAllAudit.lean"
 fixed_infimum="$PWD/checks/PlaquetteFixedInfimum.lean"
+fixed_audit="$PWD/checks/PlaquetteFixedAudit.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -628,11 +636,12 @@ lake env lean "$strip_audit"
 lake env lean "$all_common"
 lake env lean "$all_audit"
 lake env lean "$fixed_infimum"
+lake env lean "$fixed_audit"
 ```
 
-With a prepared checkout, use the final fifty-one commands with
+With a prepared checkout, use the final fifty-two commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all fifty-one sets of declarations from that checkout,
+zero. To inspect the axioms of all fifty-two sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -941,6 +950,12 @@ zero. To inspect the axioms of all fifty-one sets of declarations from that chec
     echo "#print axioms PlaquetteFixedInfimum.$name"
   done
 } | lake env lean --stdin
+{ cat "$fixed_audit"
+  for name in meanStart scalarFeedback derivativeSigns rectangleIdentity transverseGain localPassage distantCompetitor localCompetitor slopeAfterAverage tinyShift
+  do
+    echo "#print axioms PlaquetteFixedAudit.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -1069,6 +1084,8 @@ increment, cubic residual, minors, rank-one bound, radical,
 temporal inequality and the two margins.
 The fifty-first checks normalization, origin slopes, intervals
 for derivatives, global separation and grid comparisons.
+The fifty-second checks the mean bound identity, feedback, signs,
+the rectangle surplus, slopes, passage and finite comparisons.
 Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 

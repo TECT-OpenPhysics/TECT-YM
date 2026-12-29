@@ -104,6 +104,8 @@ and $0<s\le\min(2^{-62},10^{-10}t)$. The [cubic audit](notes/all-audit.md)
 recovers the limiting infimum and describes the sequences approaching it.
 The [fixed-coupling argument](notes/fixed-infimum.md) identifies
 the infimum with a mixed derivative and locates each grid minimum.
+The [fixed-coupling audit](notes/fixed-audit.md) recovers this
+result and separates each remaining grid point quantitatively.
 A closed formula for that derivative, the largest admissible
 region, external review,
 relativistic interpretation and continuum scaling remain open.
