@@ -339,5 +339,10 @@ The finite cube selects the two smallest transverse frequencies.
 derivatives and full small grids. The normalized ratio at
 each nonminimizer exceeds its grid minimum by more than $1/(25N^2)$.
 
+**29 December, first correction.** The [correction to the optimal
+saving](notes/first-shift.md) is positive and quadratic in spatial
+coupling at fixed positive temporal coupling. The sign holds
+throughout the same fixed-spacing box.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

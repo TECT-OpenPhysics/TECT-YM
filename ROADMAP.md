@@ -106,7 +106,10 @@ The [fixed-coupling argument](notes/fixed-infimum.md) identifies
 the infimum with a mixed derivative and locates each grid minimum.
 The [fixed-coupling audit](notes/fixed-audit.md) recovers this
 result and separates each remaining grid point quantitatively.
-A closed formula for that derivative, the largest admissible
+The [first correction](notes/first-shift.md) determines its
+positive departure from the limiting value after normalization.
+Independent review of the fourth-order shared-link coefficient
+remains open. An all-orders closed formula, the largest admissible
 region, external review,
 relativistic interpretation and continuum scaling remain open.
 
