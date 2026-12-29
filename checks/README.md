@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all fifty-five commands. They were tested with
+From the repository root, run all fifty-six commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -62,6 +62,7 @@ python -B checks/all_audit.py
 python -B checks/fixed_infimum.py
 python -B checks/fixed_audit.py
 python -B checks/first_shift.py
+python -B checks/shift_audit.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -474,6 +475,13 @@ Expect 512 boxes, 27 comparisons and a lower endpoint of 986361 in
 millionths for the coefficient factor F. The program uses rational
 endpoints with no Bessel sampling. Run with assertions enabled.
 
+The fifty-sixth script tests the [symmetric transfer audit](../notes/shift-audit.md).
+Expect eight cut masks, 70 cut triples and mixed derivatives
+16/27, 8/27, 8/9 and 640/9. The bounds include the series tails.
+The initial incidence bins missed disjoint pairs with three or
+four common neighbors. The script checks all 144 two-step paths
+from one face on periods 6, 7 and 9. Run with assertions enabled.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -527,8 +535,9 @@ endpoints with no Bessel sampling. Run with assertions enabled.
 [PlaquetteAllCommon](PlaquetteAllCommon.lean),
 [PlaquetteAllAudit](PlaquetteAllAudit.lean),
 [PlaquetteFixedInfimum](PlaquetteFixedInfimum.lean),
-[PlaquetteFixedAudit](PlaquetteFixedAudit.lean) and
-[PlaquetteFirstShift](PlaquetteFirstShift.lean) import Mathlib only. The
+[PlaquetteFixedAudit](PlaquetteFixedAudit.lean),
+[PlaquetteFirstShift](PlaquetteFirstShift.lean) and
+[PlaquetteShiftAudit](PlaquetteShiftAudit.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -589,6 +598,7 @@ all_audit="$PWD/checks/PlaquetteAllAudit.lean"
 fixed_infimum="$PWD/checks/PlaquetteFixedInfimum.lean"
 fixed_audit="$PWD/checks/PlaquetteFixedAudit.lean"
 first_shift="$PWD/checks/PlaquetteFirstShift.lean"
+shift_audit="$PWD/checks/PlaquetteShiftAudit.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -646,11 +656,12 @@ lake env lean "$all_audit"
 lake env lean "$fixed_infimum"
 lake env lean "$fixed_audit"
 lake env lean "$first_shift"
+lake env lean "$shift_audit"
 ```
 
-With a prepared checkout, use the final fifty-three commands with
+With a prepared checkout, use the final fifty-four commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all fifty-three sets of declarations from that checkout,
+zero. To inspect the axioms of all fifty-four sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -971,6 +982,12 @@ zero. To inspect the axioms of all fifty-three sets of declarations from that ch
     echo "#print axioms PlaquetteFirstShift.$name"
   done
 } | lake env lean --stdin
+{ cat "$shift_audit"
+  for name in maskSum restoreLog projector recouple sharedGram countNeighbors cancelVolume determinantResponse conversion signRange
+  do
+    echo "#print axioms PlaquetteShiftAudit.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -1103,6 +1120,8 @@ The fifty-second checks the mean bound identity, feedback, signs,
 the rectangle surplus, slopes, passage and finite comparisons.
 The fifty-third checks the cut identities, Gram factors, cancellation,
 derivative factor, denominator subtraction and final sign transfer.
+The fifty-fourth checks mass and log terms, projections, path counts,
+cancellation, response and scalar bounds.
 Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 

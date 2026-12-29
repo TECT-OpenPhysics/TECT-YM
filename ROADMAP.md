@@ -108,8 +108,9 @@ The [fixed-coupling audit](notes/fixed-audit.md) recovers this
 result and separates each remaining grid point quantitatively.
 The [first correction](notes/first-shift.md) determines its
 positive departure from the limiting value after normalization.
-Independent review of the fourth-order shared-link coefficient
-remains open. An all-orders closed formula, the largest admissible
+The [symmetric transfer audit](notes/shift-audit.md)
+checks the fourth-order shared-link coefficient by a second route.
+External review remains open. An all-orders closed formula, the largest admissible
 region, external review,
 relativistic interpretation and continuum scaling remain open.
 

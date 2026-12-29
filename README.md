@@ -585,6 +585,15 @@ spherical moments, rational intervals and the error budget.
 The analytic derivation uses the prior Wilson graph and infimum
 theorem and awaits independent review.
 
+The [symmetric transfer audit](notes/shift-audit.md) recovers
+the coefficient and narrows the interval for the difference
+to $(0.591\beta/\alpha,2.96\beta/\alpha)$. Its
+[finite checks](checks/shift_audit.py) sum the exponential
+cut masks, differentiate a determinant and enclose a series
+with Bernstein coefficients. This internal calculation shares
+the analytic graph, spatial row bound and infimum inputs.
+External review remains open.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -603,7 +612,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all fifty-five scripts.
+for all fifty-six scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -661,6 +670,7 @@ python -B checks/all_audit.py
 python -B checks/fixed_infimum.py
 python -B checks/fixed_audit.py
 python -B checks/first_shift.py
+python -B checks/shift_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -731,7 +741,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   The endpoint audit adds seven scalar results and the common plane
   and its audit each add nine. The strip, its audit and the full
   comparison each add nine scalar checks. The cubic audit adds eleven.
-  The fixed-coupling result, its audit and the first correction each add ten.
+  The fixed-coupling result, the first correction and their two audits each add ten.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

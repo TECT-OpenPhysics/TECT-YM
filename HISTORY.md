@@ -344,5 +344,10 @@ saving](notes/first-shift.md) is positive and quadratic in spatial
 coupling at fixed positive temporal coupling. The sign holds
 throughout the same fixed-spacing box.
 
+**30 December, symmetric transfer.** The [mass-form audit](notes/shift-audit.md)
+independently checks the first correction with the target known.
+A two-copy Haar projection recovers the common-link channels.
+A rational series enclosure gives stronger bounds on the same box.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
