@@ -354,5 +354,10 @@ retains the full shared-link and cube terms. The sharp limiting
 saving depends on the ratio even in the small wedge. At equal
 couplings the limiting origin derivative and infimum differ.
 
+**30 December, joint limit audit.** A [symmetric calculation](notes/ray-audit.md)
+recovers the two motion terms and the origin limit. The divided
+comparison converges uniformly for each positive finite limiting
+ratio. The limiting infimum is positive precisely below ratio one.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

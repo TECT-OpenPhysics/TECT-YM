@@ -602,7 +602,17 @@ Outside it, a variational formula gives zero for the limiting
 infimum when $r\ge1$. Its closed form for all intermediate ratios
 remains open. The [finite checks](checks/coupling_ray.py)
 test the matrix derivative and scalar bounds. The graph estimates
-are shared analytic inputs. Independent review remains open.
+are shared analytic inputs.
+
+The [joint limit audit](notes/ray-audit.md) recovers the origin
+formula and gives uniform convergence of the normalized comparison
+for each fixed limiting ratio. The limiting infimum is strictly
+positive for $0<r<1$. For $r\ge1$ a sequence approaches zero
+exactly when the angles approach $(0,\pi,\pi)$ modulo periods.
+A zero limit does not determine the sign at positive coupling.
+The [finite checks](checks/ray_audit.py) include seam lifts,
+cube contractions and 480 reference comparisons. The analytic
+inputs and new estimates remain subject to external review.
 
 ## Explore the earlier work
 
@@ -622,7 +632,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all fifty-seven scripts.
+for all fifty-eight scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -682,6 +692,7 @@ python -B checks/fixed_audit.py
 python -B checks/first_shift.py
 python -B checks/shift_audit.py
 python -B checks/coupling_ray.py
+python -B checks/ray_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -753,7 +764,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   and its audit each add nine. The strip, its audit and the full
   comparison each add nine scalar checks. The cubic audit adds eleven.
   The fixed-coupling result, the first correction and their two audits each add ten.
-  The joint coupling limit adds ten scalar implications.
+  The joint coupling limit and its audit each add ten scalar implications.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

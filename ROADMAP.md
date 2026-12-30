@@ -112,8 +112,9 @@ The [symmetric transfer audit](notes/shift-audit.md)
 checks the fourth-order shared-link coefficient by a second route.
 The [ray limit](notes/coupling-ray.md) identifies the dependence on
 the coupling ratio. Outside the small wedge the limiting infimum
-can differ from the origin value. Its full evaluation and an
-independent check of the limit are open.
+can differ from the origin value. The [internal audit](notes/ray-audit.md)
+classifies its sign and the zero set. Its exact magnitude for all
+intermediate ratios remains open.
 An all-orders closed formula, the largest admissible
 region, external review,
 relativistic interpretation and continuum scaling remain open.
