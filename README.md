@@ -647,8 +647,13 @@ on each even grid of side at least six. It uses a principal
 minor at the double top and uniform convergence away from two
 contacts. The [finite tests](checks/switch_global.py) check the
 local margins and the limiting plane. The global cutoff is not
-numerically specified. Odd-grid optimization, detuning and
-independent review of this result and its inputs remain open.
+numerically specified. A [second internal derivation](notes/optimum-check.md)
+uses a Schur complement to keep both transverse states. Per unit
+of total transverse departure in squared half-angle coordinates,
+the smallest leading cost occurs for a one-axis departure.
+The [exact checks](checks/optimum_check.py) cover local slopes,
+the limiting plane and finite phase controls. Odd-grid optimization,
+detuning and external review of this result and its inputs remain open.
 
 ## Explore the earlier work
 
@@ -668,7 +673,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all sixty-three scripts.
+for all sixty-four scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -734,6 +739,7 @@ python -B checks/optimum_audit.py
 python -B checks/switch_shift.py
 python -B checks/switch_audit.py
 python -B checks/switch_global.py
+python -B checks/optimum_check.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -806,7 +812,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   comparison each add nine scalar checks. The cubic audit adds eleven.
   The fixed-coupling result, the first correction and their two audits each add ten.
   The joint coupling limit, its audit, the sharp limiting comparison,
-  its determinant audit, the first finite split, the two-row audit and the global comparison each add ten scalar implications.
+  its determinant audit, the first finite split, the two-row audit,
+  the global comparison and its Schur audit each add ten scalar implications.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

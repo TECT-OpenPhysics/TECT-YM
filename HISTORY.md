@@ -382,5 +382,9 @@ the uniform lower bound on the difference to $1.3464198t^2$.
 excludes displaced minimizers at the exact limiting ratio for
 sufficiently small positive couplings. The cutoff is existential.
 
+**30 December, global comparison audit.** The [Schur calculation](notes/optimum-check.md)
+recovers both contact estimates and identifies the smallest leading
+cost of departing from the double seam on the exact ray.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

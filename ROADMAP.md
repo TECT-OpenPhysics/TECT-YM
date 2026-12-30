@@ -123,7 +123,9 @@ classification near the switch remains open. The [disk calculation](notes/switch
 confirms the first split internally with smaller error allowances.
 The [global argument](notes/switch-global.md) selects the exact seam
 at sufficiently small fixed positive coupling on the limiting ray.
-It leaves the detuned transition, odd grids and external review open.
+The [Schur audit](notes/optimum-check.md) confirms the comparison
+internally and resolves the directional slopes. The detuned
+transition and odd-grid optimizer remain open.
 An all-orders closed formula, the largest admissible
 region, external review,
 relativistic interpretation and continuum scaling remain open.
