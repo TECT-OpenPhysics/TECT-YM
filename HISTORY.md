@@ -369,5 +369,10 @@ checks both candidates and the full equality set. A separate
 rational partition gives an explicit penalty for nonzero common
 angles. The analytic uniform convergence estimate is shared.
 
+**30 December, first finite split.** The [exact switch calculation](notes/switch-shift.md)
+gives a strictly smaller normalized saving at the double seam than at
+the thermodynamic origin for small positive couplings on the exact
+limiting ray. The error is uniform over even seam volumes.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

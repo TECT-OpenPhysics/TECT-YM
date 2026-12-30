@@ -630,6 +630,15 @@ $1+\sin^2(x/2)/48$ for common angle $x$. This is an internal
 computer-assisted argument with a shared uniform convergence input.
 The penalty constant is not asserted sharp.
 
+On the exact ray $s/t=\sqrt{(\sqrt{73}-2)/9}$, the [first finite split](notes/switch-shift.md)
+puts the normalized double seam more than $1.345t^2$ below the
+thermodynamic origin derivative for $0<s\le2^{-62}$. This holds
+on even periods at least six and in infinite volume. The
+[checks](checks/switch_shift.py) cover the cut slopes, exact field
+arithmetic and error budget. The shared analytic inputs and the
+new calculation await independent review. Global optimality of
+the seam at positive couplings remains open.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -648,7 +657,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all sixty scripts.
+for all sixty-one scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -711,6 +720,7 @@ python -B checks/coupling_ray.py
 python -B checks/ray_audit.py
 python -B checks/ray_optimum.py
 python -B checks/optimum_audit.py
+python -B checks/switch_shift.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -782,8 +792,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   and its audit each add nine. The strip, its audit and the full
   comparison each add nine scalar checks. The cubic audit adds eleven.
   The fixed-coupling result, the first correction and their two audits each add ten.
-  The joint coupling limit, its audit, the sharp limiting comparison and
-  its determinant audit each add ten scalar implications.
+  The joint coupling limit, its audit, the sharp limiting comparison,
+  its determinant audit and the first finite split each add ten scalar implications.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

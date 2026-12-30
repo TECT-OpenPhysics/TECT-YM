@@ -117,7 +117,9 @@ classifies its sign and the zero set. The [sharp comparison](notes/ray-optimum.m
 evaluates the infimum for all ratios between zero and one.
 The [determinant audit](notes/optimum-audit.md)
 checks the conclusion by a second covering proof and bounds
-the excess at nonzero common angle. External review is open.
+the excess at nonzero common angle. The [finite split](notes/switch-shift.md)
+resolves the tie on its exact ray. A global finite-coupling
+classification near the switch and independent review remain open.
 An all-orders closed formula, the largest admissible
 region, external review,
 relativistic interpretation and continuum scaling remain open.
