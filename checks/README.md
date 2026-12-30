@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all fifty-six commands. They were tested with
+From the repository root, run all fifty-seven commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -63,6 +63,7 @@ python -B checks/fixed_infimum.py
 python -B checks/fixed_audit.py
 python -B checks/first_shift.py
 python -B checks/shift_audit.py
+python -B checks/coupling_ray.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -482,6 +483,11 @@ The initial incidence bins missed disjoint pairs with three or
 four common neighbors. The script checks all 144 two-step paths
 from one face on periods 6, 7 and 9. Run with assertions enabled.
 
+The fifty-seventh script checks the [joint limit](../notes/coupling-ray.md).
+Compare the three-state determinant and complementary projection.
+Expect seven Bessel enclosures, five positive ratios and different
+origin and corner tests at equal couplings. Run with assertions enabled.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -536,8 +542,9 @@ from one face on periods 6, 7 and 9. Run with assertions enabled.
 [PlaquetteAllAudit](PlaquetteAllAudit.lean),
 [PlaquetteFixedInfimum](PlaquetteFixedInfimum.lean),
 [PlaquetteFixedAudit](PlaquetteFixedAudit.lean),
-[PlaquetteFirstShift](PlaquetteFirstShift.lean) and
-[PlaquetteShiftAudit](PlaquetteShiftAudit.lean) import Mathlib only. The
+[PlaquetteFirstShift](PlaquetteFirstShift.lean),
+[PlaquetteShiftAudit](PlaquetteShiftAudit.lean) and
+[PlaquetteCouplingRay](PlaquetteCouplingRay.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -599,6 +606,7 @@ fixed_infimum="$PWD/checks/PlaquetteFixedInfimum.lean"
 fixed_audit="$PWD/checks/PlaquetteFixedAudit.lean"
 first_shift="$PWD/checks/PlaquetteFirstShift.lean"
 shift_audit="$PWD/checks/PlaquetteShiftAudit.lean"
+coupling_ray="$PWD/checks/PlaquetteCouplingRay.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -657,11 +665,12 @@ lake env lean "$fixed_infimum"
 lake env lean "$fixed_audit"
 lake env lean "$first_shift"
 lake env lean "$shift_audit"
+lake env lean "$coupling_ray"
 ```
 
-With a prepared checkout, use the final fifty-four commands with
+With a prepared checkout, use the final fifty-five commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all fifty-four sets of declarations from that checkout,
+zero. To inspect the axioms of all fifty-five sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -988,6 +997,12 @@ zero. To inspect the axioms of all fifty-four sets of declarations from that che
     echo "#print axioms PlaquetteShiftAudit.$name"
   done
 } | lake env lean --stdin
+{ cat "$coupling_ray"
+  for name in normalize shareError mixedRoot mixing angle rayValue shift truncation compareRays corner
+  do
+    echo "#print axioms PlaquetteCouplingRay.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -1122,6 +1137,8 @@ The fifty-third checks the cut identities, Gram factors, cancellation,
 derivative factor, denominator subtraction and final sign transfer.
 The fifty-fourth checks mass and log terms, projections, path counts,
 cancellation, response and scalar bounds.
+The fifty-fifth checks normalization, the two mixed derivatives,
+angle conversion, ratio dependence and the corner comparison.
 Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 

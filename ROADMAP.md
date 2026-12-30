@@ -110,7 +110,11 @@ The [first correction](notes/first-shift.md) determines its
 positive departure from the limiting value after normalization.
 The [symmetric transfer audit](notes/shift-audit.md)
 checks the fourth-order shared-link coefficient by a second route.
-External review remains open. An all-orders closed formula, the largest admissible
+The [ray limit](notes/coupling-ray.md) identifies the dependence on
+the coupling ratio. Outside the small wedge the limiting infimum
+can differ from the origin value. Its full evaluation and an
+independent check of the limit are open.
+An all-orders closed formula, the largest admissible
 region, external review,
 relativistic interpretation and continuum scaling remain open.
 

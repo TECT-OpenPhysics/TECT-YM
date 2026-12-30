@@ -349,5 +349,10 @@ independently checks the first correction with the target known.
 A two-copy Haar projection recovers the common-link channels.
 A rational series enclosure gives stronger bounds on the same box.
 
+**30 December, joint coupling limit.** The [ray calculation](notes/coupling-ray.md)
+retains the full shared-link and cube terms. The sharp limiting
+saving depends on the ratio even in the small wedge. At equal
+couplings the limiting origin derivative and infimum differ.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

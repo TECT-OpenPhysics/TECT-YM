@@ -594,6 +594,16 @@ with Bernstein coefficients. This internal calculation shares
 the analytic graph, spatial row bound and infimum inputs.
 External review remains open.
 
+The [joint coupling limit](notes/coupling-ray.md) keeps both
+leading matrix terms as $s,t$ tend to zero with $s/t\to r>0$.
+The origin quantity tends to $(16/27)(1+3r^2)/(1+r^2)^2$.
+In the wedge $s\le10^{-10}t$ this gives the limiting infimum.
+Outside it, a variational formula gives zero for the limiting
+infimum when $r\ge1$. Its closed form for all intermediate ratios
+remains open. The [finite checks](checks/coupling_ray.py)
+test the matrix derivative and scalar bounds. The graph estimates
+are shared analytic inputs. Independent review remains open.
+
 ## Explore the earlier work
 
 | Question | Reading |
@@ -612,7 +622,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all fifty-six scripts.
+for all fifty-seven scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -671,6 +681,7 @@ python -B checks/fixed_infimum.py
 python -B checks/fixed_audit.py
 python -B checks/first_shift.py
 python -B checks/shift_audit.py
+python -B checks/coupling_ray.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -742,6 +753,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   and its audit each add nine. The strip, its audit and the full
   comparison each add nine scalar checks. The cubic audit adds eleven.
   The fixed-coupling result, the first correction and their two audits each add ten.
+  The joint coupling limit adds ten scalar implications.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the
