@@ -639,9 +639,16 @@ arithmetic and error budget. A [second internal derivation](notes/switch-audit.m
 uses the six-link projection and a full determinant. It recovers both
 slopes and improves the lower bound to $1.3464198t^2$. The
 [new checks](checks/switch_audit.py) cover disk counts, the cubic
-and the separate error allowances. External review of the analytic
-inputs and the split remains open, as does global optimality of the
-seam at positive couplings.
+and the separate error allowances. The [global comparison](notes/switch-global.md)
+then shows that $(0,\pi,\pi)$ uniquely minimizes the normalized
+saving at each sufficiently small positive coupling on this exact
+ray. This holds on the thermodynamic momentum torus and separately
+on each even grid of side at least six. It uses a principal
+minor at the double top and uniform convergence away from two
+contacts. The [finite tests](checks/switch_global.py) check the
+local margins and the limiting plane. The global cutoff is not
+numerically specified. Odd-grid optimization, detuning and
+independent review of this result and its inputs remain open.
 
 ## Explore the earlier work
 
@@ -661,7 +668,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all sixty-two scripts.
+for all sixty-three scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -726,6 +733,7 @@ python -B checks/ray_optimum.py
 python -B checks/optimum_audit.py
 python -B checks/switch_shift.py
 python -B checks/switch_audit.py
+python -B checks/switch_global.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -798,7 +806,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   comparison each add nine scalar checks. The cubic audit adds eleven.
   The fixed-coupling result, the first correction and their two audits each add ten.
   The joint coupling limit, its audit, the sharp limiting comparison,
-  its determinant audit, the first finite split and the two-row audit each add ten scalar implications.
+  its determinant audit, the first finite split, the two-row audit and the global comparison each add ten scalar implications.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

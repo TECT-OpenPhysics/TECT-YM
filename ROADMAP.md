@@ -121,7 +121,9 @@ the excess at nonzero common angle. The [finite split](notes/switch-shift.md)
 resolves the tie on its exact ray. A global finite-coupling
 classification near the switch remains open. The [disk calculation](notes/switch-audit.md)
 confirms the first split internally with smaller error allowances.
-External review is open.
+The [global argument](notes/switch-global.md) selects the exact seam
+at sufficiently small fixed positive coupling on the limiting ray.
+It leaves the detuned transition, odd grids and external review open.
 An all-orders closed formula, the largest admissible
 region, external review,
 relativistic interpretation and continuum scaling remain open.

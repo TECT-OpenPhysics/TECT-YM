@@ -378,5 +378,9 @@ limiting ray. The error is uniform over even seam volumes.
 recovers both signed shifts. Counting supports separately strengthens
 the uniform lower bound on the difference to $1.3464198t^2$.
 
+**30 December, positive-coupling optimum.** The [global comparison](notes/switch-global.md)
+excludes displaced minimizers at the exact limiting ratio for
+sufficiently small positive couplings. The cutoff is existential.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

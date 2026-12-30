@@ -133,7 +133,9 @@ The [determinant audit](notes/optimum-audit.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/30228272354ba50eac208604c5c22977e3b30d9e).
 The [finite split](notes/switch-shift.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/0f5d655f6cd33f0f0f06ada8f82dc6265ba4b785).
-For the [two-row audit](notes/switch-audit.md), cite the full commit hash of
+The [two-row audit](notes/switch-audit.md) has a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/ad50583b276b42e62d772749ab76342f7c29c578).
+For the [global comparison](notes/switch-global.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)
