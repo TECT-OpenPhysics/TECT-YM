@@ -374,5 +374,9 @@ gives a strictly smaller normalized saving at the double seam than at
 the thermodynamic origin for small positive couplings on the exact
 limiting ray. The error is uniform over even seam volumes.
 
+**30 December, disk and determinant audit.** The [two-row calculation](notes/switch-audit.md)
+recovers both signed shifts. Counting supports separately strengthens
+the uniform lower bound on the difference to $1.3464198t^2$.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

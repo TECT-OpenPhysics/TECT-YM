@@ -635,9 +635,13 @@ puts the normalized double seam more than $1.345t^2$ below the
 thermodynamic origin derivative for $0<s\le2^{-62}$. This holds
 on even periods at least six and in infinite volume. The
 [checks](checks/switch_shift.py) cover the cut slopes, exact field
-arithmetic and error budget. The shared analytic inputs and the
-new calculation await independent review. Global optimality of
-the seam at positive couplings remains open.
+arithmetic and error budget. A [second internal derivation](notes/switch-audit.md)
+uses the six-link projection and a full determinant. It recovers both
+slopes and improves the lower bound to $1.3464198t^2$. The
+[new checks](checks/switch_audit.py) cover disk counts, the cubic
+and the separate error allowances. External review of the analytic
+inputs and the split remains open, as does global optimality of the
+seam at positive couplings.
 
 ## Explore the earlier work
 
@@ -657,7 +661,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all sixty-one scripts.
+for all sixty-two scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -721,6 +725,7 @@ python -B checks/ray_audit.py
 python -B checks/ray_optimum.py
 python -B checks/optimum_audit.py
 python -B checks/switch_shift.py
+python -B checks/switch_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -793,7 +798,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   comparison each add nine scalar checks. The cubic audit adds eleven.
   The fixed-coupling result, the first correction and their two audits each add ten.
   The joint coupling limit, its audit, the sharp limiting comparison,
-  its determinant audit and the first finite split each add ten scalar implications.
+  its determinant audit, the first finite split and the two-row audit each add ten scalar implications.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

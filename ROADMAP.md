@@ -119,7 +119,9 @@ The [determinant audit](notes/optimum-audit.md)
 checks the conclusion by a second covering proof and bounds
 the excess at nonzero common angle. The [finite split](notes/switch-shift.md)
 resolves the tie on its exact ray. A global finite-coupling
-classification near the switch and independent review remain open.
+classification near the switch remains open. The [disk calculation](notes/switch-audit.md)
+confirms the first split internally with smaller error allowances.
+External review is open.
 An all-orders closed formula, the largest admissible
 region, external review,
 relativistic interpretation and continuum scaling remain open.
