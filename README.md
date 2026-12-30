@@ -599,8 +599,7 @@ leading matrix terms as $s,t$ tend to zero with $s/t\to r>0$.
 The origin quantity tends to $(16/27)(1+3r^2)/(1+r^2)^2$.
 In the wedge $s\le10^{-10}t$ this gives the limiting infimum.
 Outside it, a variational formula gives zero for the limiting
-infimum when $r\ge1$. Its closed form for all intermediate ratios
-remains open. The [finite checks](checks/coupling_ray.py)
+infimum when $r\ge1$. The [finite checks](checks/coupling_ray.py)
 test the matrix derivative and scalar bounds. The graph estimates
 are shared analytic inputs.
 
@@ -613,6 +612,16 @@ A zero limit does not determine the sign at positive coupling.
 The [finite checks](checks/ray_audit.py) include seam lifts,
 cube contractions and 480 reference comparisons. The analytic
 inputs and new estimates remain subject to external review.
+
+The [sharp limiting comparison](notes/ray-optimum.md) gives
+the lesser of $16(1+3r^2)/(27(1+r^2)^2)$ and $4(1-r^2)/(1+r^2)$
+throughout $0<r<1$. The extended origin and $(0,\pi,\pi)$ exchange
+optimality at $\sqrt{(\sqrt{73}-2)/9}$. The [rational checker](checks/ray_optimum.py)
+covers the continuous domain after the analytic reduction. The
+reduction, implementation and inherited convergence estimates await
+independent review. The formula concerns a joint limit at fixed
+spacings. Exact optimality at fixed positive couplings near the
+switch remains open.
 
 ## Explore the earlier work
 
@@ -632,7 +641,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all fifty-eight scripts.
+for all fifty-nine scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -693,6 +702,7 @@ python -B checks/first_shift.py
 python -B checks/shift_audit.py
 python -B checks/coupling_ray.py
 python -B checks/ray_audit.py
+python -B checks/ray_optimum.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -764,7 +774,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   and its audit each add nine. The strip, its audit and the full
   comparison each add nine scalar checks. The cubic audit adds eleven.
   The fixed-coupling result, the first correction and their two audits each add ten.
-  The joint coupling limit and its audit each add ten scalar implications.
+  The joint coupling limit, its audit and the sharp limiting comparison
+  each add ten scalar implications.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

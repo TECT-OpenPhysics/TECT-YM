@@ -113,8 +113,9 @@ checks the fourth-order shared-link coefficient by a second route.
 The [ray limit](notes/coupling-ray.md) identifies the dependence on
 the coupling ratio. Outside the small wedge the limiting infimum
 can differ from the origin value. The [internal audit](notes/ray-audit.md)
-classifies its sign and the zero set. Its exact magnitude for all
-intermediate ratios remains open.
+classifies its sign and the zero set. The [sharp comparison](notes/ray-optimum.md)
+evaluates the infimum for all ratios between zero and one.
+Independent verification of this covering argument is open.
 An all-orders closed formula, the largest admissible
 region, external review,
 relativistic interpretation and continuum scaling remain open.

@@ -359,5 +359,10 @@ recovers the two motion terms and the origin limit. The divided
 comparison converges uniformly for each positive finite limiting
 ratio. The limiting infimum is positive precisely below ratio one.
 
+**30 December, sharp limiting comparison.** The [two-candidate proof](notes/ray-optimum.md)
+evaluates the limiting infimum throughout $0<r<1$. It gives the
+switching ratio, excludes other ties and characterizes optimal
+sequences using a rational covering calculation.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

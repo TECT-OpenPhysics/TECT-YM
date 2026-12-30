@@ -125,7 +125,9 @@ The [symmetric audit](notes/shift-audit.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/ab1e64040a9d333fa5f28c002afceea1c023233a).
 The [joint coupling limit](notes/coupling-ray.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/abc0cbe94cd2011dccbc2720e155cb5927a89e2f).
-For the [joint limit audit](notes/ray-audit.md), cite the full commit hash of
+The [joint limit audit](notes/ray-audit.md) has a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/532fc1b48d08e0313b22d503c9ea6e86ff6469c8).
+For the [sharp comparison](notes/ray-optimum.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)
