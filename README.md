@@ -619,9 +619,16 @@ throughout $0<r<1$. The extended origin and $(0,\pi,\pi)$ exchange
 optimality at $\sqrt{(\sqrt{73}-2)/9}$. The [rational checker](checks/ray_optimum.py)
 covers the continuous domain after the analytic reduction. The
 reduction, implementation and inherited convergence estimates await
-independent review. The formula concerns a joint limit at fixed
+external review. The formula concerns a joint limit at fixed
 spacings. Exact optimality at fixed positive couplings near the
 switch remains open.
+
+The [determinant audit](notes/optimum-audit.md) recovers this
+switch and all ties with a [second implementation](checks/optimum_audit.py).
+The limiting comparison is at least its minimum times
+$1+\sin^2(x/2)/48$ for common angle $x$. This is an internal
+computer-assisted argument with a shared uniform convergence input.
+The penalty constant is not asserted sharp.
 
 ## Explore the earlier work
 
@@ -641,7 +648,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all fifty-nine scripts.
+for all sixty scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -703,6 +710,7 @@ python -B checks/shift_audit.py
 python -B checks/coupling_ray.py
 python -B checks/ray_audit.py
 python -B checks/ray_optimum.py
+python -B checks/optimum_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -774,8 +782,8 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   and its audit each add nine. The strip, its audit and the full
   comparison each add nine scalar checks. The cubic audit adds eleven.
   The fixed-coupling result, the first correction and their two audits each add ten.
-  The joint coupling limit, its audit and the sharp limiting comparison
-  each add ten scalar implications.
+  The joint coupling limit, its audit, the sharp limiting comparison and
+  its determinant audit each add ten scalar implications.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

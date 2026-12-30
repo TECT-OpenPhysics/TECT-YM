@@ -364,5 +364,10 @@ evaluates the limiting infimum throughout $0<r<1$. It gives the
 switching ratio, excludes other ties and characterizes optimal
 sequences using a rational covering calculation.
 
+**30 December, determinant audit.** The [second proof](notes/optimum-audit.md)
+checks both candidates and the full equality set. A separate
+rational partition gives an explicit penalty for nonzero common
+angles. The analytic uniform convergence estimate is shared.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

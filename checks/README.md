@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all fifty-nine commands. They were tested with
+From the repository root, run all sixty commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -66,6 +66,7 @@ python -B checks/shift_audit.py
 python -B checks/coupling_ray.py
 python -B checks/ray_audit.py
 python -B checks/ray_optimum.py
+python -B checks/optimum_audit.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -502,6 +503,12 @@ Run with assertions enabled. The interval proof covers the stated scalar
 inequality. Its connection to the Wilson operator requires the analytic
 argument in the note and the preceding joint limit audit.
 
+The sixtieth script checks the [determinant audit](../notes/optimum-audit.md).
+Expect 180 cubic identity tests, 16 slope intervals and 32,695 leaves.
+It uses a new partition and finite differences. Run with assertions
+enabled. The algebraic reduction and the Wilson convergence estimate
+require separate review.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -559,8 +566,9 @@ argument in the note and the preceding joint limit audit.
 [PlaquetteFirstShift](PlaquetteFirstShift.lean),
 [PlaquetteShiftAudit](PlaquetteShiftAudit.lean),
 [PlaquetteCouplingRay](PlaquetteCouplingRay.lean),
-[PlaquetteRayAudit](PlaquetteRayAudit.lean) and
-[PlaquetteRayOptimum](PlaquetteRayOptimum.lean) import Mathlib only. The
+[PlaquetteRayAudit](PlaquetteRayAudit.lean),
+[PlaquetteRayOptimum](PlaquetteRayOptimum.lean) and
+[PlaquetteOptimumAudit](PlaquetteOptimumAudit.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -625,6 +633,7 @@ shift_audit="$PWD/checks/PlaquetteShiftAudit.lean"
 coupling_ray="$PWD/checks/PlaquetteCouplingRay.lean"
 ray_audit="$PWD/checks/PlaquetteRayAudit.lean"
 ray_optimum="$PWD/checks/PlaquetteRayOptimum.lean"
+optimum_audit="$PWD/checks/PlaquetteOptimumAudit.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -686,11 +695,12 @@ lake env lean "$shift_audit"
 lake env lean "$coupling_ray"
 lake env lean "$ray_audit"
 lake env lean "$ray_optimum"
+lake env lean "$optimum_audit"
 ```
 
-With a prepared checkout, use the final fifty-seven commands with
+With a prepared checkout, use the final fifty-eight commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all fifty-seven sets of declarations from that checkout,
+zero. To inspect the axioms of all fifty-eight sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -1035,6 +1045,12 @@ zero. To inspect the axioms of all fifty-seven sets of declarations from that ch
     echo "#print axioms PlaquetteRayOptimum.$name"
   done
 } | lake env lean --stdin
+{ cat "$optimum_audit"
+  for name in cubic edgeLow edgeHigh margin slack factor difference product strong switch
+  do
+    echo "#print axioms PlaquetteOptimumAudit.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -1175,6 +1191,8 @@ The fifty-sixth checks the symmetric weight and cancellation, cube
 factor, quadratic restrictions, loss inequalities and corner value.
 The fifty-seventh checks the switch, square bound, contact identity,
 inversion, slack and edge estimates of the sharp comparison.
+The fifty-eighth checks the cubic, two edge tests, margin, slack,
+finite differences and switch in the determinant audit.
 Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 

@@ -115,7 +115,9 @@ the coupling ratio. Outside the small wedge the limiting infimum
 can differ from the origin value. The [internal audit](notes/ray-audit.md)
 classifies its sign and the zero set. The [sharp comparison](notes/ray-optimum.md)
 evaluates the infimum for all ratios between zero and one.
-Independent verification of this covering argument is open.
+The [determinant audit](notes/optimum-audit.md)
+checks the conclusion by a second covering proof and bounds
+the excess at nonzero common angle. External review is open.
 An all-orders closed formula, the largest admissible
 region, external review,
 relativistic interpretation and continuum scaling remain open.
