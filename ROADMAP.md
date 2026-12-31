@@ -125,8 +125,10 @@ at sufficiently small fixed positive coupling on the limiting ray.
 The [Schur audit](notes/optimum-check.md) confirms the comparison
 internally and resolves the directional slopes. The [moving switch](notes/switch-curve.md)
 gives the first change in the ratio and the global thermodynamic
-classification near the limiting tie. Individual finite-grid
-switches and the numerical global cutoff remain open.
+classification near the limiting tie. The [contact audit](notes/curve-audit.md)
+checks the crossing and quantifies the corner in the optimized
+value. Individual finite-grid switches and the numerical
+global cutoff remain open.
 An all-orders closed formula, the largest admissible
 region, external review,
 relativistic interpretation and continuum scaling remain open.

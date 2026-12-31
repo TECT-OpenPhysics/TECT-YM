@@ -660,8 +660,14 @@ unattained infimum below this curve. The seam is the unique
 minimizer at and above it, with an equal origin limit at the switch.
 The explicit bound $0<t\le2^{-62}$ concerns the two values only.
 The global cutoff is existential. The [finite checks](checks/switch_curve.py)
-cover coefficient arithmetic and error budgets. Finite-grid switching,
-independent review and continuum scaling remain open.
+cover coefficient arithmetic and error budgets. The [contact audit](notes/curve-audit.md)
+recovers the crossing by separate normalized heights. For the two
+values the ratio remainder is at most $2^{90}t^4$. In the global
+regime the left slope minus the right slope of the infimum in $s/t$
+is between 4.3 and 4.4 at the switch. The [exact checks](checks/curve_audit.py)
+test these coefficients and allowances. This is an internal audit
+with shared analytic inputs. Finite-grid switching, external review
+and continuum scaling remain open.
 
 ## Explore the earlier work
 
@@ -681,7 +687,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all sixty-five scripts.
+for all sixty-six scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -749,6 +755,7 @@ python -B checks/switch_audit.py
 python -B checks/switch_global.py
 python -B checks/optimum_check.py
 python -B checks/switch_curve.py
+python -B checks/curve_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -822,7 +829,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   The fixed-coupling result, the first correction and their two audits each add ten.
   The joint coupling limit, its audit, the sharp limiting comparison,
   its determinant audit, the first finite split, the two-row audit,
-  the global comparison, its Schur audit and the moving switch each add ten scalar implications.
+  the global comparison, its Schur audit, the moving switch and the direct contact audit each add ten scalar implications.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

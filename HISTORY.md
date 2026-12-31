@@ -391,5 +391,9 @@ moves below the limiting ratio. The two contact values cross once
 in the stated window. At sufficiently small positive coupling they
 give the full thermodynamic infimum.
 
+**31 December, a check of the switch.** The [contact audit](notes/curve-audit.md)
+derives the two heights separately, bounds the slope jump and
+reduces the error allowance for the switch by a factor of sixteen.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
