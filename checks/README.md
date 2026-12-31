@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all sixty-four commands. They were tested with
+From the repository root, run all sixty-five commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -71,6 +71,7 @@ python -B checks/switch_shift.py
 python -B checks/switch_audit.py
 python -B checks/switch_global.py
 python -B checks/optimum_check.py
+python -B checks/switch_curve.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -538,6 +539,12 @@ Keep assertions enabled. Expect 1,176 phase cases with 76 ties,
 near 15.815 and 18.131 at the one-axis and balanced endpoints.
 The infinite-dimensional analytic inputs require separate review.
 
+The sixty-fifth script checks the [switch curve](../notes/switch-curve.md).
+Use assertions. Expect the downward ratio coefficient between
+0.3100857858945 and 0.3100857858946, the squared-ratio coefficient
+near 0.52882548 and error powers 98 and 94. These are finite checks
+of the displayed budgets and do not establish the global cutoff.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -600,8 +607,9 @@ The infinite-dimensional analytic inputs require separate review.
 [PlaquetteOptimumAudit](PlaquetteOptimumAudit.lean),
 [PlaquetteSwitchShift](PlaquetteSwitchShift.lean),
 [PlaquetteSwitchAudit](PlaquetteSwitchAudit.lean),
-[PlaquetteSwitchGlobal](PlaquetteSwitchGlobal.lean) and
-[PlaquetteOptimumCheck](PlaquetteOptimumCheck.lean) import Mathlib only. The
+[PlaquetteSwitchGlobal](PlaquetteSwitchGlobal.lean),
+[PlaquetteOptimumCheck](PlaquetteOptimumCheck.lean) and
+[PlaquetteSwitchCurve](PlaquetteSwitchCurve.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -671,6 +679,7 @@ switch_shift="$PWD/checks/PlaquetteSwitchShift.lean"
 switch_audit="$PWD/checks/PlaquetteSwitchAudit.lean"
 switch_global="$PWD/checks/PlaquetteSwitchGlobal.lean"
 optimum_check="$PWD/checks/PlaquetteOptimumCheck.lean"
+switch_curve="$PWD/checks/PlaquetteSwitchCurve.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -737,11 +746,12 @@ lake env lean "$switch_shift"
 lake env lean "$switch_audit"
 lake env lean "$switch_global"
 lake env lean "$optimum_check"
+lake env lean "$switch_curve"
 ```
 
-With a prepared checkout, use the final sixty-two commands with
+With a prepared checkout, use the final sixty-three commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all sixty-two sets of declarations from that checkout,
+zero. To inspect the axioms of all sixty-three sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -1116,6 +1126,12 @@ zero. To inspect the axioms of all sixty-two sets of declarations from that chec
     echo "#print axioms PlaquetteOptimumCheck.$name"
   done
 } | lake env lean --stdin
+{ cat "$switch_curve"
+  for name in incidence numerator polynomial tie correction slope shift residual convert selection
+  do
+    echo "#print axioms PlaquetteSwitchCurve.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -1266,6 +1282,8 @@ The sixty-first checks local slopes, a trial below the larger root,
 the bracket gain and the normalized lower bound under scalar hypotheses.
 The sixty-second checks identities for the slopes, Schur reduction,
 direction bounds and scalar comparisons.
+The sixty-third checks the retained polynomial, the radical and
+scalar implications for the switch displacement and selection.
 Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 

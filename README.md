@@ -652,8 +652,16 @@ uses a Schur complement to keep both transverse states. Per unit
 of total transverse departure in squared half-angle coordinates,
 the smallest leading cost occurs for a one-axis departure.
 The [exact checks](checks/optimum_check.py) cover local slopes,
-the limiting plane and finite phase controls. Odd-grid optimization,
-detuning and external review of this result and its inputs remain open.
+the limiting plane and finite phase controls. The [switch curve](notes/switch-curve.md)
+resolves the thermodynamic comparison for $0.71\le (s/t)^2\le0.75$
+at sufficiently small positive $t$. The switching ratio is
+$r_c-0.3100857858945\ldots\,t^2+O(t^4)$. The origin gives an
+unattained infimum below this curve. The seam is the unique
+minimizer at and above it, with an equal origin limit at the switch.
+The explicit bound $0<t\le2^{-62}$ concerns the two values only.
+The global cutoff is existential. The [finite checks](checks/switch_curve.py)
+cover coefficient arithmetic and error budgets. Finite-grid switching,
+independent review and continuum scaling remain open.
 
 ## Explore the earlier work
 
@@ -673,7 +681,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all sixty-four scripts.
+for all sixty-five scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -740,6 +748,7 @@ python -B checks/switch_shift.py
 python -B checks/switch_audit.py
 python -B checks/switch_global.py
 python -B checks/optimum_check.py
+python -B checks/switch_curve.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
@@ -813,7 +822,7 @@ files. The [reproduction guide](checks/README.md) lists commands and versions.
   The fixed-coupling result, the first correction and their two audits each add ten.
   The joint coupling limit, its audit, the sharp limiting comparison,
   its determinant audit, the first finite split, the two-row audit,
-  the global comparison and its Schur audit each add ten scalar implications.
+  the global comparison, its Schur audit and the moving switch each add ten scalar implications.
   The analytic hypotheses remain subject
   to mathematical review.
 - **Analytic inputs** include the conditional gradient argument, the

@@ -386,5 +386,10 @@ sufficiently small positive couplings. The cutoff is existential.
 recovers both contact estimates and identifies the smallest leading
 cost of departing from the double seam on the exact ray.
 
+**31 December, a moving optimizer.** The [switch curve](notes/switch-curve.md)
+moves below the limiting ratio. The two contact values cross once
+in the stated window. At sufficiently small positive coupling they
+give the full thermodynamic infimum.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

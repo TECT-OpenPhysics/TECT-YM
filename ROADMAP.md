@@ -118,14 +118,15 @@ evaluates the infimum for all ratios between zero and one.
 The [determinant audit](notes/optimum-audit.md)
 checks the conclusion by a second covering proof and bounds
 the excess at nonzero common angle. The [finite split](notes/switch-shift.md)
-resolves the tie on its exact ray. A global finite-coupling
-classification near the switch remains open. The [disk calculation](notes/switch-audit.md)
+resolves the tie on its exact ray. The [disk calculation](notes/switch-audit.md)
 confirms the first split internally with smaller error allowances.
 The [global argument](notes/switch-global.md) selects the exact seam
 at sufficiently small fixed positive coupling on the limiting ray.
 The [Schur audit](notes/optimum-check.md) confirms the comparison
-internally and resolves the directional slopes. The detuned
-transition and odd-grid optimizer remain open.
+internally and resolves the directional slopes. The [moving switch](notes/switch-curve.md)
+gives the first change in the ratio and the global thermodynamic
+classification near the limiting tie. Individual finite-grid
+switches and the numerical global cutoff remain open.
 An all-orders closed formula, the largest admissible
 region, external review,
 relativistic interpretation and continuum scaling remain open.
