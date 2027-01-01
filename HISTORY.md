@@ -413,5 +413,10 @@ and [audit](notes/optimum-audit.md). Both limiting conclusions survive.
 loops on a periodic spatial cellulation and supplies uniform local bounds.
 A separate [finite response test](notes/finite-response.md) gives a
 conditional error for a cubic stationary correlation calculation.
+**1 January, one-face comparison.** A [finite polynomial](notes/wilson-moments.md)
+separates the Wilson half-trace law from the real part of a loop in
+the specified positive phase models. A variance bound also controls
+the mean squared change over the original Wilson time step.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

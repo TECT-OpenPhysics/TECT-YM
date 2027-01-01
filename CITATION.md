@@ -147,8 +147,10 @@ The [interim review](notes/wilson-reuse.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/093f0cea00ed85175fd8b8f5360cb103507caae5).
 [Normalization and the edge correction](notes/normalization.md) have a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/0adfec42f0e1227c344bf16de6d31d93a494b8d3).
-For the [Kelvin and cubic comparison](notes/kelvin-cells.md) and
-[finite response](notes/finite-response.md), cite the full commit hash of
+The [Kelvin and cubic comparison](notes/kelvin-cells.md) and
+[finite response](notes/finite-response.md) have a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/6ccc30f712ab986512a5ffa23234ffd6b9eacd96).
+For the [one-face moment test](notes/wilson-moments.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)

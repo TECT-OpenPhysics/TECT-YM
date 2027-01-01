@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all seventy commands. They were tested with
+From the repository root, run all seventy-one commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -77,6 +77,7 @@ python -B checks/wilson_reuse.py
 python -B checks/normalization.py
 python -B checks/finite_response.py
 python -B checks/kelvin_cells.py
+python -B checks/wilson_moments.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -573,6 +574,12 @@ three Kelvin grids. Expect mod-two Betti numbers (1,3,3,1), independent
 Haar squared increment 1/2 and mean commutator half trace 1/4.
 These outputs check finite identities. The conditional estimates and
 the operator arguments require mathematical review.
+
+The seventy-first program checks the [one-face test](../notes/wilson-moments.md)
+with exact fractions. Expect 792 Haar coefficient comparisons, 390
+tilt bounds, 56 cyclic character tests and examples of sufficient orders.
+The examples do not prove the general inequalities. There is no new
+Lean formalization for this note.
 
 ## Lean
 

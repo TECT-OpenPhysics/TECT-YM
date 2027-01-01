@@ -21,6 +21,16 @@ Keep the source theorem in its owning project. When reusing a result, cite the e
 
 ## Current results
 
+**[One-face moment test](notes/wilson-moments.md) · 1 January 2027.**
+A finite polynomial of a single face has opposite expectation bounds
+in stationary SU(2) Wilson and the specified class of Abelian phase laws.
+The test works on Kelvin and cubic spatial lattices at fixed finite
+couplings, before any comparison of time units. The [exact checks](checks/wilson_moments.py)
+cover Haar coefficients, variance bounds and cyclic sums. The general
+estimates require analytic review. The comparison uses the original
+observable and nonnegative phase couplings. It does not exclude
+different measures or establish a microscopic or continuum theory.
+
 **[Kelvin and cubic spatial cells](notes/kelvin-cells.md) · 1 January 2027.**
 Use the actual edges of a periodic tiling by truncated octahedra.
 The [program](checks/kelvin_cells.py) constructs both graphs, checks the
@@ -726,7 +736,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all seventy scripts.
+for all seventy-one scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -799,6 +809,7 @@ python -B checks/wilson_reuse.py
 python -B checks/normalization.py
 python -B checks/finite_response.py
 python -B checks/kelvin_cells.py
+python -B checks/wilson_moments.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
