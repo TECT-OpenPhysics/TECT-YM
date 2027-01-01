@@ -438,5 +438,10 @@ The [cell and gauge tests](notes/quotient-loops.md) compare isolated
 and glued cell amplitudes, identify a conditional charge ambiguity
 and give a joint weak and color commutator bound for finite gauge costs.
 
+**1 January, equal densities and loop transport.**
+The [mirror and sampling tests](notes/near-plane.md) distinguish a
+cycle reduction from an equal-density example with noncommuting
+loops. The same note checks the geometry of two adjacent cells.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

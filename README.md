@@ -22,6 +22,15 @@ Keep the source theorem in its owning project. When reusing a result, cite the e
 
 ## Current results
 
+**[Equal densities and transport](notes/near-plane.md) · 1 January 2027.**
+For fields even under three coordinate reflections the Kelvin edge
+profiles reduce to a cycle. With fewer mirrors two explicit fields
+give identical pointwise density and different square and hexagon
+commutators under the same polar rule. The [checks](checks/near_plane.py)
+also test a proposed geometric length and the limits of point sampling.
+The transport is supplied. Neither a preferred microscopic rule nor a
+physical measure follows from these examples.
+
 **[Cell symmetry and gauge probes](notes/quotient-loops.md) · 1 January 2027.**
 Identifying shared vertices and edges changes which internal
 symmetries can commute with spatial rotations. The note specifies
@@ -782,7 +791,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all seventy-five scripts.
+for all seventy-six scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -860,6 +869,7 @@ python -B checks/wilson_three_loops.py
 python -B checks/kelvin_transfer.py
 python -B checks/kelvin_audit.py
 python -B checks/quotient_loops.py
+python -B checks/near_plane.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the

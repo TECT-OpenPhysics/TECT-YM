@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all seventy-five commands. They were tested with
+From the repository root, run all seventy-six commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -82,6 +82,7 @@ python -B checks/wilson_three_loops.py
 python -B checks/kelvin_transfer.py
 python -B checks/kelvin_audit.py
 python -B checks/quotient_loops.py
+python -B checks/near_plane.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -614,6 +615,15 @@ for the assigned charges, four weak doublets, 3,600 weak phase
 checks and color contrasts 3/2 and 0 with identical short traces.
 Only the Python standard library is required. The Haar inequalities
 are analytic. No new Lean declaration is included.
+
+The seventy-sixth program checks [density and transport](../notes/near-plane.md).
+Expect one-box counts 12, 24 and 14, folded ranks 1, 2 and 4
+with the half shift and three, two and one mirrors, a square
+crossing fraction near 0.224 and mean two-segment length near
+3.379 in edge units. Six polar comparisons use floating point.
+The quaternion and counting tests are exact. Only the Python
+standard library is used. The stability assumptions, analytic
+estimates and law comparisons have no new Lean proof.
 
 ## Lean
 
