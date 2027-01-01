@@ -448,5 +448,10 @@ The [short-time test](notes/loop-onset.md) computes a coefficient
 on moving Kelvin faces. A translated pair of squares tests a
 separate obstruction to matching a finite Wilson row law.
 
+**1 January, recovering a loop response from the boundary.**
+The [boundary calculations](notes/boundary-data.md) compare edge
+and face data for a fourth-order evolution. They give a sharp
+edge derivative threshold and a separate Fourier cutoff example.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

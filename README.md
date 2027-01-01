@@ -22,6 +22,16 @@ Keep the source theorem in its owning project. When reusing a result, cite the e
 
 ## Current results
 
+**[Which boundary data determine a loop response?](notes/boundary-data.md) · 1 January 2027.**
+For a local fourth-order law at the specified real initial rays,
+continuous edge values and first derivatives can miss a measurable
+coefficient. Including second derivatives along all four edges
+recovers it. A finite Fourier projection can distinguish even
+identical face values. The [checks](checks/boundary_data.py)
+include polynomial ranks and independent projection calculations.
+This concerns an initial response under an assigned transport rule.
+No autonomous time evolution of the measured data is inferred.
+
 **[When two loops cease to commute](notes/loop-onset.md) · 1 January 2027.**
 On a Kelvin square and hexagon a specified transverse velocity
 can make the order of the paths matter at short times. The
@@ -800,7 +810,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all seventy-seven scripts.
+for all seventy-eight scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -880,6 +890,7 @@ python -B checks/kelvin_audit.py
 python -B checks/quotient_loops.py
 python -B checks/near_plane.py
 python -B checks/loop_onset.py
+python -B checks/boundary_data.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the

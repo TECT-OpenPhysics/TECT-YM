@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all seventy-seven commands. They were tested with
+From the repository root, run all seventy-eight commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -84,6 +84,7 @@ python -B checks/kelvin_audit.py
 python -B checks/quotient_loops.py
 python -B checks/near_plane.py
 python -B checks/loop_onset.py
+python -B checks/boundary_data.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -633,6 +634,15 @@ Haar variance 1/16. Signed derivatives are compared by real-space
 and Fourier formulas for all eight carriers. Only the Python standard
 library is used. The estimates for smooth evolution and the probability
 law are analytic. No new Lean declarations are included.
+
+The seventy-eighth program checks [boundary data](../notes/boundary-data.md)
+and imports the adjacent loop program. Expect ranks 4, 12 and 15
+on homogeneous quartics, four endpoint classes, four independent
+grid projections and 12 numerical polar checks. The Laurent sums
+also test the first frequency classes and high cutoffs. Use Python
+3.11+ with the standard library. The analytic implications of the
+conditional velocity, cutoff tail and time expansion have no new
+Lean proof.
 
 ## Lean
 
