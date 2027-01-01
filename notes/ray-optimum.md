@@ -266,7 +266,10 @@ It remains to check $YZ>0$ with at most one active cosine.
 Here $f=q$ since $q>1$, and $d=1$. If $X=1$ and say $Z=1$
 then $b=1$. For $0<Y<1$ the single inversion at $k=0$
 gives $T_a=(1+(q-1)a)/(2-(2-q)a)\le1$ since $a\le1$.
-Thus $a\ge Y>MY$, also true when $Y=1$.
+**[Correction, 1 January 2027](normalization.md).** The earlier version
+reversed this inference. Since $T_a\ge1/2$ and $a=YT_a$,
+$Y/2\le a\le Y$. Hence $a>MY$ as $M\le1/6$. The same conclusion
+holds at $Y=1$.
 
 Otherwise $X<1$, $Y=Z=1$ and $k>0$. The equal single losses
 $a=b<1$ satisfy $z_0a C(a)=1$. For $q\ge3/2$,

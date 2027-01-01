@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all sixty-seven commands. They were tested with
+From the repository root, run all sixty-eight commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -74,6 +74,7 @@ python -B checks/optimum_check.py
 python -B checks/switch_curve.py
 python -B checks/curve_audit.py
 python -B checks/wilson_reuse.py
+python -B checks/normalization.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -557,6 +558,11 @@ It uses exact fractions. Expect motion vectors (2, 0, -1) and (7, 11, 1),
 then 7/3, 22/3, -1/27 and -1/36. The finite projection should pass.
 No analytic estimate is supplied by these coefficient checks.
 
+The sixty-eighth program tests [normalization](../notes/normalization.md).
+Expect 18,141 leaves of maximum depth 33 and 180 determinant evaluations.
+It also checks a counterexample to the old single-loss inequality.
+It does not check the analytic construction of the physical band.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -621,8 +627,9 @@ No analytic estimate is supplied by these coefficient checks.
 [PlaquetteSwitchAudit](PlaquetteSwitchAudit.lean),
 [PlaquetteSwitchGlobal](PlaquetteSwitchGlobal.lean),
 [PlaquetteOptimumCheck](PlaquetteOptimumCheck.lean),
-[PlaquetteSwitchCurve](PlaquetteSwitchCurve.lean) and
-[PlaquetteCurveAudit](PlaquetteCurveAudit.lean) import Mathlib only. The
+[PlaquetteSwitchCurve](PlaquetteSwitchCurve.lean),
+[PlaquetteCurveAudit](PlaquetteCurveAudit.lean) and
+[PlaquetteNormalization](PlaquetteNormalization.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -694,6 +701,7 @@ switch_global="$PWD/checks/PlaquetteSwitchGlobal.lean"
 optimum_check="$PWD/checks/PlaquetteOptimumCheck.lean"
 switch_curve="$PWD/checks/PlaquetteSwitchCurve.lean"
 curve_audit="$PWD/checks/PlaquetteCurveAudit.lean"
+normalization="$PWD/checks/PlaquetteNormalization.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -762,11 +770,12 @@ lake env lean "$switch_global"
 lake env lean "$optimum_check"
 lake env lean "$switch_curve"
 lake env lean "$curve_audit"
+lake env lean "$normalization"
 ```
 
-With a prepared checkout, use the final sixty-four commands with
+With a prepared checkout, use the final sixty-five commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all sixty-four sets of declarations from that checkout,
+zero. To inspect the axioms of all sixty-five sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -1153,6 +1162,12 @@ zero. To inspect the axioms of all sixty-four sets of declarations from that che
     echo "#print axioms PlaquetteCurveAudit.$name"
   done
 } | lake env lean --stdin
+{ cat "$normalization"
+  for name in endpoint lastLoss pointwise seamFactor chordSlope transverseOrder contact sameLeading otherCompetitor missingCosines
+  do
+    echo "#print axioms PlaquetteNormalization.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -1307,6 +1322,8 @@ The sixty-third checks the retained polynomial, the radical and
 scalar implications for the switch displacement and selection.
 The sixty-fourth checks the contact recurrence, derivative algebra,
 comparison margins and the square root conversion.
+The sixty-fifth checks the endpoint, ordered loss, metric comparisons,
+slopes, tie polynomial, first shift and corrected edge.
 Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 

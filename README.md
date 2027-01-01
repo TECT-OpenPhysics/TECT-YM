@@ -21,6 +21,16 @@ Keep the source theorem in its owning project. When reusing a result, cite the e
 
 ## Current results
 
+**[Normalization and a correction](notes/normalization.md) · 1 January 2027.**
+The optimizer switch survives removal of the common momentum weight.
+Changing how the two transverse increments are measured can move the
+switch, reverse its first correction or remove it from the tested window.
+The actual energy stays fixed. The [limiting proof](notes/ray-optimum.md)
+and [audit](notes/optimum-audit.md) now use the correct exceptional-edge
+bound. The [rational program](checks/normalization.py) and
+[scalar Lean checks](checks/PlaquetteNormalization.lean) leave the
+analytic Wilson inputs subject to independent review.
+
 **[Interim review and earlier work](notes/wilson-reuse.md) · 1 January 2027.**
 The review maps the fixed-background tests, sector correction,
 fixed-spacing bounds and momentum results to their evidence.
@@ -695,7 +705,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all sixty-seven scripts.
+for all sixty-eight scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -765,6 +775,7 @@ python -B checks/optimum_check.py
 python -B checks/switch_curve.py
 python -B checks/curve_audit.py
 python -B checks/wilson_reuse.py
+python -B checks/normalization.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the

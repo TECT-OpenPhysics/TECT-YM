@@ -105,8 +105,10 @@ $$
 Here $2l-1\ge1/3>M$ since $M\le17/96$.
 
 This settles $Y=Z=1$, where $d_*=1$. If $X=1$ and, say,
-$Z=1$, then $b=d_*=1$, and $a\ge Y$ by the single-loss
-formula below at $k=0$, also by continuity at $Y=1$.
+$Z=1$, then $b=d_*=1$.
+**[Correction, 1 January 2027](normalization.md).** The earlier version
+reversed the inequality. The single-loss formula at $k=0$ gives
+$Y/2\le a\le Y$, also by continuity at $Y=1$. Here $M\le17/96<1/2$.
 Thus $a+b-d_*\ge MYZ$, strictly for $Y>0$ in this last case.
 These cover all joint tops equal to $q$ with positive increments.
 
@@ -131,7 +133,7 @@ $$
  Y=aR_a,\quad 1-Y=(1-a)u_a L_a/J_a .
 $$
 In particular $L_a\ge0$. At $k=0$ the single formula gives
-$R_a=(2-(2-q)a)/(1+(q-1)a)\ge1$ as used above.
+$1\le R_a=(2-(2-q)a)/(1+(q-1)a)\le2$ as used above.
 
 By exchange take $a\le b$. Put
 $$

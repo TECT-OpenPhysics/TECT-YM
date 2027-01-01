@@ -403,5 +403,10 @@ It reproduces the finite flux projection and four isotropic dispersion
 coefficients. It separates these checks from unverified spectral inputs
 and the comparison at unequal couplings.
 
+**1 January, normalization and correction.** The [two-contact test](notes/normalization.md)
+separates a change of common weight from a change in transverse units.
+It corrects a reversed loss inequality in the [limiting proof](notes/ray-optimum.md)
+and [audit](notes/optimum-audit.md). Both limiting conclusions survive.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
