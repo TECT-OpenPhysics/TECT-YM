@@ -152,7 +152,9 @@ The [Kelvin and cubic comparison](notes/kelvin-cells.md) and
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/6ccc30f712ab986512a5ffa23234ffd6b9eacd96).
 The [one-face moment test](notes/wilson-moments.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/c6933c5b90d2e7433434bc575d65cf3a28091637).
-For the [three-loop test](notes/wilson-three-loops.md), cite the full commit hash of
+The [three-loop test](notes/wilson-three-loops.md) has a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/af7b83344bfe405bd31acb951f45917e5e8d0b31).
+For the [Kelvin transfer proof](notes/kelvin-transfer.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)

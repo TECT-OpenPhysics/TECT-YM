@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all seventy-two commands. They were tested with
+From the repository root, run all seventy-three commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -79,6 +79,7 @@ python -B checks/finite_response.py
 python -B checks/kelvin_cells.py
 python -B checks/wilson_moments.py
 python -B checks/wilson_three_loops.py
+python -B checks/kelvin_transfer.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -589,6 +590,14 @@ moments through order six for the determinant. The first moment is 3/8.
 At incident bound 4/5 the separate marginal certificate gives 373/1875.
 These checks support the calculations. The general inequalities require
 analytic review. This addition includes no new Lean lemmas.
+
+The seventy-third program supports the [time refinement proof](../notes/kelvin-transfer.md).
+Keep kelvin_cells.py in the same folder. Expect five periodic grids,
+288 Bessel coefficient checks, 104 weighted finite rows, 100 binary
+bridge controls and a rounded spatial influence bound of 924/925.
+The variance, determinant and marginal lower bounds are respectively
+121/576, 14641/55296 and 1/9. This finite computation does not check
+the infinite-volume or continuous-time proof. No Lean file is added.
 
 ## Lean
 

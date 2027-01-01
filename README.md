@@ -2,7 +2,8 @@
 
 **Which estimates survive the passage from a fixed gauge background to a
 dynamical Wilson path?** This project studies that question on finite
-Euclidean lattices and in a fixed-spacing thermodynamic limit. It began with a proposed heat-kernel representation.
+Euclidean lattices, in a thermodynamic limit and in continuous time
+at fixed spatial spacing. It began with a proposed heat-kernel representation.
 It now also studies how the choice of physical sector and the path
 normalization affect long-time correlations.
 
@@ -13,13 +14,27 @@ remains open here.
 
 ## Research scope and boundaries
 
-**TECT-YM has two distinct parts.** (A) Wilson-lattice theorems at fixed spacing, including infinite spatial volume where specified: correlations, spectral bands and finite-size crossover. These use the Wilson model as an input. (B) The bridge from TECT variables to Wilson observables, measure and dynamics. That correspondence remains open; results in (A) do not prove (B) or a continuum mass gap.
+**TECT-YM has two distinct parts.** (A) Wilson-lattice theorems at fixed spatial spacing, including infinite spatial volume where specified: correlations, spectral bands and finite-size crossover. These use the Wilson model as an input. (B) The bridge from TECT variables to Wilson observables, measure and dynamics. That correspondence remains open; results in (A) do not prove (B) or a continuum mass gap.
 
 Related programmes: [TECT](https://github.com/TECT-OpenPhysics/TECT-Preview) (microscopic TECT derivations); [Yang–Mills](https://github.com/TECT-OpenPhysics/Yang-Mills) (independent continuum Yang–Mills); [TECT Evidence](https://github.com/TECT-OpenPhysics/TECT-Evidence) (reproduction and observational discrimination).
 
 Keep the source theorem in its owning project. When reusing a result, cite the exact revision and state the conditions under which it applies. A cross-project link is not a proof of transfer.
 
 ## Current results
+
+**[A uniform gap in physical time](notes/kelvin-transfer.md) · 1 January 2027.**
+The actual Kelvin spatial graph and the cubic control each admit a
+fixed-step contraction test. For $t=\tau/a$, $s_d=a g_d$ and
+$0<a\le\tau$, set $D=3g_4+10g_6$ on Kelvin or $12g_4$ on cubes.
+If $\tau D\le1/100$, the energy above the vacuum is bounded below
+by $1/(7\tau)$ in the full stationary physical row, including the
+joint time-refinement and thermodynamic limit constructed in the note.
+Here $a$ is the time step and $\tau$ a fixed time. The spatial lattice
+stays fixed. The [finite checks](checks/kelvin_transfer.py) support
+selected calculations. The operator and limit arguments are analytic
+and await independent review. This result assumes Wilson dynamics.
+It establishes neither a microscopic origin nor a four-dimensional
+continuum mass gap.
 
 **[Two adjacent faces and their perimeter](notes/wilson-three-loops.md) · 1 January 2027.**
 Three simple loops distinguish SU(2) Wilson transport from any law of
@@ -745,7 +760,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all seventy-two scripts.
+for all seventy-three scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -820,6 +835,7 @@ python -B checks/finite_response.py
 python -B checks/kelvin_cells.py
 python -B checks/wilson_moments.py
 python -B checks/wilson_three_loops.py
+python -B checks/kelvin_transfer.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the

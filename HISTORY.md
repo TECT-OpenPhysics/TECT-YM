@@ -423,5 +423,10 @@ the mean squared change over the original Wilson time step.
 compares adjacent faces and their perimeter under arbitrary phase laws.
 It includes a separate marginal criterion and explicit error bounds.
 
+**1 January, time refinement on a fixed spatial lattice.**
+The [Kelvin and cubic transfer bounds](notes/kelvin-transfer.md)
+include a physical gap estimate, a joint limit of local cylinder
+expectations and three-loop tests uniform in the time step.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
