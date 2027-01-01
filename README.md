@@ -22,6 +22,17 @@ Keep the source theorem in its owning project. When reusing a result, cite the e
 
 ## Current results
 
+**[First physical band and temporal audit](notes/kelvin-audit.md) · 1 January 2027.**
+In the time scaling below the centered discrete rate is at least
+$1/(6\tau)$. After continuous time at fixed spatial spacing, the Kelvin
+gap differs from $6/\tau$ by a relative amount at most
+$(23/4500)(100\tau D)^2$. The whole first band is separated from the
+higher spectrum, with six states per conventional momentum in finite
+volume. The note proves gap convergence for Kelvin and cubic tori,
+including the short winding exceptions. The [finite checks](checks/kelvin_audit.py)
+cover arithmetic and small graphs. The analysis awaits external
+review. No continuum claim or location of the minimum follows.
+
 **[A uniform gap in physical time](notes/kelvin-transfer.md) · 1 January 2027.**
 The actual Kelvin spatial graph and the cubic control each admit a
 fixed-step contraction test. For $t=\tau/a$, $s_d=a g_d$ and
@@ -760,7 +771,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all seventy-three scripts.
+for all seventy-four scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -836,6 +847,7 @@ python -B checks/kelvin_cells.py
 python -B checks/wilson_moments.py
 python -B checks/wilson_three_loops.py
 python -B checks/kelvin_transfer.py
+python -B checks/kelvin_audit.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the

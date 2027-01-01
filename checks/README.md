@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all seventy-three commands. They were tested with
+From the repository root, run all seventy-four commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -80,6 +80,7 @@ python -B checks/kelvin_cells.py
 python -B checks/wilson_moments.py
 python -B checks/wilson_three_loops.py
 python -B checks/kelvin_transfer.py
+python -B checks/kelvin_audit.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -598,6 +599,13 @@ bridge controls and a rounded spatial influence bound of 924/925.
 The variance, determinant and marginal lower bounds are respectively
 121/576, 14641/55296 and 1/9. This finite computation does not check
 the infinite-volume or continuous-time proof. No Lean file is added.
+
+The seventy-fourth program checks parts of the [temporal and spectral audit](../notes/kelvin-audit.md).
+Keep kelvin_cells.py in the same folder. Expect seven periodic graphs,
+225 changes in a finite conditional law, 513 strip comparisons,
+3311 representation channels and 68 pencil evaluations. The Kelvin
+coefficient is 23/4500. Infinite-volume and operator conclusions
+require analytic review. No new Lean file is included.
 
 ## Lean
 

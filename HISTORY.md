@@ -428,5 +428,10 @@ The [Kelvin and cubic transfer bounds](notes/kelvin-transfer.md)
 include a physical gap estimate, a joint limit of local cylinder
 expectations and three-loop tests uniform in the time step.
 
+**1 January, the first physical band.**
+The [time audit and spectral proof](notes/kelvin-audit.md) check
+the full temporal bound and give thermodynamic convergence of the
+Hamiltonian gaps with the spatial spacing held fixed.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
