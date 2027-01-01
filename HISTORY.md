@@ -408,5 +408,10 @@ separates a change of common weight from a change in transverse units.
 It corrects a reversed loss inequality in the [limiting proof](notes/ray-optimum.md)
 and [audit](notes/optimum-audit.md). Both limiting conclusions survive.
 
+**1 January, spatial cells and finite response.** The
+[Kelvin construction](notes/kelvin-cells.md) compares square and hexagonal
+loops on a periodic spatial cellulation and supplies uniform local bounds.
+A separate [finite response test](notes/finite-response.md) gives a
+conditional error for a cubic stationary correlation calculation.
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all sixty-eight commands. They were tested with
+From the repository root, run all seventy commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -75,6 +75,8 @@ python -B checks/switch_curve.py
 python -B checks/curve_audit.py
 python -B checks/wilson_reuse.py
 python -B checks/normalization.py
+python -B checks/finite_response.py
+python -B checks/kelvin_cells.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -563,6 +565,15 @@ Expect 18,141 leaves of maximum depth 33 and 180 determinant evaluations.
 It also checks a counterexample to the old single-loss inequality.
 It does not check the analytic construction of the physical band.
 
+The sixty-ninth program checks the [finite response](../notes/finite-response.md).
+Expect 202 radii, side 12928 and delays 14 and 15 in the sufficient
+example. The spectral pencil test is synthetic. The seventieth builds
+[periodic spatial cells](../notes/kelvin-cells.md) on two cubic and
+three Kelvin grids. Expect mod-two Betti numbers (1,3,3,1), independent
+Haar squared increment 1/2 and mean commutator half trace 1/4.
+These outputs check finite identities. The conditional estimates and
+the operator arguments require mathematical review.
+
 ## Lean
 
 [WilsonSewingAudit](WilsonSewingAudit.lean),
@@ -628,8 +639,9 @@ It does not check the analytic construction of the physical band.
 [PlaquetteSwitchGlobal](PlaquetteSwitchGlobal.lean),
 [PlaquetteOptimumCheck](PlaquetteOptimumCheck.lean),
 [PlaquetteSwitchCurve](PlaquetteSwitchCurve.lean),
-[PlaquetteCurveAudit](PlaquetteCurveAudit.lean) and
-[PlaquetteNormalization](PlaquetteNormalization.lean) import Mathlib only. The
+[PlaquetteCurveAudit](PlaquetteCurveAudit.lean),
+[PlaquetteNormalization](PlaquetteNormalization.lean) and
+[PlaquetteFiniteResponse](PlaquetteFiniteResponse.lean) import Mathlib only. The
 tested combination is Lean **4.32.1** and Mathlib revision
 `520045ab14e26149ee970e2e617ca04b09bde5d6`. Use an external
 Mathlib checkout at that revision with its toolchain and dependencies
@@ -702,6 +714,7 @@ optimum_check="$PWD/checks/PlaquetteOptimumCheck.lean"
 switch_curve="$PWD/checks/PlaquetteSwitchCurve.lean"
 curve_audit="$PWD/checks/PlaquetteCurveAudit.lean"
 normalization="$PWD/checks/PlaquetteNormalization.lean"
+response="$PWD/checks/PlaquetteFiniteResponse.lean"
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4-tect-ym
 cd ../mathlib4-tect-ym
 git checkout --detach 520045ab14e26149ee970e2e617ca04b09bde5d6
@@ -771,11 +784,12 @@ lake env lean "$optimum_check"
 lake env lean "$switch_curve"
 lake env lean "$curve_audit"
 lake env lean "$normalization"
+lake env lean "$response"
 ```
 
-With a prepared checkout, use the final sixty-five commands with
+With a prepared checkout, use the final sixty-six commands with
 absolute paths to the proofs. Successful elaboration returns exit code
-zero. To inspect the axioms of all sixty-five sets of declarations from that checkout,
+zero. To inspect the axioms of all sixty-six sets of declarations from that checkout,
 
 ```sh
 { cat "$proof"
@@ -1168,6 +1182,12 @@ zero. To inspect the axioms of all sixty-five sets of declarations from that che
     echo "#print axioms PlaquetteNormalization.$name"
   done
 } | lake env lean --stdin
+{ cat "$response"
+  for name in powerLoss pencil fourLog angle twoRadii fourMotion cubicMotion movingRoot rootError
+  do
+    echo "#print axioms PlaquetteFiniteResponse.$name"
+  done
+} | lake env lean --stdin
 ```
 
 The projection corner in the momentum audit uses no axioms.
@@ -1324,6 +1344,8 @@ The sixty-fourth checks the contact recurrence, derivative algebra,
 comparison margins and the square root conversion.
 The sixty-fifth checks the endpoint, ordered loss, metric comparisons,
 slopes, tie polynomial, first shift and corrected edge.
+The sixty-sixth checks the scalar losses, the pencil inequality,
+the stencil and motion algebra and the scalar root error.
 Infinite-dimensional
 analytic arguments remain subject to mathematical review.
 

@@ -21,6 +21,27 @@ Keep the source theorem in its owning project. When reusing a result, cite the e
 
 ## Current results
 
+**[Kelvin and cubic spatial cells](notes/kelvin-cells.md) · 1 January 2027.**
+Use the actual edges of a periodic tiling by truncated octahedra.
+The [program](checks/kelvin_cells.py) constructs both graphs, checks the
+wrapping and time strips, and tests two Haar averages. The note proves
+lower bounds for a change in a loop over one step and a commutator
+observable at any fixed finite nonnegative spatial and positive temporal
+couplings. It also computes square and hexagon correlations at zero
+spatial coupling. The cell shape, SU(2) links and weights are inputs.
+No microscopic derivation, calibration of physical units across graphs
+or transfer of a cubic spectral gap is implied.
+
+**[A finite correlation test](notes/finite-response.md) · 1 January 2027.**
+On the original cubic grid the three plaquette polarizations at 14 and
+15 stationary steps locate a specified mixed energy equality to controlled
+accuracy, conditional on the stated small-coupling analytic bounds.
+One momentum radius alone can produce an apparent shift of the wrong
+sign. The [exact checks](checks/finite_response.py) and
+[nine scalar lemmas](checks/PlaquetteFiniteResponse.lean) do not evaluate
+an interacting ensemble. Both notes document the relevant prior work,
+what was checked and what remains open.
+
 **[Normalization and a correction](notes/normalization.md) · 1 January 2027.**
 The optimizer switch survives removal of the common momentum weight.
 Changing how the two transverse increments are measured can move the
@@ -705,7 +726,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all sixty-eight scripts.
+for all seventy scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -776,6 +797,8 @@ python -B checks/switch_curve.py
 python -B checks/curve_audit.py
 python -B checks/wilson_reuse.py
 python -B checks/normalization.py
+python -B checks/finite_response.py
+python -B checks/kelvin_cells.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the

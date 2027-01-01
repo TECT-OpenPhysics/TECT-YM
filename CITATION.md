@@ -145,7 +145,10 @@ The [contact audit](notes/curve-audit.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/ac4098bfc493d89b9e27dacf8e5c07f7b83ce4d7).
 The [interim review](notes/wilson-reuse.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/093f0cea00ed85175fd8b8f5360cb103507caae5).
-For [normalization and the edge correction](notes/normalization.md), cite the full commit hash of
+[Normalization and the edge correction](notes/normalization.md) have a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/0adfec42f0e1227c344bf16de6d31d93a494b8d3).
+For the [Kelvin and cubic comparison](notes/kelvin-cells.md) and
+[finite response](notes/finite-response.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)
