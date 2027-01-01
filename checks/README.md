@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all seventy-one commands. They were tested with
+From the repository root, run all seventy-two commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -78,6 +78,7 @@ python -B checks/normalization.py
 python -B checks/finite_response.py
 python -B checks/kelvin_cells.py
 python -B checks/wilson_moments.py
+python -B checks/wilson_three_loops.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -580,6 +581,14 @@ with exact fractions. Expect 792 Haar coefficient comparisons, 390
 tilt bounds, 56 cyclic character tests and examples of sufficient orders.
 The examples do not prove the general inequalities. There is no new
 Lean formalization for this note.
+
+The seventy-second program checks the [three-loop comparison](../notes/wilson-three-loops.md).
+Keep kelvin_cells.py and wilson_moments.py in the same folder. Expect
+five periodic grids, 784 phase pairs, 528 projection terms and Haar
+moments through order six for the determinant. The first moment is 3/8.
+At incident bound 4/5 the separate marginal certificate gives 373/1875.
+These checks support the calculations. The general inequalities require
+analytic review. This addition includes no new Lean lemmas.
 
 ## Lean
 

@@ -21,6 +21,15 @@ Keep the source theorem in its owning project. When reusing a result, cite the e
 
 ## Current results
 
+**[Two adjacent faces and their perimeter](notes/wilson-three-loops.md) · 1 January 2027.**
+Three simple loops distinguish SU(2) Wilson transport from any law of
+multiplicative phase links at a fixed finite incident coupling bound.
+The result includes quantitative error bounds, a test for separate
+marginals at small coupling, [exact finite checks](checks/wilson_three_loops.py)
+and the scope of prior trace identities. The three observables must
+refer to the same system. No microscopic origin, physical calibration
+or continuum gap follows.
+
 **[One-face moment test](notes/wilson-moments.md) · 1 January 2027.**
 A finite polynomial of a single face has opposite expectation bounds
 in stationary SU(2) Wilson and the specified class of Abelian phase laws.
@@ -736,7 +745,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all seventy-one scripts.
+for all seventy-two scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -810,6 +819,7 @@ python -B checks/normalization.py
 python -B checks/finite_response.py
 python -B checks/kelvin_cells.py
 python -B checks/wilson_moments.py
+python -B checks/wilson_three_loops.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
