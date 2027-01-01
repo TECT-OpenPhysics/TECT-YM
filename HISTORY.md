@@ -433,5 +433,10 @@ The [time audit and spectral proof](notes/kelvin-audit.md) check
 the full temporal bound and give thermodynamic convergence of the
 Hamiltonian gaps with the spatial spacing held fixed.
 
+**1 January, spatial symmetry and quotient observables.**
+The [cell and gauge tests](notes/quotient-loops.md) compare isolated
+and glued cell amplitudes, identify a conditional charge ambiguity
+and give a joint weak and color commutator bound for finite gauge costs.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

@@ -156,7 +156,9 @@ The [three-loop test](notes/wilson-three-loops.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/af7b83344bfe405bd31acb951f45917e5e8d0b31).
 The [Kelvin transfer proof](notes/kelvin-transfer.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/7ecab1ad671d985609bd73091e2caa65cdfd962c).
-For the [physical band audit](notes/kelvin-audit.md), cite the full commit hash of
+The [physical band audit](notes/kelvin-audit.md) has a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/55cb7b3c5517591cdb23b127418603d83c014832).
+For the [cell and gauge tests](notes/quotient-loops.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)

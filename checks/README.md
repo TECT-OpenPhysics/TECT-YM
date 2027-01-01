@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all seventy-four commands. They were tested with
+From the repository root, run all seventy-five commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -81,6 +81,7 @@ python -B checks/wilson_moments.py
 python -B checks/wilson_three_loops.py
 python -B checks/kelvin_transfer.py
 python -B checks/kelvin_audit.py
+python -B checks/quotient_loops.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -606,6 +607,13 @@ Keep kelvin_cells.py in the same folder. Expect seven periodic graphs,
 3311 representation channels and 68 pencil evaluations. The Kelvin
 coefficient is 23/4500. Infinite-volume and operator conclusions
 require analytic review. No new Lean file is included.
+
+The seventy-fifth program tests the [cell and gauge comparison](../notes/quotient-loops.md).
+Expect incidence ranks 5 and 4, six vanishing local anomaly sums
+for the assigned charges, four weak doublets, 3,600 weak phase
+checks and color contrasts 3/2 and 0 with identical short traces.
+Only the Python standard library is required. The Haar inequalities
+are analytic. No new Lean declaration is included.
 
 ## Lean
 

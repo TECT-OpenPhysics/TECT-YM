@@ -22,6 +22,17 @@ Keep the source theorem in its owning project. When reusing a result, cite the e
 
 ## Current results
 
+**[Cell symmetry and gauge probes](notes/quotient-loops.md) · 1 January 2027.**
+Identifying shared vertices and edges changes which internal
+symmetries can commute with spatial rotations. The note specifies
+the linear spaces excluded, gives two charge assignments with the
+same anomaly cancellations and central kernel, and proves a joint
+test for weak and color holonomies of compact quotient Wilson laws.
+The [standalone checks](checks/quotient_loops.py) cover the finite
+representation and trace arithmetic. A microscopic origin of
+the gauge group, chiral dynamics and a continuum limit remain open.
+The pure SU(2) spectral estimates below do not transfer automatically.
+
 **[First physical band and temporal audit](notes/kelvin-audit.md) · 1 January 2027.**
 In the time scaling below the centered discrete rate is at least
 $1/(6\tau)$. After continuous time at fixed spatial spacing, the Kelvin
@@ -771,7 +782,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all seventy-four scripts.
+for all seventy-five scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -848,6 +859,7 @@ python -B checks/wilson_moments.py
 python -B checks/wilson_three_loops.py
 python -B checks/kelvin_transfer.py
 python -B checks/kelvin_audit.py
+python -B checks/quotient_loops.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
