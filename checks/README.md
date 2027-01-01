@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all seventy-six commands. They were tested with
+From the repository root, run all seventy-seven commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -83,6 +83,7 @@ python -B checks/kelvin_transfer.py
 python -B checks/kelvin_audit.py
 python -B checks/quotient_loops.py
 python -B checks/near_plane.py
+python -B checks/loop_onset.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -624,6 +625,14 @@ crossing fraction near 0.224 and mean two-segment length near
 The quaternion and counting tests are exact. Only the Python
 standard library is used. The stability assumptions, analytic
 estimates and law comparisons have no new Lean proof.
+
+The seventy-seventh program checks [the onset of loop order](../notes/loop-onset.md).
+Expect a factor 1/64 for the squared response gap in the equal-sign
+case, 125 exact tangent tests, 12 floating-point polar samples and
+Haar variance 1/16. Signed derivatives are compared by real-space
+and Fourier formulas for all eight carriers. Only the Python standard
+library is used. The estimates for smooth evolution and the probability
+law are analytic. No new Lean declarations are included.
 
 ## Lean
 

@@ -443,5 +443,10 @@ The [mirror and sampling tests](notes/near-plane.md) distinguish a
 cycle reduction from an equal-density example with noncommuting
 loops. The same note checks the geometry of two adjacent cells.
 
+**1 January, time dependence of two loops.**
+The [short-time test](notes/loop-onset.md) computes a coefficient
+on moving Kelvin faces. A translated pair of squares tests a
+separate obstruction to matching a finite Wilson row law.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

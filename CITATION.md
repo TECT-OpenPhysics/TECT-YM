@@ -160,7 +160,9 @@ The [physical band audit](notes/kelvin-audit.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/55cb7b3c5517591cdb23b127418603d83c014832).
 The [cell and gauge tests](notes/quotient-loops.md) have a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/8b733a90cff0a31d44421c0433a903546d24211c).
-For [equal densities and transport](notes/near-plane.md), cite the full commit hash of
+The [equal-density tests](notes/near-plane.md) have a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/513dcf7cd8785be197b2eff017faa1ec18d4a2a7).
+For [the onset of loop order](notes/loop-onset.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)

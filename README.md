@@ -22,6 +22,15 @@ Keep the source theorem in its owning project. When reusing a result, cite the e
 
 ## Current results
 
+**[When two loops cease to commute](notes/loop-onset.md) · 1 January 2027.**
+On a Kelvin square and hexagon a specified transverse velocity
+can make the order of the paths matter at short times. The
+[checks](checks/loop_onset.py) compare signed directions and
+verify the initial coefficient. A translated square gives
+a separate probability test on an interacting Wilson row.
+The ray dynamics and polar rule are inputs. There is no inferred
+microscopic law or identification of physical clocks.
+
 **[Equal densities and transport](notes/near-plane.md) · 1 January 2027.**
 For fields even under three coordinate reflections the Kelvin edge
 profiles reduce to a cycle. With fewer mirrors two explicit fields
@@ -791,7 +800,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all seventy-six scripts.
+for all seventy-seven scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -870,6 +879,7 @@ python -B checks/kelvin_transfer.py
 python -B checks/kelvin_audit.py
 python -B checks/quotient_loops.py
 python -B checks/near_plane.py
+python -B checks/loop_onset.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
