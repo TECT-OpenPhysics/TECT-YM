@@ -21,6 +21,14 @@ Keep the source theorem in its owning project. When reusing a result, cite the e
 
 ## Current results
 
+**[Interim review and earlier work](notes/wilson-reuse.md) · 1 January 2027.**
+The review maps the fixed-background tests, sector correction,
+fixed-spacing bounds and momentum results to their evidence.
+The [exact check](checks/wilson_reuse.py) recovers four published
+isotropic dispersion coefficients and tests the binary flux projection.
+The agreement leaves the two-coupling remainder and full-space spectral
+hypotheses to separate verification. Abstracts supply no theorem here.
+
 ### Odd observables
 
 For the four-dimensional Euclidean SU(2) Wilson model on a finite
@@ -687,7 +695,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all sixty-six scripts.
+for all sixty-seven scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -756,6 +764,7 @@ python -B checks/switch_global.py
 python -B checks/optimum_check.py
 python -B checks/switch_curve.py
 python -B checks/curve_audit.py
+python -B checks/wilson_reuse.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the

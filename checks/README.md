@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all sixty-six commands. They were tested with
+From the repository root, run all sixty-seven commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -73,6 +73,7 @@ python -B checks/switch_global.py
 python -B checks/optimum_check.py
 python -B checks/switch_curve.py
 python -B checks/curve_audit.py
+python -B checks/wilson_reuse.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -550,6 +551,11 @@ The sixty-sixth script tests the [contact audit](../notes/curve-audit.md).
 Expect rational enclosures for the two height corrections, a limiting
 slope jump near 4.342088316272 and ratio error power 90. Omitting both
 clock counts reverses the leading sign. Use assertions throughout.
+
+The sixty-seventh program is the [prior result comparison](../notes/wilson-reuse.md).
+It uses exact fractions. Expect motion vectors (2, 0, -1) and (7, 11, 1),
+then 7/3, 22/3, -1/27 and -1/36. The finite projection should pass.
+No analytic estimate is supplied by these coefficient checks.
 
 ## Lean
 

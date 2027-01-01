@@ -1,7 +1,7 @@
 # Research history
 
-This is a thematic chronology of selected arguments from August through
-December 2026. The project began on **22 August 2026**. The earliest
+This is a thematic chronology of selected arguments from August 2026 through
+January 2027. The project began on **22 August 2026**. The earliest
 works are grouped by research stage because individual working notes
 do not all have reliable day-level dates.
 
@@ -394,6 +394,14 @@ give the full thermodynamic infimum.
 **31 December, a check of the switch.** The [contact audit](notes/curve-audit.md)
 derives the two heights separately, bounds the slope jump and
 reduces the error allowance for the switch by a factor of sixteen.
+
+## Comparison with earlier work — January 2027
+
+**1 January.** The [interim review](notes/wilson-reuse.md) compares
+the fixed-background and Wilson results with the earlier literature.
+It reproduces the finite flux projection and four isotropic dispersion
+coefficients. It separates these checks from unverified spectral inputs
+and the comparison at unequal couplings.
 
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
