@@ -166,7 +166,10 @@ The [loop onset calculation](notes/loop-onset.md) has a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/c3180c0107159532722ddf7e12ed22901fd64596).
 The [boundary data tests](notes/boundary-data.md) have a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/cbf3d3eed1492046a0e42de8c860a70241eb0816).
-For [face prediction and three loops](notes/face-time.md), cite the full commit hash of
+The [face prediction and three-loop tests](notes/face-time.md) have a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/3cd2b29f88a796939349f92fcdfe1391f9cb857c).
+For [Kelvin band motion](notes/kelvin-motion.md) or the
+[peak and array tests](notes/peak-law.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)

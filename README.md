@@ -22,6 +22,25 @@ Keep the source theorem in its owning project. When reusing a result, cite the e
 
 ## Current results
 
+**[How the first Kelvin Wilson band moves](notes/kelvin-motion.md) · 2 January 2027.**
+At fixed spatial spacing after continuous time, six low states per
+conventional momentum share a quadratic shift. Two insertions each
+of square and hexagon interactions first move an excitation between
+squares. For sufficiently small positive couplings the minimum is
+unique at zero momentum and the kinetic curvature is positive.
+Either zero coupling gives a flat band in this regime. The
+[finite checks](checks/kelvin_motion.py) complement the analytic
+argument. A spatial continuum limit remains open.
+
+**[Peak locations and neighboring loops](notes/peak-law.md) · 2 January 2027.**
+A regular joint volume gives zero probability to prescribed exact
+peak patterns under the stated rank assumptions. A separate array
+test distinguishes all fields with a fixed intensity floor and a
+uniform second-order Sobolev bound from unflowed Wilson rows in
+the specified refinement regimes. The [checks](checks/peak_law.py)
+include near-zero fields and temporal conditioning. Deriving cells,
+a preferred prior or microscopic gauge dynamics remains open.
+
 **[Time prediction and a three-loop test](notes/face-time.md) · 2 January 2027.**
 For one local fourth-order law, the same fields on all faces
 can give different cubic terms. No fixed finite list of initial
@@ -821,7 +840,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all seventy-nine scripts.
+for all eighty-one scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -903,6 +922,8 @@ python -B checks/near_plane.py
 python -B checks/loop_onset.py
 python -B checks/boundary_data.py
 python -B checks/face_time.py
+python -B checks/peak_law.py
+python -B checks/kelvin_motion.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the

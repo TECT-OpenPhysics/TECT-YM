@@ -458,5 +458,11 @@ The [calculation](notes/face-time.md) follows the first response
 to later orders. A separate three-face comparison gives quantitative
 bounds for controlled mixtures and finite Wilson laws.
 
+**2 January, Kelvin Wilson dispersion and a separate peak test.**
+[Band motion](notes/kelvin-motion.md) finds the first nonconstant
+term in continuous time at fixed spacing. [Peak incidence and loop
+arrays](notes/peak-law.md) compare a specified field reading with
+unflowed Wilson loops. Each result has independent hypotheses.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

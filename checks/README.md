@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all seventy-nine commands. They were tested with
+From the repository root, run all eighty-one commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -86,6 +86,8 @@ python -B checks/near_plane.py
 python -B checks/loop_onset.py
 python -B checks/boundary_data.py
 python -B checks/face_time.py
+python -B checks/peak_law.py
+python -B checks/kelvin_motion.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -652,6 +654,20 @@ test, eight mixed polar checks, 6,561 tangent triples, 32 oriented
 checks, both unrestricted signs and a strict finite comparison.
 The time regularity, all-order argument and conditional probability
 proof have no new formal verification.
+
+The eightieth program tests [peak incidence and neighboring
+loops](../notes/peak-law.md). It needs the earlier face and loop
+programs. Expect jet ranks 8, 7, 8, 11, 12, a signed determinant
+coefficient of -3328/625, 12 alias tests, eight scalar-phase comparisons, a cubic limit of
+128 sin(pi/8)/pi^2 and 64 opposite rotations.
+
+The eighty-first tests [Kelvin band motion](../notes/kelvin-motion.md)
+with the earlier cell module. Expect 48, 162 and 384 squares on
+the three tori, hopping -29/5728320 and curvature 29/954720 in
+dimensionless energy units after removing the coupling factors.
+Both require only the Python 3.11+ standard library. These finite
+calculations do not formalize the new probability, analytic
+perturbation or infinite-volume arguments.
 
 ## Lean
 
