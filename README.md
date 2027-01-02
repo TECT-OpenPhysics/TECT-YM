@@ -22,6 +22,17 @@ Keep the source theorem in its owning project. When reusing a result, cite the e
 
 ## Current results
 
+**[Time prediction and a three-loop test](notes/face-time.md) · 2 January 2027.**
+For one local fourth-order law, the same fields on all faces
+can give different cubic terms. No fixed finite list of initial
+face derivatives suffices over the smooth families considered.
+On a separate spatial patch a signed reading of three loops
+distinguishes a controlled class of mixtures from finite Wilson
+laws with bounded incident couplings. Arbitrary samples admit both
+signs. The [program](checks/face_time.py) checks the coefficients,
+orientation and bounds. No microscopic ensemble is assumed to
+satisfy the required chart estimates.
+
 **[Which boundary data determine a loop response?](notes/boundary-data.md) · 1 January 2027.**
 For a local fourth-order law at the specified real initial rays,
 continuous edge values and first derivatives can miss a measurable
@@ -810,7 +821,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all seventy-eight scripts.
+for all seventy-nine scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -891,6 +902,7 @@ python -B checks/quotient_loops.py
 python -B checks/near_plane.py
 python -B checks/loop_onset.py
 python -B checks/boundary_data.py
+python -B checks/face_time.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the

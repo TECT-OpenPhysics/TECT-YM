@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all seventy-eight commands. They were tested with
+From the repository root, run all seventy-nine commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -85,6 +85,7 @@ python -B checks/quotient_loops.py
 python -B checks/near_plane.py
 python -B checks/loop_onset.py
 python -B checks/boundary_data.py
+python -B checks/face_time.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -643,6 +644,14 @@ also test the first frequency classes and high cutoffs. Use Python
 3.11+ with the standard library. The analytic implications of the
 conditional velocity, cutoff tail and time expansion have no new
 Lean proof.
+
+The seventy-ninth program checks [time prediction and three
+loops](../notes/face-time.md) with the two preceding programs
+and Python 3.11+ standard library. Expect 2880 for the unit cubic
+test, eight mixed polar checks, 6,561 tangent triples, 32 oriented
+checks, both unrestricted signs and a strict finite comparison.
+The time regularity, all-order argument and conditional probability
+proof have no new formal verification.
 
 ## Lean
 

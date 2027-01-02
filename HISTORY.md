@@ -453,5 +453,10 @@ The [boundary calculations](notes/boundary-data.md) compare edge
 and face data for a fourth-order evolution. They give a sharp
 edge derivative threshold and a separate Fourier cutoff example.
 
+**2 January, time prediction and signed loop measurements.**
+The [calculation](notes/face-time.md) follows the first response
+to later orders. A separate three-face comparison gives quantitative
+bounds for controlled mixtures and finite Wilson laws.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
