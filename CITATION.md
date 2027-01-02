@@ -168,8 +168,11 @@ The [boundary data tests](notes/boundary-data.md) have a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/cbf3d3eed1492046a0e42de8c860a70241eb0816).
 The [face prediction and three-loop tests](notes/face-time.md) have a
 [pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/3cd2b29f88a796939349f92fcdfe1391f9cb857c).
-For [Kelvin band motion](notes/kelvin-motion.md) or the
-[peak and array tests](notes/peak-law.md), cite the full commit hash of
+[Kelvin band motion](notes/kelvin-motion.md) and the
+[peak and array tests](notes/peak-law.md) have a
+[pinned edition](https://github.com/TECT-OpenPhysics/TECT-YM/commit/de50d0d4252c9a4892fdfc18be42499d92e068e5).
+For the [sharp momentum bound](notes/kelvin-symbol.md) or
+[fixed-scale path test](notes/fixed-cells.md), cite the full commit hash of
 the checkout used (`git rev-parse HEAD`) alongside the file names.
 
 - [Wilson path bound, Section 2](https://github.com/TECT-OpenPhysics/TECT-YM/blob/f40fde1660cbf145ff27f021882be55aa7c3ec29/notes/wilson-sewing.md)

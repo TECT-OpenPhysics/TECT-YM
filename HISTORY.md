@@ -464,5 +464,11 @@ term in continuous time at fixed spacing. [Peak incidence and loop
 arrays](notes/peak-law.md) compare a specified field reading with
 unflowed Wilson loops. Each result has independent hypotheses.
 
+**2 January, sharp momentum bound and a separate path comparison.**
+[Kelvin band extrema](notes/kelvin-symbol.md) include the actual
+odd grids and all seam multiplicities. The [time test](notes/fixed-cells.md)
+compares regular polar observations with a stationary Wilson square.
+Both notes include assumptions and reproducible finite checks.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.

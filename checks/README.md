@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all eighty-one commands. They were tested with
+From the repository root, run all eighty-three commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -88,6 +88,8 @@ python -B checks/boundary_data.py
 python -B checks/face_time.py
 python -B checks/peak_law.py
 python -B checks/kelvin_motion.py
+python -B checks/kelvin_symbol.py
+python -B checks/fixed_cells.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -668,6 +670,17 @@ dimensionless energy units after removing the coupling factors.
 Both require only the Python 3.11+ standard library. These finite
 calculations do not formalize the new probability, analytic
 perturbation or infinite-volume arguments.
+
+The eighty-second program tests the [sharp Kelvin momentum
+bound](../notes/kelvin-symbol.md). Expect hopping -29/5728320,
+32 vertex checks, 6030 sampled leading row comparisons and
+seam blocks of sizes 1, 1, 2, 2 on the double seam.
+
+The eighty-third tests the [fixed-scale observation law](../notes/fixed-cells.md).
+Expect a relative drop of 1632/40003 in the example and a free
+Wilson mean variation rate of 2 in units with tau equal to one.
+Both new programs run independently using Python 3.11+ and the
+standard library. They do not formalize the analytic proofs.
 
 ## Lean
 

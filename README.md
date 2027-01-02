@@ -22,6 +22,23 @@ Keep the source theorem in its owning project. When reusing a result, cite the e
 
 ## Current results
 
+**[The sharp Kelvin momentum bound](notes/kelvin-symbol.md) · 2 January 2027.**
+For fixed spatial spacing after continuous time, the farthest
+corners maximize the lowest energy and minimize its rise per
+squared momentum. The proof uses the actual six square states,
+a small explicit coupling rectangle and the allowed grid of
+each period. The [checks](checks/kelvin_symbol.py) include an
+independent spectral moment calculation.
+
+**[One loop at fixed spatial resolution](notes/fixed-cells.md) · 2 January 2027.**
+For a specified class of stationary fields the local limits have
+absolutely continuous paths. Where the polar loop reading is regular
+with positive probability, its law in time differs from the Wilson
+Euclidean law on one labeled square. See the [checks](checks/fixed_cells.py).
+A specified spacing can still require a separate regularity test.
+Neither result derives microscopic gauge dynamics or removes the
+spatial regulator.
+
 **[How the first Kelvin Wilson band moves](notes/kelvin-motion.md) · 2 January 2027.**
 At fixed spatial spacing after continuous time, six low states per
 conventional momentum share a quadratic shift. Two insertions each
@@ -840,7 +857,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all eighty-one scripts.
+for all eighty-three scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -924,6 +941,8 @@ python -B checks/boundary_data.py
 python -B checks/face_time.py
 python -B checks/peak_law.py
 python -B checks/kelvin_motion.py
+python -B checks/kelvin_symbol.py
+python -B checks/fixed_cells.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the
