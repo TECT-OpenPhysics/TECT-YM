@@ -2,7 +2,7 @@
 
 ## Python
 
-From the repository root, run all eighty-three commands. They were tested with
+From the repository root, run all eighty-five commands. They were tested with
 CPython 3.12.9. The scripts use the standard library, write no result
 files and exit unsuccessfully on an inconsistency.
 
@@ -90,6 +90,8 @@ python -B checks/peak_law.py
 python -B checks/kelvin_motion.py
 python -B checks/kelvin_symbol.py
 python -B checks/fixed_cells.py
+python -B checks/kelvin_return.py
+python -B checks/native_cells.py
 ```
 
 The first script runs six groups of small examples, in the order of
@@ -681,6 +683,17 @@ Expect a relative drop of 1632/40003 in the example and a free
 Wilson mean variation rate of 2 in units with tau equal to one.
 Both new programs run independently using Python 3.11+ and the
 standard library. They do not formalize the analytic proofs.
+
+The eighty-fourth program checks the [local Kelvin square
+return](../notes/kelvin-return.md). Expect a relative coefficient
+of -1/15, a size weight floor per squared coupling of 1/15360
+and twelve numerical comparisons of the Poisson conventions.
+
+The eighty-fifth checks [native grid readings](../notes/native-cells.md).
+Expect a difference count of nine on the native square, the
+slice power 63/2 before the derivative bound and a 1/8 exponent
+in the Wilson test. Both programs use the Python 3.11+ standard
+library. They do not formalize the analytic estimates.
 
 ## Lean
 

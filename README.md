@@ -22,6 +22,24 @@ Keep the source theorem in its owning project. When reusing a result, cite the e
 
 ## Current results
 
+**[Kelvin local returns](notes/kelvin-return.md) · 2 January 2027.**
+One square half-trace and its center-insensitive size have the
+same spectral threshold on the small positive coupling rectangle
+after continuous time at fixed spacing. The leading cross term
+is negative. The formula retains the true finite-volume gap at
+arbitrary time to volume ratios. The [checks](checks/kelvin_return.py)
+include two calculations of the signed amplitude.
+
+**[Two observations on the native grid](notes/native-cells.md) · 2 January 2027.**
+A regular joint-level law with the stated root and bandwidth
+assumptions has uniformly regular samples on every fixed patch.
+Two readings of the same loop size at decreasing lags distinguish
+the prescribed polar law from stationary Euclidean Wilson, also
+in the specified limits. See the [checks](checks/native_cells.py).
+The conclusion depends on that law and observation rule. Typical
+cell formation, microscopic gauge dynamics and a spatial continuum
+limit remain open.
+
 **[The sharp Kelvin momentum bound](notes/kelvin-symbol.md) · 2 January 2027.**
 For fixed spatial spacing after continuous time, the farthest
 corners maximize the lowest energy and minimize its rise per
@@ -857,7 +875,7 @@ the results that can already be checked here.
 ## Run the checks
 
 From the repository root, a stock Python 3.12 installation is sufficient
-for all eighty-three scripts.
+for all eighty-five scripts.
 
 ```sh
 python -B checks/historical_examples.py
@@ -943,6 +961,8 @@ python -B checks/peak_law.py
 python -B checks/kelvin_motion.py
 python -B checks/kelvin_symbol.py
 python -B checks/fixed_cells.py
+python -B checks/kelvin_return.py
+python -B checks/native_cells.py
 ```
 
 Lean verification uses an external Mathlib checkout. See the

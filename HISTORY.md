@@ -470,5 +470,11 @@ odd grids and all seam multiplicities. The [time test](notes/fixed-cells.md)
 compares regular polar observations with a stationary Wilson square.
 Both notes include assumptions and reproducible finite checks.
 
+**2 January, a common square reading at short and long times.**
+[Kelvin local return](notes/kelvin-return.md) reconstructs signed
+projection weights and the time-volume crossover. The separate
+[native grid test](notes/native-cells.md) obtains a regular patch
+bound and short-lag discrimination for a specified field law.
+
 The [checks](checks/README.md) cover the examples and estimates identified
 there. The [roadmap](ROADMAP.md) lists the limits on further inference.
